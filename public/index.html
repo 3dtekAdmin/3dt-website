@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Third Dimension Tek — Physical. Digital. Engineered.</title>
-  <meta name="description" content="Third Dimension Tek unites three dimensions of modern technology: Field Systems (Wi-Fi, security, 12-24V smart systems & leak monitoring in London, ON), Digital Studio (web apps, storefronts & bold social media), and Hardware & PCB Lab (mail-in control board repair & custom PCB design)." />
+  <title>Third Dimension Tek — Home Tech, Websites &amp; Electronics Repair</title>
+  <meta name="description" content="Third Dimension Tek helps homeowners and businesses in London, ON and across Canada with Wi-Fi, cameras, smart home installs, websites & social media, appliance & control board repair, and custom PCB design." />
   <meta name="theme-color" content="#0D1117" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
 
   <!-- Fonts: Space Grotesk, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,16 +21,14 @@
   <header class="site-header" id="top">
     <div class="container nav-inner">
       <a href="#top" class="brand-lockup" aria-label="Third Dimension Tek Home">
-        <svg class="brand-mark" width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" stroke="#00D4FF" stroke-width="1.8" fill="#161B22" />
-          <polyline points="4,10 18,18 32,10" stroke="#00D4FF" stroke-width="1.5" />
-          <line x1="18" y1="18" x2="18" y2="34" stroke="#00D4FF" stroke-width="1.5" />
-          <polyline points="11,14 11,22 15,24.5" stroke="#6366F1" stroke-width="1.2" stroke-linecap="round" />
-          <polyline points="25,14 25,22 21,24.5" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" />
-          <circle cx="18" cy="18" r="2.5" fill="#F8FAFC" />
-          <circle cx="18" cy="2" r="1.7" fill="#00D4FF" />
-          <circle cx="32" cy="26" r="1.7" fill="#F59E0B" />
-          <circle cx="4" cy="26" r="1.7" fill="#6366F1" />
+        <svg class="brand-mark" width="36" height="36" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M60 8 L105 34 L94 40.3 L60 20.7 L26 40.3 L15 34 Z" fill="#F8FAFC"/>
+          <path d="M60 27.5 L87.5 43.4 L78 48.9 L60 38.5 L42 48.9 L32.5 43.4 Z" fill="#F8FAFC"/>
+          <path d="M15 41.5 L26 47.8 L26 87 L56 104.3 L56 116 L15 92.3 Z" fill="#F8FAFC"/>
+          <path d="M32.5 51.6 L42 57.1 L42 78.2 L56 86.3 L56 97.3 L32.5 83.7 Z" fill="#F8FAFC"/>
+          <path d="M105 41.5 L105 92.3 L64 116 L64 104.3 L94 87 L94 47.8 Z" fill="#F8FAFC"/>
+          <path d="M87.5 51.6 L87.5 83.7 L64 97.3 L64 86.3 L78 78.2 L78 57.1 Z" fill="#F8FAFC"/>
+          <polygon points="60,46.5 71.7,53.25 71.7,66.75 60,73.5 48.3,66.75 48.3,53.25" fill="#00D4FF"/>
         </svg>
         <div class="brand-text">
           <span class="brand-name">THIRD DIMENSION <span class="accent-cyan">TEK</span></span>
@@ -38,10 +37,11 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#field-systems">Field Systems</a>
-        <a href="#digital-studio">Digital Studio</a>
-        <a href="#hardware-lab">Hardware Lab</a>
-        <a href="#intake" class="btn btn-primary btn-sm">Start a Request</a>
+        <a href="#guide">Find Your Service</a>
+        <a href="#services" class="nav-tab-jump" data-tab="div1">Home &amp; Office Tech</a>
+        <a href="#services" class="nav-tab-jump" data-tab="div2">Web &amp; Social</a>
+        <a href="#services" class="nav-tab-jump" data-tab="div3">Repair &amp; PCBs</a>
+        <a href="#intake" class="btn btn-primary btn-sm">Get Help Now</a>
       </nav>
 
       <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
@@ -51,92 +51,93 @@
 
     <!-- Mobile Dropdown -->
     <div class="mobile-nav" id="mobileNav" hidden>
-      <a href="#field-systems" class="mobile-link">DIV.01 // Field Systems</a>
-      <a href="#digital-studio" class="mobile-link">DIV.02 // Digital Studio</a>
-      <a href="#hardware-lab" class="mobile-link">DIV.03 // Hardware &amp; PCB Lab</a>
-      <a href="#intake" class="btn btn-primary btn-full mobile-link">Start a Request</a>
+      <a href="#guide" class="mobile-link">Not Sure? Find Your Service</a>
+      <a href="#services" class="mobile-link nav-tab-jump" data-tab="div1">Home &amp; Office Tech</a>
+      <a href="#services" class="mobile-link nav-tab-jump" data-tab="div2">Websites &amp; Social Media</a>
+      <a href="#services" class="mobile-link nav-tab-jump" data-tab="div3">Appliance, Board &amp; PCB Lab</a>
+      <a href="#intake" class="btn btn-primary btn-full mobile-link">Get Help Now</a>
     </div>
   </header>
 
   <main>
 
-    <!-- MAIN FRONT BANNER (IMMEDIATE 3-DIVISION CLARITY ON INITIAL LOAD) -->
+    <!-- MAIN FRONT BANNER (PLAIN ENGLISH + VISUAL 3-DIVISION CLARITY) -->
     <section class="hero-banner" id="divisions">
-      <!-- Panoramic 3-Dimension Background Image -->
       <div class="banner-backdrop" aria-hidden="true">
         <img src="./assets/hero-banner.jpg" alt="" class="banner-bg-img" />
         <div class="banner-scrim"></div>
       </div>
 
       <div class="container banner-content">
-        <!-- Centered Front Headline -->
         <div class="banner-head">
           <div class="eyebrow-pill">
             <span class="status-dot"></span>
-            <span>LONDON, ONTARIO &amp; CANADA-WIDE // 3 SPECIALIZED DIVISIONS</span>
+            <span>LONDON, ONTARIO &amp; CANADA-WIDE</span>
           </div>
 
           <h1 class="hero-title">
-            Physical. Digital. <span class="gradient-text">Engineered.</span>
+            Tech Help Made Simple.<br />
+            <span class="gradient-text">Physical. Digital. Engineered.</span>
           </h1>
 
           <p class="hero-lead">
-            <strong>Third Dimension Tek</strong> unites three specialized tech divisions under one roof —
-            so whether you need better Wi-Fi &amp; cameras, a bold website &amp; social brand, or a repaired control board &amp; custom PCB, pick your lane below.
+            No confusing jargon or bouncing between three different companies. Whether your
+            <strong>home Wi-Fi is acting up</strong>, your <strong>business needs a website &amp; bold socials</strong>,
+            or an <strong>appliance or circuit board needs repair</strong> — pick what you need below.
           </p>
 
           <div class="hero-actions">
-            <a href="#intake" class="btn btn-primary">Log a Service Request</a>
-            <a href="#field-systems" class="btn btn-ghost">See How We Work</a>
+            <a href="#guide" class="btn btn-primary">Help Me Choose (2 Quick Questions)</a>
+            <button type="button" class="btn btn-ghost open-chat-trigger">Ask Our Assistant: "Do You Do That?"</button>
           </div>
         </div>
 
-        <!-- Instant Visual 3-Division Showcase Strip (All 3 Visible Immediately!) -->
-        <div class="front-divisions" aria-label="Our Three Divisions">
+        <!-- 3 Instant Visual Cards -->
+        <div class="front-divisions" aria-label="Our Three Services">
 
-          <!-- DIV.01 VISUAL CARD -->
+          <!-- CARD 1: HOME & OFFICE TECH -->
           <article class="front-card front-card-cyan">
-            <a href="#field-systems" class="front-media" aria-label="Explore 3DT Field Systems">
-              <img src="./assets/div1-field.jpg" alt="Wi-Fi access point, PoE security camera, network switch, and smart water leak sensor" />
+            <a href="#services" class="front-media nav-tab-jump" data-tab="div1" aria-label="Explore Home and Office Tech">
+              <img src="./assets/div1-field.jpg" alt="Wi-Fi access point, security camera, network switch, and smart water leak sensor" />
               <div class="media-gradient"></div>
-              <span class="media-badge badge-cyan">DIV.01 // ON-SITE TECH</span>
+              <span class="media-badge badge-cyan">HOME &amp; OFFICE TECH</span>
               <span class="media-loc">London, ON &amp; Surrounding Areas</span>
             </a>
             <div class="front-card-body">
-              <h3>3DT Field Systems</h3>
-              <p class="plain-hook">Bad Wi-Fi, cameras, lights acting up, or need tech installed?</p>
+              <h3>Wi-Fi, Cameras &amp; Smart Tech</h3>
+              <p class="plain-hook">Slow Wi-Fi, cameras offline, or low-voltage lights acting up?</p>
               <ul class="front-bullets">
-                <li>Fix dead Wi-Fi zones, slow routers &amp; messy networks</li>
-                <li>Install &amp; repair security cameras, doorbells &amp; 12–24V lights</li>
-                <li>Smart water leak sensors, hardware setup &amp; full audits</li>
+                <li>Fix dead Wi-Fi zones &amp; set up reliable home/office networks</li>
+                <li>Install security cameras, doorbells &amp; 12–24V smart lights</li>
+                <li>Add water leak sensors &amp; get full tech checkups</li>
               </ul>
               <div class="front-card-actions">
-                <a href="#field-systems" class="card-link accent-cyan">Details &rarr;</a>
+                <a href="#services" class="card-link accent-cyan nav-tab-jump" data-tab="div1">See What We Fix &rarr;</a>
                 <button type="button" class="btn btn-sm btn-outline-cyan jump-intake" data-select-div="div1">
-                  Request Tech
+                  Request Help
                 </button>
               </div>
             </div>
           </article>
 
-          <!-- DIV.02 VISUAL CARD -->
+          <!-- CARD 2: WEBSITES & SOCIAL -->
           <article class="front-card front-card-indigo">
-            <a href="#digital-studio" class="front-media" aria-label="Explore 3DT Digital Studio">
-              <img src="./assets/div2-digital.jpg" alt="Dark-mode website design monitor, smartphone Reels video timeline, and camera lens" />
+            <a href="#services" class="front-media nav-tab-jump" data-tab="div2" aria-label="Explore Websites and Social Media">
+              <img src="./assets/div2-digital.jpg" alt="Modern website monitor, smartphone Reels video timeline, and camera lens" />
               <div class="media-gradient"></div>
-              <span class="media-badge badge-indigo">DIV.02 // WEB &amp; SOCIAL</span>
-              <span class="media-loc">Cloud / Anywhere</span>
+              <span class="media-badge badge-indigo">WEBSITES &amp; SOCIAL MEDIA</span>
+              <span class="media-loc">Remote / Anywhere</span>
             </a>
             <div class="front-card-body">
-              <h3>3DT Digital Studio</h3>
-              <p class="plain-hook">Need a website, online store, or bold social media presence?</p>
+              <h3>Websites, Stores &amp; Socials</h3>
+              <p class="plain-hook">Want your business online and impossible to ignore?</p>
               <ul class="front-bullets">
-                <li>Turnkey business websites, stores &amp; web apps</li>
-                <li>Full domain, email, booking &amp; payment setup</li>
-                <li>Bold short-form Reels &amp; creative social campaigns</li>
+                <li>Done-for-you business websites &amp; online stores</li>
+                <li>Domain, business email, Google profile &amp; booking wired up</li>
+                <li>Bold short-form Reels &amp; standout social campaigns</li>
               </ul>
               <div class="front-card-actions">
-                <a href="#digital-studio" class="card-link accent-indigo">Packages &rarr;</a>
+                <a href="#services" class="card-link accent-indigo nav-tab-jump" data-tab="div2">See Packages &rarr;</a>
                 <button type="button" class="btn btn-sm btn-outline-indigo jump-intake" data-select-div="div2">
                   Start Project
                 </button>
@@ -144,26 +145,26 @@
             </div>
           </article>
 
-          <!-- DIV.03 VISUAL CARD -->
+          <!-- CARD 3: APPLIANCE, BOARD & PCB LAB -->
           <article class="front-card front-card-amber">
-            <a href="#hardware-lab" class="front-media" aria-label="Explore 3DT Hardware and PCB Lab">
-              <img src="./assets/div3-lab.jpg" alt="Precision micro-soldering iron repairing a matte-black custom printed circuit board with multimeter probes" />
+            <a href="#services" class="front-media nav-tab-jump" data-tab="div3" aria-label="Explore Appliance, Control Board and Custom PCB Lab">
+              <img src="./assets/div3-lab.jpg" alt="Precision soldering iron repairing a matte-black circuit board with multimeter probes" />
               <div class="media-gradient"></div>
-              <span class="media-badge badge-amber">DIV.03 // REPAIR &amp; PCB LAB</span>
-              <span class="media-loc">Canada-Wide Mail-In</span>
+              <span class="media-badge badge-amber">REPAIR &amp; CUSTOM PCBS</span>
+              <span class="media-loc">Local Drop-Off &amp; Canada Mail-In</span>
             </a>
             <div class="front-card-body">
-              <h3>3DT Hardware &amp; PCB Lab</h3>
-              <p class="plain-hook">Broken appliance, control board, or need a custom PCB built?</p>
+              <h3>Appliance, Board &amp; PCB Lab</h3>
+              <p class="plain-hook">Broken appliance, AC control board, or need a custom board?</p>
               <ul class="front-bullets">
                 <li>Appliance diagnostics, parts &amp; control board repair</li>
-                <li>Mail-in board micro-soldering &amp; bench testing</li>
-                <li>Full-lifecycle custom PCB design, build &amp; test</li>
+                <li>Mail-in board soldering &amp; testing (photo check first!)</li>
+                <li>Custom circuit boards designed, built &amp; tested end-to-end</li>
               </ul>
               <div class="front-card-actions">
-                <a href="#hardware-lab" class="card-link accent-amber">How Mail-In Works &rarr;</a>
+                <a href="#services" class="card-link accent-amber nav-tab-jump" data-tab="div3">How It Works &rarr;</a>
                 <button type="button" class="btn btn-sm btn-amber jump-intake" data-select-div="div3">
-                  Submit RMA
+                  Start a Repair
                 </button>
               </div>
             </div>
@@ -173,312 +174,349 @@
       </div>
     </section>
 
-    <!-- DIVISION 1: FIELD SYSTEMS -->
-    <section class="section" id="field-systems">
+    <!-- GUIDED 2-STEP HELPER ("NOT SURE WHERE TO START?") -->
+    <section class="section section-alt" id="guide">
       <div class="container">
-        <div class="div-header">
-          <div>
-            <span class="mono-label accent-cyan">DIV.01 // PHYSICAL LAYER</span>
-            <h2>3DT Field Systems</h2>
-            <p class="div-intro">
-              Brand-neutral, field-tested technology setups for homes and small businesses across
-              <strong>London, Ontario and surrounding areas</strong>.
-              No proprietary lock-in — just reliable gear installed cleanly.
-            </p>
+        <div class="guide-shell">
+          <div class="guide-head">
+            <span class="mono-label accent-cyan">NOT SURE IF WE DO IT?</span>
+            <h2>Tell Us What's Going On — We'll Point You Straight There</h2>
+            <p>Click the option that sounds closest to what you need. No tech knowledge required.</p>
           </div>
-          <div class="div-cta-stack">
-            <button type="button" class="btn btn-primary jump-intake" data-select-div="div1">
-              Request Field Service
-            </button>
-            <span class="mono-note">Automated AI Scheduling · Transparent Lead Times</span>
+
+          <!-- Step 1: Audience -->
+          <div class="guide-step">
+            <div class="guide-step-label">
+              <span class="guide-num">1</span>
+              <span>Who is this for?</span>
+            </div>
+            <div class="guide-choice-row" id="guideStep1">
+              <button type="button" class="guide-btn active" data-audience="home">
+                <strong>My Home / Personal</strong>
+                <span>Wi-Fi, cameras, appliances, smart home</span>
+              </button>
+              <button type="button" class="guide-btn" data-audience="business">
+                <strong>My Business</strong>
+                <span>Office Wi-Fi, websites, socials, commercial gear</span>
+              </button>
+              <button type="button" class="guide-btn" data-audience="custom">
+                <strong>Mail-In Board or Custom PCB</strong>
+                <span>AC/appliance boards or custom electronics</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Plain-English Problem Picker -->
+          <div class="guide-step">
+            <div class="guide-step-label">
+              <span class="guide-num">2</span>
+              <span>What do you need help with?</span>
+            </div>
+            <div class="guide-topics" id="guideTopics">
+              <!-- Populated cleanly by app.js based on Step 1 -->
+            </div>
+          </div>
+
+          <!-- Instant Plain-English Answer Box -->
+          <div class="guide-result" id="guideResult">
+            <!-- Populated cleanly by app.js -->
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- High-Clarity "Yes, We Fix & Install That" Problem-Solver Strip -->
-        <div class="fix-panel">
-          <div class="fix-panel-head">
+    <!-- TABBED SERVICES EXPLORER (ONE CLEAN DIVISION AT A TIME — NO WALL OF TEXT!) -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head center-head">
+          <span class="mono-label accent-cyan">EXPLORE OUR SERVICES</span>
+          <h2>Pick a Tab to See Exactly What We Do</h2>
+          <p>Switch tabs anytime — each one keeps things simple and straight to the point.</p>
+        </div>
+
+        <!-- Clean 3-Tab Switcher Bar -->
+        <div class="service-tabs" role="tablist" aria-label="Service Divisions">
+          <button type="button" class="service-tab active" role="tab" aria-selected="true" data-tab="div1">
+            <span class="dot dot-cyan"></span>
+            <span class="tab-title">Home &amp; Office Tech</span>
+            <span class="tab-sub">Wi-Fi, Cameras &amp; Smart Systems</span>
+          </button>
+          <button type="button" class="service-tab" role="tab" aria-selected="false" data-tab="div2">
+            <span class="dot dot-indigo"></span>
+            <span class="tab-title">Websites &amp; Social Media</span>
+            <span class="tab-sub">Sites, Stores &amp; Bold Reels</span>
+          </button>
+          <button type="button" class="service-tab" role="tab" aria-selected="false" data-tab="div3">
+            <span class="dot dot-amber"></span>
+            <span class="tab-title">Appliance &amp; PCB Lab</span>
+            <span class="tab-sub">Repairs, Mail-In &amp; Custom PCBs</span>
+          </button>
+        </div>
+
+        <!-- TAB PANEL 1: HOME & OFFICE TECH (DIV.01) -->
+        <div class="tab-panel" id="panel-div1" role="tabpanel">
+          <div class="div-header">
             <div>
-              <span class="mono-label accent-cyan">YES, WE FIX &amp; INSTALL THAT</span>
-              <h3>Common Calls We Solve Every Day</h3>
+              <span class="mono-label accent-cyan">3DT FIELD SYSTEMS · LONDON, ON &amp; SURROUNDING AREAS</span>
+              <h3>Yes, We Fix &amp; Install That</h3>
+              <p class="div-intro">
+                We come to your home or small business to fix annoying tech problems and install reliable,
+                tested gear — without pushing expensive brand lock-in or monthly subscriptions.
+              </p>
             </div>
-            <span class="mono-note">Click any quick-issue tag below to start a pre-filled request &darr;</span>
+            <div class="div-cta-stack">
+              <button type="button" class="btn btn-primary jump-intake" data-select-div="div1">
+                Book a Tech Visit
+              </button>
+              <span class="mono-note">Easy Automated Scheduling · Clear Upfront Rates</span>
+            </div>
           </div>
 
           <div class="fix-columns">
             <div class="fix-col">
               <div class="fix-col-title">
                 <span class="dot dot-cyan"></span>
-                <span>For Homeowners (Residential)</span>
+                <span>For Homeowners</span>
               </div>
               <ul class="check-list">
-                <li><strong>Dead Wi-Fi &amp; buffering</strong> in basements, upstairs rooms, garages, or yards</li>
-                <li><strong>Routers &amp; modems dropping out</strong> or needing proper mesh / wired access points</li>
-                <li><strong>Security cameras &amp; video doorbells</strong> offline, glitching, or needing clean install</li>
-                <li><strong>12–24V low-voltage &amp; smart lighting</strong> flickering, unresponsive, or misconfigured</li>
-                <li><strong>Water &amp; leak detection sensors</strong> under sinks, laundry rooms, and basements</li>
-                <li><strong>Hardware setups &amp; troubleshooting</strong> — home offices, smart hubs, displays &amp; gear</li>
+                <li><strong>Slow or dead Wi-Fi</strong> in basements, bedrooms, garages, or backyards</li>
+                <li><strong>Internet &amp; routers dropping out</strong> — proper setup so everything stays connected</li>
+                <li><strong>Security cameras &amp; video doorbells</strong> installed cleanly or fixed when offline</li>
+                <li><strong>12–24V low-voltage &amp; smart lights</strong> flickering, stuck, or not responding</li>
+                <li><strong>Water leak sensors</strong> under sinks, laundry rooms, and basements (phone alerts!)</li>
+                <li><strong>Everyday hardware setup</strong> — home offices, smart hubs, TVs/monitors &amp; gear</li>
               </ul>
             </div>
 
             <div class="fix-col">
               <div class="fix-col-title">
                 <span class="dot dot-cyan"></span>
-                <span>For Small Businesses (Commercial)</span>
+                <span>For Small Businesses</span>
               </div>
               <ul class="check-list">
-                <li><strong>Unreliable shop/office Wi-Fi</strong>, POS drops, and separate staff vs. guest networks</li>
-                <li><strong>Messy network racks &amp; closets</strong> — switch upgrades, labeling &amp; cable cleanup</li>
-                <li><strong>PoE security camera systems</strong> with private local NVR recording (no cloud lock-in)</li>
-                <li><strong>Workstations, displays &amp; hardware rollouts</strong> for offices, retail &amp; studios</li>
-                <li><strong>Smart water/leak alerts</strong> for server closets, back rooms, cafés &amp; clinics</li>
-                <li><strong>Full tech audits &amp; maintenance plans</strong> so downtime stops before it starts</li>
+                <li><strong>Reliable shop &amp; office Wi-Fi</strong> with separate staff and guest networks</li>
+                <li><strong>Messy network closets &amp; cables</strong> cleaned up, labeled, and upgraded</li>
+                <li><strong>Wired security camera systems</strong> that record locally (no monthly cloud ransom)</li>
+                <li><strong>Workstations, screens &amp; tech setups</strong> for offices, clinics, shops &amp; studios</li>
+                <li><strong>Water &amp; leak alerts</strong> for back rooms, cafés, clinics &amp; server closets</li>
+                <li><strong>Full tech checkups &amp; care plans</strong> to stop downtime before it happens</li>
               </ul>
             </div>
           </div>
 
-          <div class="quick-issue-bar" aria-label="Quick issue shortcuts">
-            <span class="mono-label">QUICK START:</span>
-            <button type="button" class="issue-chip" data-service="Wi-Fi / Networking Audit or Install" data-prefill="I'm having Wi-Fi / dead-zone / network issues and need a diagnostic or setup.">Bad Wi-Fi / Dead Zones</button>
-            <button type="button" class="issue-chip" data-service="Security Cameras / Smart Access" data-prefill="I need help installing or fixing security cameras / video doorbell / smart access.">Cameras / Doorbell Fix</button>
-            <button type="button" class="issue-chip" data-service="12-24V Low-Voltage Lighting / Hardware" data-prefill="I have 12-24V / smart lighting or hardware that isn't working properly or needs setup.">12–24V Lights / Hardware</button>
-            <button type="button" class="issue-chip" data-service="Smart Water / Leak Monitoring" data-prefill="I'd like to install smart water / leak detection monitoring devices.">Water Leak Sensors</button>
-            <button type="button" class="issue-chip" data-service="Flat-Rate Diagnostic / Maintenance Plan" data-prefill="I'd like a flat-rate system inspection / audit or info on ongoing maintenance plans.">Site Audit / Maintenance</button>
-          </div>
-        </div>
-
-        <div class="feature-grid">
-          <div class="feature-box">
-            <h4>Wi-Fi &amp; Network Infrastructure</h4>
-            <p>Dead-zone elimination, wired access points, routers/switches, rack cleanup, and segmented business/guest networks.</p>
-          </div>
-          <div class="feature-box">
-            <h4>Security &amp; Surveillance</h4>
-            <p>PoE &amp; Wi-Fi camera installs, local NVR storage without forced subscriptions, smart locks, doorbells, and hardening.</p>
-          </div>
-          <div class="feature-box">
-            <h4>12–24V Lighting &amp; Hardware Setup</h4>
-            <p>Low-voltage smart lighting &amp; LED controllers (12–24V max), workstations, displays, hubs, and office/home automation.</p>
-          </div>
-          <div class="feature-box">
-            <h4>Smart Water &amp; Leak Monitoring</h4>
-            <p>Non-invasive smart leak sensors, flow-alert monitoring, and device integration to catch water issues before damage spreads.</p>
-          </div>
-          <div class="feature-box">
-            <h4>Inspections, Audits &amp; Repairs</h4>
-            <p>Full on-site diagnostic sweeps to pinpoint root causes on existing setups — clear findings and zero guesswork.</p>
-          </div>
-          <div class="feature-box feature-highlight-cyan">
-            <h4>Simple Pricing &amp; Care Plans</h4>
-            <ul class="compact-list">
-              <li><strong>Flat-Rate Diagnostic:</strong> Full inspection &amp; upgrade/repair plan.</li>
-              <li><strong>Hourly + Hardware:</strong> Transparent labor + tested equipment.</li>
-              <li><strong>Maintenance Plans:</strong> Residential &amp; Commercial care tiers with priority PIN support.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="notice-bar">
-          <span class="mono-label accent-cyan">SCOPE &amp; SAFETY BOUNDARY</span>
-          <p>
-            3DT Field Systems specializes exclusively in <strong>low-voltage systems (12–24V max)</strong>,
-            networking, security, and smart leak-monitoring hardware. We are not licensed electricians or
-            plumbers and do not perform high-voltage line work or structural plumbing.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- DIVISION 2: DIGITAL STUDIO -->
-    <section class="section section-alt" id="digital-studio">
-      <div class="container">
-        <div class="div-header">
-          <div>
-            <span class="mono-label accent-indigo">DIV.02 // DIGITAL &amp; CREATIVE LAYER</span>
-            <h2>3DT Digital Studio</h2>
-            <p class="div-intro">
-              Turnkey online presence engineered to convert — backed by a <strong>bold, unapologetic
-              social media &amp; Reels studio</strong> built to make your brand stand out instead of blending in.
-              Cloud-first delivery anywhere.
-            </p>
-          </div>
-          <div class="div-cta-stack">
-            <button type="button" class="btn btn-indigo jump-intake" data-select-div="div2">
-              Start a Digital Project
-            </button>
-            <span class="mono-note">Turnkey Simplicity · Scoped Custom Builds</span>
-          </div>
-        </div>
-
-        <div class="cards-3">
-          <article class="tier-card">
-            <span class="mono-label accent-indigo">PACKAGE 01</span>
-            <h3>Turnkey Business Launch</h3>
-            <p class="tier-desc">Everything a local or growing business needs to look sharp and capture leads online — zero tech stress.</p>
-            <ul class="compact-list">
-              <li>Brand visual polish &amp; messaging</li>
-              <li>Fast, mobile-first custom business site</li>
-              <li>Domain, business email &amp; Google profile wired up</li>
-              <li>Lead forms &amp; booking integration ready</li>
-            </ul>
-            <button type="button" class="btn btn-outline-indigo btn-full jump-intake" data-select-div="div2" data-package="Turnkey Business Launch">
-              Inquire About Launch
-            </button>
-          </article>
-
-          <article class="tier-card tier-featured-indigo">
-            <div class="tier-top-row">
-              <span class="mono-label accent-indigo">PACKAGE 02</span>
-              <span class="pill pill-indigo">High Impact</span>
+          <div class="pricing-strip">
+            <div class="mini-card">
+              <h4>1. Flat-Rate Checkup</h4>
+              <p>We come out, find the exact root cause, and give you a plain-English plan with zero guesswork.</p>
             </div>
-            <h3>Turnkey Storefront &amp; Bold Growth</h3>
-            <p class="tier-desc">Sell online cleanly while our creative team drives attention with confident, scroll-stopping content.</p>
-            <ul class="compact-list">
-              <li>Complete e-commerce storefront &amp; payments</li>
-              <li>Short-form video / Reels creative campaigns</li>
-              <li>Bold visual identity &amp; social momentum</li>
-              <li>Analytics, conversion tracking &amp; ongoing care</li>
-            </ul>
-            <button type="button" class="btn btn-indigo btn-full jump-intake" data-select-div="div2" data-package="Turnkey Storefront & Bold Growth">
-              Inquire About Growth
-            </button>
-          </article>
-
-          <article class="tier-card">
-            <span class="mono-label accent-indigo">CUSTOM &amp; À LA CARTE</span>
-            <h3>Web Apps &amp; Scoped Sprints</h3>
-            <p class="tier-desc">Need something specific without a full bundle? We scope and price custom tools cleanly.</p>
-            <ul class="compact-list">
-              <li>Custom web applications &amp; client portals</li>
-              <li>Automated workflows, CRM &amp; AI scheduling hooks</li>
-              <li>Standalone brand kits or Reels campaign shoots</li>
-              <li>Internal systems built for speed &amp; reliability</li>
-            </ul>
-            <button type="button" class="btn btn-outline-indigo btn-full jump-intake" data-select-div="div2" data-package="Custom App / À La Carte">
-              Request Custom Quote
-            </button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- DIVISION 3: HARDWARE & PCB LAB -->
-    <section class="section" id="hardware-lab">
-      <div class="container">
-        <div class="div-header">
-          <div>
-            <span class="mono-label accent-amber">DIV.03 // COMPONENT &amp; ENGINEERING LAYER</span>
-            <h2>3DT Hardware &amp; PCB Lab</h2>
-            <p class="div-intro">
-              Built to be your <strong>full-lifecycle PCB partner</strong> — from concept, schematic,
-              fabrication, and testing to component-level control board repair via Canada-wide mail-in
-              or local London drop-off.
-            </p>
+            <div class="mini-card">
+              <h4>2. Hourly + Tested Gear</h4>
+              <p>Clear hourly labor plus reliable, field-tested hardware approved by you before we install.</p>
+            </div>
+            <div class="mini-card mini-card-cyan">
+              <h4>3. Peace-of-Mind Care Plans</h4>
+              <p>Optional ongoing checkups for homes &amp; businesses — including a direct priority phone code.</p>
+            </div>
           </div>
-          <div class="div-cta-stack">
-            <button type="button" class="btn btn-amber jump-intake" data-select-div="div3">
-              Submit Repair / PCB Ticket
-            </button>
-            <span class="mono-note">Custom PCBs · Appliance Repair · Control Boards &amp; Electronics</span>
+
+          <div class="notice-bar">
+            <span class="mono-label accent-cyan">GOOD TO KNOW (SAFETY &amp; SCOPE)</span>
+            <p>
+              We work strictly on <strong>low-voltage tech (12–24V max)</strong>, Wi-Fi, cameras, and smart
+              water-leak monitoring devices. We are not licensed electricians or plumbers, so wall power
+              wiring (120V/240V) and cutting pipes stay with licensed trades.
+            </p>
           </div>
         </div>
 
-        <div class="lab-split">
-          <div class="lab-track">
-            <span class="mono-label accent-amber">TRACK A // SIGNATURE STUDIO</span>
-            <h3>Full-Lifecycle Custom PCB Engineering</h3>
-            <p>
-              Need a custom board designed from scratch or an obsolete controller engineered right?
-              We take your concept all the way to a tested, working board.
-            </p>
-            <ul class="compact-list">
-              <li><strong>1. Concept &amp; Feasibility:</strong> Clear specs, power/voltage &amp; component selection.</li>
-              <li><strong>2. Schematic &amp; PCB Layout:</strong> Clean multi-layer design engineered for manufacturability.</li>
-              <li><strong>3. Fabrication &amp; Bench Bring-Up:</strong> Prototype assembly, precision soldering &amp; functional verification.</li>
-              <li><strong>4. Milestone-Based Quotes:</strong> Transparent stages as your hardware takes shape.</li>
-            </ul>
+        <!-- TAB PANEL 2: WEBSITES & SOCIAL MEDIA (DIV.02) -->
+        <div class="tab-panel" id="panel-div2" role="tabpanel" hidden>
+          <div class="div-header">
+            <div>
+              <span class="mono-label accent-indigo">3DT DIGITAL STUDIO · REMOTE / ANYWHERE</span>
+              <h3>Done-For-You Websites &amp; Bold Social Media</h3>
+              <p class="div-intro">
+                We make getting your business online dead simple — we wire everything together for you,
+                and our creative team builds confident, scroll-stopping Reels &amp; campaigns so you stand out.
+              </p>
+            </div>
+            <div class="div-cta-stack">
+              <button type="button" class="btn btn-indigo jump-intake" data-select-div="div2">
+                Start a Digital Project
+              </button>
+              <span class="mono-note">Simple Packages · Custom Quotes Available</span>
+            </div>
           </div>
 
-          <div class="lab-track">
-            <span class="mono-label accent-amber">TRACK B // APPLIANCE &amp; MAIL-IN REPAIR</span>
-            <h3>Appliance, Control Board &amp; Electronics Repair</h3>
-            <p>
-              Many modern appliances fail from a single bad relay, capacitor, sensor, control board, or
-              replaceable component — don't scrap a $1,000+ machine or wait weeks for a $500 OEM board.
-              We handle <strong>appliance repair, HVAC/AC &amp; appliance control boards, and specialized
-              electronics</strong> via local London drop-off or Canada-wide mail-in.
-            </p>
-            <div class="rma-steps">
-              <div class="rma-step">
-                <span class="step-num">01</span>
-                <div>
-                  <strong>Photo Triage Online</strong>
-                  <p>Upload top &amp; bottom PCB photos first so we confirm feasibility before you pay to ship.</p>
-                </div>
+          <div class="cards-3">
+            <article class="tier-card">
+              <span class="mono-label accent-indigo">SIMPLE LAUNCH</span>
+              <h3>Business Website Package</h3>
+              <p class="tier-desc">Everything you need to look professional and start bringing in leads online.</p>
+              <ul class="compact-list">
+                <li>Clean, fast mobile-friendly website</li>
+                <li>Brand polish, colors &amp; clear messaging</li>
+                <li>Domain, business email &amp; Google listing set up</li>
+                <li>Contact forms &amp; booking connected for you</li>
+              </ul>
+              <button type="button" class="btn btn-outline-indigo btn-full jump-intake" data-select-div="div2" data-package="Turnkey Business Launch">
+                Ask About Website Launch
+              </button>
+            </article>
+
+            <article class="tier-card tier-featured-indigo">
+              <div class="tier-top-row">
+                <span class="mono-label accent-indigo">MOST POPULAR</span>
+                <span class="pill pill-indigo">Stand Out</span>
               </div>
-              <div class="rma-step">
-                <span class="step-num">02</span>
-                <div>
-                  <strong>RMA &amp; Safe Mail-In</strong>
-                  <p>Receive your ticket # and ESD packing instructions; ship tracked to our London, ON lab.</p>
+              <h3>Online Store &amp; Bold Socials</h3>
+              <p class="tier-desc">Sell online smoothly while our creative team gets eyes on your brand.</p>
+              <ul class="compact-list">
+                <li>Complete online store with payments &amp; shipping</li>
+                <li>Short-form video / Reels &amp; bold creative campaigns</li>
+                <li>Confident social presence that grabs attention</li>
+                <li>Ongoing updates, security &amp; support</li>
+              </ul>
+              <button type="button" class="btn btn-indigo btn-full jump-intake" data-select-div="div2" data-package="Turnkey Storefront & Bold Growth">
+                Ask About Store &amp; Socials
+              </button>
+            </article>
+
+            <article class="tier-card">
+              <span class="mono-label accent-indigo">PICK WHAT YOU NEED</span>
+              <h3>Custom Apps &amp; À La Carte</h3>
+              <p class="tier-desc">Only need one specific thing or a custom online tool? We price it cleanly.</p>
+              <ul class="compact-list">
+                <li>Custom web apps &amp; customer portals</li>
+                <li>Automated booking, forms &amp; workflow tools</li>
+                <li>Standalone logo, brand kit, or Reels shoot</li>
+                <li>Straightforward quote before we start</li>
+              </ul>
+              <button type="button" class="btn btn-outline-indigo btn-full jump-intake" data-select-div="div2" data-package="Custom App / À La Carte">
+                Get a Custom Quote
+              </button>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 3: APPLIANCE, CONTROL BOARD & PCB LAB (DIV.03) -->
+        <div class="tab-panel" id="panel-div3" role="tabpanel" hidden>
+          <div class="div-header">
+            <div>
+              <span class="mono-label accent-amber">3DT HARDWARE &amp; PCB LAB · LONDON DROP-OFF &amp; CANADA MAIL-IN</span>
+              <h3>Appliance Repair, Circuit Boards &amp; Custom PCBs</h3>
+              <p class="div-intro">
+                Many broken appliances and electronics only need a failed component or control board repaired —
+                not a $1,000 replacement. And if you need a brand-new circuit board engineered from scratch,
+                we design, build, and test it end-to-end.
+              </p>
+            </div>
+            <div class="div-cta-stack">
+              <button type="button" class="btn btn-amber jump-intake" data-select-div="div3">
+                Send Photos / Start Repair
+              </button>
+              <span class="mono-note">Free Photo Pre-Check Before You Ship</span>
+            </div>
+          </div>
+
+          <div class="lab-split">
+            <div class="lab-track">
+              <span class="mono-label accent-amber">APPLIANCE &amp; MAIL-IN BOARD REPAIR</span>
+              <h3>Fix It Instead of Replacing It</h3>
+              <p>
+                We diagnose and repair <strong>household &amp; commercial appliances, AC/HVAC control boards,
+                and specialized electronics</strong> — replacing bad capacitors, relays, sensors, switches,
+                and burnt board traces.
+              </p>
+              <div class="rma-steps">
+                <div class="rma-step">
+                  <span class="step-num">1</span>
+                  <div>
+                    <strong>Send Us Quick Photos First</strong>
+                    <p>Send top &amp; bottom photos of your board (or appliance model) so we confirm we can help before you ship anything.</p>
+                  </div>
                 </div>
-              </div>
-              <div class="rma-step">
-                <span class="step-num">03</span>
-                <div>
-                  <strong>Bench Repair &amp; Verification</strong>
-                  <p>Component replacement, flux cleanup, and electrical bench testing after quote approval.</p>
+                <div class="rma-step">
+                  <span class="step-num">2</span>
+                  <div>
+                    <strong>Drop Off or Mail It In</strong>
+                    <p>Get your repair ticket # and simple packing instructions for London drop-off or tracked Canada-wide mail-in.</p>
+                  </div>
                 </div>
-              </div>
-              <div class="rma-step">
-                <span class="step-num">04</span>
-                <div>
-                  <strong>ESD-Safe Tracked Return</strong>
-                  <p>Returned in an anti-static bag with a 3DT QC inspection card.</p>
+                <div class="rma-step">
+                  <span class="step-num">3</span>
+                  <div>
+                    <strong>Repair, Test &amp; Return</strong>
+                    <p>We replace the failed parts, clean &amp; test the board on our bench, and send it back safely in an anti-static bag.</p>
+                  </div>
                 </div>
               </div>
             </div>
+
+            <div class="lab-track">
+              <span class="mono-label accent-amber">CUSTOM CIRCUIT BOARD STUDIO</span>
+              <h3>From Idea to Working Custom PCB</h3>
+              <p>
+                Need a custom board designed for a product, automation project, or hard-to-find obsolete
+                equipment? We guide you through every step:
+              </p>
+              <ul class="compact-list">
+                <li><strong>1. Talk Through Your Idea:</strong> Plain-English planning of what the board needs to do.</li>
+                <li><strong>2. Circuit &amp; Board Design:</strong> Full schematic and PCB layout built cleanly for production.</li>
+                <li><strong>3. Build &amp; Bench Test:</strong> Fabricated, hand-soldered, powered up, and tested working.</li>
+                <li><strong>4. Clear Milestone Pricing:</strong> Pay step-by-step as your board comes to life.</li>
+              </ul>
+
+              <details class="tech-details">
+                <summary>For Engineers &amp; Techs (Technical Capabilities)</summary>
+                <p>
+                  Through-hole &amp; SMD rework, electrolytic capacitor recapping, relay &amp; power-rail
+                  restoration, trace repair, schematic capture, multi-layer PCB layout, turnkey fab
+                  coordination, and bench bring-up verification.
+                </p>
+              </details>
+            </div>
+          </div>
+
+          <div class="notice-bar notice-amber">
+            <span class="mono-label accent-amber">QUICK LAB NOTE</span>
+            <p>
+              Our main focus is appliances, control boards, specialized electronics, and custom PCBs
+              (other electronics can be reviewed case-by-case after seeing photos). For AC/HVAC and
+              built-in appliances, you or a licensed tech handle safely removing and reinstalling the board.
+            </p>
           </div>
         </div>
 
-        <div class="notice-bar notice-amber">
-          <span class="mono-label accent-amber">LAB POLICY &amp; SAFETY NOTICE</span>
-          <p>
-            Our core bench focus is custom PCBs, HVAC/appliance control boards, and specialized electronics
-            (other electronics may be accepted on a case-by-case basis after photo review). For HVAC and
-            appliance boards, the customer or their licensed technician is responsible for safely removing
-            and reinstalling the board.
-          </p>
-        </div>
       </div>
     </section>
 
-    <!-- UNIFIED SMART INTAKE & MAIL-IN RMA PORTAL -->
+    <!-- SIMPLE REQUEST FORM -->
     <section class="section section-alt grid-bg" id="intake">
       <div class="container">
         <div class="section-head">
-          <span class="mono-label accent-cyan">DIRECT SPECIALIST INTAKE</span>
-          <h2>Tell Us What You're Building or Fixing</h2>
+          <span class="mono-label accent-cyan">EASY REQUEST FORM</span>
+          <h2>Tell Us What You Need — We'll Reach Out Ready to Help</h2>
           <p>
-            Every inquiry goes straight into our central specialist queue so the right tech reviews your
-            details <em>before</em> we reach out — via your preferred channel (Phone, Text, or Email).
+            Pick how you'd like us to reply (<strong>Phone Call, Text, or Email</strong>). A real specialist
+            reviews your note first so we call or message you with answers — never rushed.
           </p>
         </div>
 
         <div class="intake-shell">
-          <!-- Left Info Column -->
           <div class="intake-sidebar">
             <div class="sidebar-block">
-              <span class="mono-label accent-cyan">HOW WE RESPOND</span>
-              <h3>Prepped. Never Rushed.</h3>
-              <p>
-                Instead of catching a tech mid-install or at the soldering microscope, your request is
-                logged with a ticket ID so we review your specs or board photos first and follow up ready
-                to solve it.
-              </p>
+              <span class="mono-label accent-cyan">HOW IT WORKS</span>
+              <h3>3 Easy Steps</h3>
+              <ol class="simple-steps">
+                <li>Tell us what's going on in plain English.</li>
+                <li>Pick whether you prefer a <strong>phone call, text, or email</strong>.</li>
+                <li>We review your request and follow up with clear next steps.</li>
+              </ol>
             </div>
 
             <div class="sidebar-block">
-              <span class="mono-label">DIRECT DIVISION INBOXES</span>
+              <span class="mono-label">DIRECT EMAILS</span>
               <ul class="contact-list">
                 <li>
                   <span class="dot dot-cyan"></span>
@@ -500,99 +538,97 @@
             </div>
 
             <div class="sidebar-block">
-              <span class="mono-label">PHONE &amp; IVR LINE</span>
+              <span class="mono-label">PHONE LINE</span>
               <p class="mono-phone" id="displayPhone">{Provisioning}</p>
               <p class="small-muted">
-                London, ON &amp; Surrounding Areas for Field Systems · Canada-wide for Digital Studio &amp; Mail-In Hardware Lab.
+                London, ON &amp; Surrounding Areas for on-site visits · Canada-wide for websites &amp; mail-in repairs.
               </p>
             </div>
           </div>
 
-          <!-- Right Dynamic Form -->
           <form class="intake-form" id="intakeForm" novalidate>
-            <!-- Honeypot spam trap -->
             <div class="hp-field" aria-hidden="true">
               <label for="companyWebsite">Leave blank</label>
               <input type="text" id="companyWebsite" name="company_website" tabindex="-1" autocomplete="off" />
             </div>
 
-            <!-- Step 1: Select Division -->
+            <!-- Step 1: Select Area -->
             <div class="form-group">
-              <label class="form-label">1. Select Division</label>
-              <div class="div-selector" role="radiogroup" aria-label="Choose Division">
+              <label class="form-label">1. What area is this for?</label>
+              <div class="div-selector" role="radiogroup" aria-label="Choose Service Area">
                 <label class="div-radio active" data-accent="cyan">
                   <input type="radio" name="division" value="DIV.01 Field Systems" checked />
-                  <span class="radio-code">DIV.01</span>
-                  <span class="radio-name">Field Systems</span>
+                  <span class="radio-code">HOME &amp; OFFICE</span>
+                  <span class="radio-name">Wi-Fi, Cameras &amp; Tech</span>
                 </label>
                 <label class="div-radio" data-accent="indigo">
                   <input type="radio" name="division" value="DIV.02 Digital Studio" />
-                  <span class="radio-code">DIV.02</span>
-                  <span class="radio-name">Digital Studio</span>
+                  <span class="radio-code">ONLINE</span>
+                  <span class="radio-name">Websites &amp; Socials</span>
                 </label>
                 <label class="div-radio" data-accent="amber">
                   <input type="radio" name="division" value="DIV.03 Hardware & PCB Lab" />
-                  <span class="radio-code">DIV.03</span>
-                  <span class="radio-name">Hardware &amp; PCB Lab</span>
+                  <span class="radio-code">REPAIR &amp; LAB</span>
+                  <span class="radio-name">Appliances &amp; PCBs</span>
                 </label>
               </div>
             </div>
 
-            <!-- Dynamic Division-Specific Subfields -->
+            <!-- Dynamic Subfields -->
             <div class="form-row dynamic-block" id="fields-div1">
               <div class="form-group">
-                <label class="form-label" for="fieldClientType">Property Type</label>
+                <label class="form-label" for="fieldClientType">Home or Business?</label>
                 <select id="fieldClientType" name="client_type" class="form-control">
-                  <option value="Residential (Home)">Residential (Home)</option>
-                  <option value="Commercial (Business / Office)">Commercial (Business / Office)</option>
+                  <option value="Residential (Home)">My Home (Residential)</option>
+                  <option value="Commercial (Business / Office)">My Business / Office</option>
                 </select>
               </div>
               <div class="form-group">
-                <label class="form-label" for="fieldServiceType">Primary Need</label>
+                <label class="form-label" for="fieldServiceType">What do you need help with?</label>
                 <select id="fieldServiceType" name="service_type" class="form-control">
-                  <option value="Wi-Fi / Networking Audit or Install">Wi-Fi / Networking Audit or Install</option>
-                  <option value="Security Cameras / Smart Access">Security Cameras / Smart Access</option>
-                  <option value="12-24V Low-Voltage Lighting / Hardware">12–24V Low-Voltage Lighting / Hardware</option>
-                  <option value="Smart Water / Leak Monitoring">Smart Water / Leak Monitoring</option>
-                  <option value="Flat-Rate Diagnostic / Maintenance Plan">Flat-Rate Diagnostic / Maintenance Plan</option>
+                  <option value="Wi-Fi / Networking Audit or Install">Fix Bad Wi-Fi / Internet Setup</option>
+                  <option value="Security Cameras / Smart Access">Security Cameras / Doorbell</option>
+                  <option value="12-24V Low-Voltage Lighting / Hardware">12–24V Smart Lights / Hardware Setup</option>
+                  <option value="Smart Water / Leak Monitoring">Water Leak Sensor Install</option>
+                  <option value="Flat-Rate Diagnostic / Maintenance Plan">General Checkup / Maintenance Plan</option>
                 </select>
               </div>
             </div>
 
             <div class="form-row dynamic-block" id="fields-div2" hidden>
               <div class="form-group">
-                <label class="form-label" for="digitalPackage">Interested Package</label>
+                <label class="form-label" for="digitalPackage">What are you looking for?</label>
                 <select id="digitalPackage" name="digital_package" class="form-control">
-                  <option value="Turnkey Business Launch">Turnkey Business Launch</option>
-                  <option value="Turnkey Storefront & Bold Growth">Turnkey Storefront &amp; Bold Growth</option>
+                  <option value="Turnkey Business Launch">Done-For-You Business Website</option>
+                  <option value="Turnkey Storefront & Bold Growth">Online Store &amp; Bold Social Media</option>
                   <option value="Short-Form Reels / Social Campaign">Short-Form Reels / Social Campaign</option>
-                  <option value="Custom App / À La Carte">Custom App / À La Carte</option>
+                  <option value="Custom App / À La Carte">Custom App / Something Specific</option>
                 </select>
               </div>
               <div class="form-group">
-                <label class="form-label" for="existingUrl">Current Website / Social (Optional)</label>
-                <input type="text" id="existingUrl" name="existing_url" class="form-control" placeholder="e.g., @yourbrand or currentsite.ca" />
+                <label class="form-label" for="existingUrl">Current Website or Social Page (Optional)</label>
+                <input type="text" id="existingUrl" name="existing_url" class="form-control" placeholder="e.g., @yourbusiness or yoursite.ca" />
               </div>
             </div>
 
             <div class="dynamic-block" id="fields-div3" hidden>
               <div class="form-row">
                 <div class="form-group">
-                  <label class="form-label" for="labTrack">Hardware Lab Track</label>
+                  <label class="form-label" for="labTrack">What do you need?</label>
                   <select id="labTrack" name="lab_track" class="form-control">
-                    <option value="Appliance Diagnostics & Repair">Appliance Diagnostics &amp; Repair</option>
-                    <option value="Mail-In Control Board Repair (RMA)">Mail-In Control Board Repair (RMA)</option>
-                    <option value="Local London Drop-Off Repair">Local London Drop-Off Repair</option>
-                    <option value="Custom PCB Design & Prototyping">Custom PCB Design &amp; Prototyping</option>
+                    <option value="Appliance Diagnostics & Repair">Appliance Repair / Diagnosis</option>
+                    <option value="Mail-In Control Board Repair (RMA)">Mail-In Control Board Repair (AC / Appliance)</option>
+                    <option value="Local London Drop-Off Repair">Local London Electronics Drop-Off</option>
+                    <option value="Custom PCB Design & Prototyping">Custom Circuit Board (PCB) Design</option>
                   </select>
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="boardModel">Appliance / Equipment / Board Model #</label>
-                  <input type="text" id="boardModel" name="board_model" class="form-control" placeholder="e.g., Washer / Fridge / Carrier AC Board Model #" />
+                  <label class="form-label" for="boardModel">Model Number (If You Have It)</label>
+                  <input type="text" id="boardModel" name="board_model" class="form-control" placeholder="e.g., Washer, Fridge, or AC Board #" />
                 </div>
               </div>
               <div class="form-group">
-                <label class="form-label" for="pcbPhotos">Top &amp; Bottom PCB Photos (Optional Triage — JPG/PNG, max 5 MB each)</label>
+                <label class="form-label" for="pcbPhotos">Photos of the Board or Label (Optional — helps us check faster)</label>
                 <input type="file" id="pcbPhotos" name="pcb_photos" class="form-control file-input" accept="image/jpeg,image/png,image/webp" multiple />
                 <div class="file-feedback" id="fileFeedback"></div>
               </div>
@@ -623,7 +659,7 @@
 
             <!-- Preferred Reply Method -->
             <div class="form-group">
-              <label class="form-label">Preferred Follow-Up Method</label>
+              <label class="form-label">Best way to reach you?</label>
               <div class="reply-pills">
                 <label class="reply-pill active">
                   <input type="radio" name="reply_method" value="Phone Call" checked />
@@ -631,7 +667,7 @@
                 </label>
                 <label class="reply-pill">
                   <input type="radio" name="reply_method" value="Text / SMS" />
-                  <span>Text / SMS</span>
+                  <span>Text Message</span>
                 </label>
                 <label class="reply-pill">
                   <input type="radio" name="reply_method" value="Email" />
@@ -640,17 +676,17 @@
               </div>
             </div>
 
-            <!-- Project / Issue Details -->
+            <!-- Plain-English Details -->
             <div class="form-group">
-              <label class="form-label" for="details">Describe Your Issue or Project *</label>
-              <textarea id="details" name="details" rows="4" class="form-control" placeholder="Tell us what's happening, what you're looking to build, or symptoms you're seeing..." required></textarea>
+              <label class="form-label" for="details">Tell us what's happening (plain English is great!) *</label>
+              <textarea id="details" name="details" rows="4" class="form-control" placeholder="Example: Our basement Wi-Fi keeps cutting out, or my AC control board stopped clicking on..." required></textarea>
             </div>
 
             <div class="form-submit-row">
               <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
-                Submit Request to Specialist Queue
+                Send My Request
               </button>
-              <span class="small-muted">Protected intake · Direct to 3DT division queue</span>
+              <span class="small-muted">No obligation · We'll reply via your chosen method</span>
             </div>
 
             <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
@@ -673,14 +709,14 @@
       </div>
 
       <div class="footer-col">
-        <span class="mono-label">DIVISIONS</span>
-        <a href="#field-systems">DIV.01 Field Systems</a>
-        <a href="#digital-studio">DIV.02 Digital Studio</a>
-        <a href="#hardware-lab">DIV.03 Hardware &amp; PCB Lab</a>
+        <span class="mono-label">SERVICES</span>
+        <a href="#services" class="nav-tab-jump" data-tab="div1">Home &amp; Office Tech</a>
+        <a href="#services" class="nav-tab-jump" data-tab="div2">Websites &amp; Social Media</a>
+        <a href="#services" class="nav-tab-jump" data-tab="div3">Appliance &amp; PCB Lab</a>
       </div>
 
       <div class="footer-col">
-        <span class="mono-label">DOMAINS &amp; CONTACT</span>
+        <span class="mono-label">CONTACT</span>
         <a href="mailto:contact@thirddimensiontek.ca">contact@thirddimensiontek.ca</a>
         <span class="small-muted">thirddimensiontek.ca · 3dtek.ca</span>
       </div>
@@ -689,10 +725,46 @@
     <div class="container footer-bottom">
       <p class="small-muted">
         &copy; <span id="year">2027</span> Third Dimension Tek. All rights reserved.
-        Field services cover low-voltage (12–24V max) &amp; smart monitoring only; not licensed electrical or plumbing contractors.
+        On-site services cover low-voltage (12–24V max) &amp; smart monitoring only; not licensed electrical or plumbing contractors.
       </p>
     </div>
   </footer>
+
+  <!-- FLOATING 3DT ASSISTANT CHAT WIDGET ("DO WE DO THAT?") -->
+  <div class="chat-launcher-wrap">
+    <button type="button" class="chat-launcher" id="chatLauncher" aria-label="Ask Third Dimension Tek Assistant">
+      <span class="chat-pulse"></span>
+      <span class="chat-launcher-text">Not sure? Ask 3DT</span>
+    </button>
+  </div>
+
+  <aside class="chat-drawer" id="chatDrawer" aria-label="Third Dimension Tek Service Assistant" hidden>
+    <div class="chat-header">
+      <div class="chat-header-id">
+        <span class="status-dot"></span>
+        <div>
+          <strong>3DT Service Helper</strong>
+          <span>Ask if we do it &amp; how it works</span>
+        </div>
+      </div>
+      <button type="button" class="chat-close" id="chatClose" aria-label="Close chat">&times;</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <div class="chat-quick-chips" id="chatQuickChips">
+      <button type="button" class="chat-chip" data-q="Do you fix slow home Wi-Fi?">Fix home Wi-Fi?</button>
+      <button type="button" class="chat-chip" data-q="Do you repair appliances or AC boards?">Appliances / AC boards?</button>
+      <button type="button" class="chat-chip" data-q="Do you do electrical outlets or plumbing?">Electrical / plumbing?</button>
+      <button type="button" class="chat-chip" data-q="Can you build my website and social media?">Websites &amp; socials?</button>
+      <button type="button" class="chat-chip" data-q="How does mail-in repair work?">Mail-in repair?</button>
+    </div>
+
+    <form class="chat-input-row" id="chatForm">
+      <input type="text" id="chatInput" class="chat-input" placeholder="Ask e.g. 'Can you fix my fridge board?'" autocomplete="off" />
+      <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+    </form>
+  </aside>
 
   <script src="./app.js"></script>
 </body>

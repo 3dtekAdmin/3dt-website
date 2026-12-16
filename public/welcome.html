@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Third Dimension Tek — Meet TEK-BOT</title>
+  <meta name="theme-color" content="#0D1117" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .welcome-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: #0D1117;
+    }
+
+    .welcome-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid #2A3441;
+      background: rgba(13, 17, 23, 0.92);
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .welcome-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.75rem 1.25rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-glow {
+      position: absolute;
+      width: 620px;
+      height: 620px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.14) 0%, rgba(99, 102, 241, 0.06) 45%, transparent 72%);
+      pointer-events: none;
+    }
+
+    /* STAGE 1: BOOT TERMINAL */
+    .boot-terminal {
+      position: relative;
+      z-index: 2;
+      width: min(650px, 100%);
+      background: #0A0E14;
+      border: 1px solid #2A3441;
+      border-radius: 12px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 40px rgba(0, 212, 255, 0.08);
+      overflow: hidden;
+      transition: opacity 300ms ease, transform 300ms ease;
+    }
+
+    .boot-terminal.fade-out { opacity: 0; transform: scale(0.96) translateY(-10px); }
+    .boot-terminal[hidden] { display: none; }
+
+    .term-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 1rem;
+      background: #161B22;
+      border-bottom: 1px solid #2A3441;
+    }
+
+    .term-dots { display: flex; gap: 0.45rem; }
+    .term-dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .term-dots span:nth-child(1) { background: #00D4FF; }
+    .term-dots span:nth-child(2) { background: #6366F1; }
+    .term-dots span:nth-child(3) { background: #F59E0B; }
+    .term-title { font-family: var(--font-mono); font-size: 0.74rem; color: #94A3B8; }
+
+    .term-body {
+      padding: 1.4rem 1.5rem 1.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.75;
+      color: #CBD5E1;
+      min-height: 245px;
+    }
+
+    .term-line { opacity: 0; transform: translateY(4px); animation: lineIn 220ms ease forwards; }
+    @keyframes lineIn { to { opacity: 1; transform: translateY(0); } }
+
+    .ok-tag { color: #00D4FF; font-weight: 600; }
+    .dim-tag { color: #64748B; }
+    .amber-tag { color: #F59E0B; }
+    .indigo-tag { color: #818CF8; }
+
+    .boot-progress-wrap {
+      margin-top: 1.15rem;
+      height: 6px;
+      width: 100%;
+      background: #161B22;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #2A3441;
+    }
+
+    .boot-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00D4FF, #6366F1, #F59E0B);
+      border-radius: 999px;
+      transition: width 260ms ease;
+    }
+
+    .term-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1.25rem;
+      border-top: 1px solid #2A3441;
+      background: #0D1117;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #94A3B8;
+    }
+
+    .skip-link {
+      background: transparent;
+      border: 1px solid #2A3441;
+      color: #94A3B8;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .skip-link:hover, .skip-link.active-toggle { border-color: #00D4FF; color: #00D4FF; }
+
+    /* STAGE 2: INTERACTIVE SMILEY COMPUTER */
+    .bot-experience {
+      position: relative;
+      z-index: 2;
+      width: min(860px, 100%);
+      display: grid;
+      gap: 1.25rem;
+      animation: popUp 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .bot-experience[hidden] { display: none; }
+    @keyframes popUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .bot-hero-card {
+      background: rgba(22, 27, 34, 0.95);
+      border: 1px solid #3A4758;
+      border-radius: 14px;
+      padding: 1.65rem;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .computer-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .smiley-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 150ms ease;
+    }
+    .smiley-btn:hover { transform: scale(1.04); }
+    .smiley-btn:active { transform: scale(0.96); }
+
+    .smiley-pc {
+      width: 185px;
+      height: auto;
+      filter: drop-shadow(0 12px 24px rgba(0, 212, 255, 0.2));
+      animation: floatBot 3.4s ease-in-out infinite;
+    }
+
+    @keyframes floatBot {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .bot-eye { transform-origin: center; animation: blinkEye 4.6s infinite; }
+    @keyframes blinkEye {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.12); }
+    }
+
+    .think-dot { animation: pulseThink 0.9s infinite ease-in-out; }
+    .think-dot:nth-child(2) { animation-delay: 0.18s; }
+    .think-dot:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes pulseThink {
+      0%, 100% { opacity: 0.3; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-4px); }
+    }
+
+    .bot-status-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(0, 212, 255, 0.12);
+      border: 1px solid rgba(0, 212, 255, 0.4);
+      color: #00D4FF;
+      text-align: center;
+    }
+
+    .pet-hint {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: #64748B;
+    }
+
+    .speech-bubble {
+      background: #0D1117;
+      border: 1px solid #2A3441;
+      border-left: 3px solid #00D4FF;
+      border-radius: 10px;
+      padding: 1.05rem 1.25rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .speech-bubble h1 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); color: #F8FAFC; margin-bottom: 0.35rem; }
+    .speech-bubble p { font-size: 0.94rem; color: #CBD5E1; margin-bottom: 0; }
+
+    /* Category Pills for Quick Options */
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .cat-tab {
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      background: #0D1117;
+      border: 1px solid #2A3441;
+      color: #94A3B8;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .cat-tab.active {
+      border-color: #00D4FF;
+      background: rgba(0, 212, 255, 0.12);
+      color: #00D4FF;
+    }
+
+    .bot-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .bot-opt-btn {
+      text-align: left;
+      padding: 0.68rem 0.85rem;
+      background: #0D1117;
+      border: 1px solid #3A4758;
+      border-radius: 8px;
+      color: #F8FAFC;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+    }
+    .bot-opt-btn:hover { border-color: #00D4FF; background: rgba(0, 212, 255, 0.1); transform: translateY(-1px); }
+
+    /* Conversation + Inline Quick-Ticket Panel */
+    .bot-convo-panel {
+      background: rgba(22, 27, 34, 0.95);
+      border: 1px solid #2A3441;
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .bot-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+
+    .bot-input-form { display: flex; gap: 0.6rem; }
+    .bot-input-form input {
+      flex: 1;
+      padding: 0.75rem 0.95rem;
+      background: #0D1117;
+      border: 1px solid #3A4758;
+      border-radius: 8px;
+      color: #F8FAFC;
+      font-size: 0.94rem;
+    }
+    .bot-input-form input:focus { outline: none; border-color: #00D4FF; }
+
+    /* Inline Quick Handoff Form (auto-copies chat into live /api/intake!) */
+    .handoff-drawer {
+      background: #0D1117;
+      border: 1px solid rgba(0, 212, 255, 0.45);
+      border-radius: 10px;
+      padding: 1.15rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+    .handoff-drawer[hidden] { display: none; }
+    .handoff-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.65rem; }
+
+    .bot-bottom-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.35rem;
+      font-size: 0.84rem;
+      color: #94A3B8;
+    }
+
+    @media (max-width: 740px) {
+      .bot-hero-card { grid-template-columns: 1fr; text-align: center; }
+      .speech-bubble { text-align: left; }
+      .bot-options-grid, .handoff-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="welcome-page grid-bg">
+
+  <!-- Top Bar -->
+  <header class="welcome-topbar">
+    <a href="./index.html" class="brand-lockup" aria-label="Third Dimension Tek Home">
+      <svg class="brand-mark" width="32" height="32" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <path d="M60 8 L105 34 L94 40.3 L60 20.7 L26 40.3 L15 34 Z" fill="#F8FAFC"/>
+        <path d="M60 27.5 L87.5 43.4 L78 48.9 L60 38.5 L42 48.9 L32.5 43.4 Z" fill="#F8FAFC"/>
+        <path d="M15 41.5 L26 47.8 L26 87 L56 104.3 L56 116 L15 92.3 Z" fill="#F8FAFC"/>
+        <path d="M32.5 51.6 L42 57.1 L42 78.2 L56 86.3 L56 97.3 L32.5 83.7 Z" fill="#F8FAFC"/>
+        <path d="M105 41.5 L105 92.3 L64 116 L64 104.3 L94 87 L94 47.8 Z" fill="#F8FAFC"/>
+        <path d="M87.5 51.6 L87.5 83.7 L64 97.3 L64 86.3 L78 78.2 L78 57.1 Z" fill="#F8FAFC"/>
+        <polygon points="60,46.5 71.7,53.25 71.7,66.75 60,73.5 48.3,66.75 48.3,53.25" fill="#00D4FF"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">THIRD DIMENSION <span class="accent-cyan">TEK</span></span>
+        <span class="brand-sub">TEK-BOT // LIVE AI ASSISTANT</span>
+      </div>
+    </a>
+
+    <div class="topbar-controls">
+      <button type="button" class="skip-link" id="sfxToggleBtn">SFX: OFF</button>
+      <button type="button" class="skip-link" id="replayBootBtn">&#8635; Replay Boot</button>
+      <a href="./index.html" class="btn btn-ghost btn-sm">Full Website &rarr;</a>
+    </div>
+  </header>
+
+  <main class="welcome-stage">
+    <div class="stage-glow" aria-hidden="true"></div>
+
+    <!-- STAGE 1: BOOT CODE ANIMATION -->
+    <section class="boot-terminal" id="bootTerminal" aria-label="System Boot Animation">
+      <div class="term-bar">
+        <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span class="term-title">3DT_TEKBOT // BOOT_SEQ.SH</span>
+        <button type="button" class="skip-link" id="skipBootBtn">Skip &rarr;</button>
+      </div>
+      <div class="term-body" id="termLines"></div>
+      <div class="term-footer">
+        <span id="bootPercent">INITIALIZING... 0%</span>
+        <span>THIRD DIMENSION TEK · LONDON, ON</span>
+      </div>
+    </section>
+
+    <!-- STAGE 2: INTERACTIVE SMILEY COMPUTER -->
+    <section class="bot-experience" id="botExperience" hidden>
+      <div class="bot-hero-card">
+        <div class="computer-wrap">
+          <button type="button" class="smiley-btn" id="petBotBtn" title="Click TEK-BOT!">
+            <svg class="smiley-pc" viewBox="0 0 200 185" fill="none" aria-label="Interactive TEK-BOT Computer Mascot">
+              <rect x="18" y="12" width="164" height="122" rx="18" fill="#161B22" stroke="#3A4758" stroke-width="3.5"/>
+              <line x1="38" y1="20" x2="162" y2="20" stroke="#00D4FF" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/>
+              <rect x="30" y="26" width="140" height="90" rx="10" fill="#0A0E14" stroke="#00D4FF" stroke-width="2"/>
+              <rect x="32" y="28" width="136" height="86" rx="8" fill="url(#screenGrad)" opacity="0.24"/>
+
+              <!-- FACE 1: NORMAL BLINK -->
+              <g id="face-normal">
+                <ellipse class="bot-eye" cx="76" cy="64" rx="7" ry="10" fill="#00D4FF"/>
+                <ellipse class="bot-eye" cx="124" cy="64" rx="7" ry="10" fill="#00D4FF"/>
+                <circle cx="78" cy="60" r="2.2" fill="#F8FAFC"/>
+                <circle cx="126" cy="60" r="2.2" fill="#F8FAFC"/>
+                <ellipse cx="60" cy="77" rx="6" ry="3.2" fill="#6366F1" opacity="0.45"/>
+                <ellipse cx="140" cy="77" rx="6" ry="3.2" fill="#6366F1" opacity="0.45"/>
+                <path d="M80 83 Q100 101 120 83" stroke="#00D4FF" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <!-- FACE 2: EXCITED / HAPPY -->
+              <g id="face-excited" style="display:none;">
+                <path d="M67 66 Q76 54 85 66" stroke="#00D4FF" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                <path d="M115 66 Q124 54 133 66" stroke="#00D4FF" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                <ellipse cx="60" cy="76" rx="6.5" ry="3.5" fill="#F59E0B" opacity="0.55"/>
+                <ellipse cx="140" cy="76" rx="6.5" ry="3.5" fill="#F59E0B" opacity="0.55"/>
+                <path d="M77 81 Q100 105 123 81" stroke="#00D4FF" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <!-- FACE 3: THINKING -->
+              <g id="face-thinking" style="display:none;">
+                <circle class="think-dot" cx="80" cy="70" r="6" fill="#00D4FF"/>
+                <circle class="think-dot" cx="100" cy="70" r="6" fill="#6366F1"/>
+                <circle class="think-dot" cx="120" cy="70" r="6" fill="#F59E0B"/>
+              </g>
+
+              <!-- FACE 4: WINK -->
+              <g id="face-wink" style="display:none;">
+                <ellipse cx="76" cy="64" rx="7" ry="10" fill="#00D4FF"/>
+                <circle cx="78" cy="60" r="2.2" fill="#F8FAFC"/>
+                <path d="M115 65 Q124 57 133 65" stroke="#00D4FF" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                <ellipse cx="60" cy="77" rx="6" ry="3.2" fill="#6366F1" opacity="0.45"/>
+                <ellipse cx="140" cy="77" rx="6" ry="3.2" fill="#F59E0B" opacity="0.45"/>
+                <path d="M81 84 Q102 100 121 82" stroke="#00D4FF" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <!-- FACE 5: CURIOUS / HMM -->
+              <g id="face-curious" style="display:none;">
+                <ellipse cx="76" cy="65" rx="6.5" ry="8" fill="#00D4FF"/>
+                <ellipse cx="124" cy="62" rx="8" ry="11" fill="#00D4FF"/>
+                <circle cx="78" cy="62" r="2" fill="#F8FAFC"/>
+                <circle cx="126" cy="58" r="2.5" fill="#F8FAFC"/>
+                <path d="M86 88 Q100 84 114 88" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <circle cx="158" cy="125" r="3.2" fill="#00D4FF"/>
+              <line x1="36" y1="125" x2="56" y2="125" stroke="#2A3441" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="62" y1="125" x2="74" y2="125" stroke="#2A3441" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="84" y="134" width="32" height="18" rx="3" fill="#1C232E" stroke="#3A4758" stroke-width="2.5"/>
+              <rect x="54" y="152" width="92" height="14" rx="7" fill="#161B22" stroke="#3A4758" stroke-width="3"/>
+              <line x1="74" y1="159" x2="126" y2="159" stroke="#00D4FF" stroke-width="2" stroke-opacity="0.5" stroke-linecap="round"/>
+
+              <defs>
+                <linearGradient id="screenGrad" x1="32" y1="28" x2="168" y2="114" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#00D4FF"/>
+                  <stop offset="1" stop-color="#6366F1"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </button>
+          <span class="bot-status-pill" id="botMoodLabel">ONLINE · LIVE AI READY</span>
+          <span class="pet-hint">(Psst — tap my screen!)</span>
+        </div>
+
+        <div>
+          <div class="speech-bubble">
+            <h1 id="botHeadline">Oh, hi there! How are you today?</h1>
+            <p id="botSubline">
+              I'm <strong>TEK-BOT</strong> at Third Dimension Tek. Tell me whatever tech headache you're dealing with in plain English — or tap a quick topic below!
+            </p>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="cat-tabs" id="catTabs">
+            <button type="button" class="cat-tab active" data-cat="home">Home Tech</button>
+            <button type="button" class="cat-tab" data-cat="business">Business &amp; Web</button>
+            <button type="button" class="cat-tab" data-cat="repair">Appliances &amp; PCBs</button>
+            <button type="button" class="cat-tab" data-cat="quick">Common Questions</button>
+          </div>
+
+          <div class="bot-options-grid" id="botOptionsGrid"></div>
+        </div>
+      </div>
+
+      <!-- Conversation + Live Ticket Handoff -->
+      <div class="bot-convo-panel">
+        <div class="bot-thread" id="botThread" hidden></div>
+
+        <!-- Inline 1-Click Handoff Form (Auto-copies chat into live Sheet & Gmail!) -->
+        <form class="handoff-drawer" id="handoffDrawer" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <div>
+              <span class="mono-label accent-cyan">SEND THIS CHAT TO A REAL 3DT TECH</span>
+              <div class="small-muted">We'll attach our conversation automatically — no need to re-type!</div>
+            </div>
+            <button type="button" class="skip-link" id="closeHandoffBtn">&times; Close</button>
+          </div>
+
+          <div class="handoff-grid">
+            <input type="text" id="hoName" class="form-control" placeholder="Your Name *" required />
+            <input type="tel" id="hoPhone" class="form-control" placeholder="Phone # *" required />
+            <input type="email" id="hoEmail" class="form-control" placeholder="Email *" required />
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <span class="small-muted">Reply via:</span>
+              <select id="hoReply" class="form-control" style="width:auto;padding:0.45rem 0.7rem;">
+                <option value="Phone Call">Phone Call</option>
+                <option value="Text / SMS">Text Message</option>
+                <option value="Email">Email</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm" id="hoSubmitBtn">Send Chat to Specialist &rarr;</button>
+          </div>
+          <div id="hoStatus" class="form-status" hidden></div>
+        </form>
+
+        <form class="bot-input-form" id="botInputForm">
+          <input type="text" id="botTextInput" placeholder="Explain your issue in plain English... (e.g. 'My basement Wi-Fi dies during Zoom calls')" autocomplete="off" />
+          <button type="submit" class="btn btn-primary" id="botAskBtn">Ask</button>
+        </form>
+
+        <div class="bot-bottom-links">
+          <span id="aiModeNote">Powered by Cloudflare Workers AI (when live) · Friendly local fallback offline</span>
+          <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
+            <button type="button" class="skip-link" id="openHandoffBtn">Send Chat to a Real Tech</button>
+            <a href="./index.html" class="card-link accent-cyan">Open Full Website &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./welcome.js"></script>
+</body>
+</html>

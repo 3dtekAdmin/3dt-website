@@ -1,23 +1,225 @@
 /**
- * Third Dimension Tek — Interactive Site Logic (v2)
- * -------------------------------------------------
- * Centralized SITE_CONFIG at the top makes updating your Twilio 519 number
- * or AI scheduling link a 5-second edit once compliance finishes.
+ * Third Dimension Tek — Friendly Guided UX, Tabs & Service Assistant (v3)
+ * -----------------------------------------------------------------------
+ * Edit SITE_CONFIG below once Twilio approves your 519/226 number.
  */
 
 const SITE_CONFIG = {
-  // Replace once Twilio Canadian compliance approves your 519/226 number
   phoneDisplay: '{Provisioning}',
   phoneHref: '', // e.g., 'tel:+15195550133'
   apiEndpoint: '/api/intake'
 };
 
+/* Guided 2-Step Helper Data (Plain English) */
+const GUIDE_FLOWS = {
+  home: [
+    {
+      label: 'My Wi-Fi is slow or drops out',
+      div: 'div1',
+      accent: 'cyan',
+      service: 'Wi-Fi / Networking Audit or Install',
+      title: 'Yes — we fix home Wi-Fi dead zones & drops!',
+      text: 'We come to your home in London & surrounding areas, test where your signal is dropping, and install reliable, tested routers or access points so every room (even the basement) stays fast.',
+      prefill: 'My home Wi-Fi is slow or drops out in certain rooms and I need help fixing it.'
+    },
+    {
+      label: 'Install security cameras or doorbell',
+      div: 'div1',
+      accent: 'cyan',
+      service: 'Security Cameras / Smart Access',
+      title: 'Yes — we install & fix cameras and video doorbells!',
+      text: 'We mount and configure wired or Wi-Fi cameras, video doorbells, and local recording — no pushy monthly cloud fees required.',
+      prefill: 'I would like help installing or fixing security cameras / a video doorbell at home.'
+    },
+    {
+      label: 'Smart lights (12–24V) or water leak sensors',
+      div: 'div1',
+      accent: 'cyan',
+      service: 'Smart Water / Leak Monitoring',
+      title: 'Yes — we set up smart leak sensors & 12–24V lights!',
+      text: 'We install smart leak detectors under sinks/basements (that alert your phone) and troubleshoot or install 12–24V low-voltage smart lighting. (High-voltage 120V electrical & pipe cutting stay with licensed trades.)',
+      prefill: 'I need help with 12-24V smart lighting or installing smart water leak sensors at home.'
+    },
+    {
+      label: 'My washer, fridge, or AC board broke',
+      div: 'div3',
+      accent: 'amber',
+      labTrack: 'Appliance Diagnostics & Repair',
+      title: 'Yes — we repair appliances & control boards!',
+      text: 'Many appliances fail from a single bad relay, sensor, capacitor, or control board. Send us your model number and photos first so we can confirm we can help before you pay a dime.',
+      prefill: 'My home appliance or AC control board stopped working properly. Here is what is happening:'
+    }
+  ],
+  business: [
+    {
+      label: 'Office/shop Wi-Fi, cameras & cabling',
+      div: 'div1',
+      accent: 'cyan',
+      service: 'Wi-Fi / Networking Audit or Install',
+      clientType: 'Commercial (Business / Office)',
+      title: 'Yes — we upgrade & clean up business tech!',
+      text: 'We separate staff and guest Wi-Fi, clean up messy network racks, install local-recording security cameras, and offer ongoing care plans with a priority support code.',
+      prefill: 'We need help with business Wi-Fi, network cleanup, or security cameras at our location.'
+    },
+    {
+      label: 'Build a done-for-you business website',
+      div: 'div2',
+      accent: 'indigo',
+      pkg: 'Turnkey Business Launch',
+      title: 'Yes — we build fast, done-for-you websites!',
+      text: 'We handle the entire launch for you: clean mobile-friendly site, domain, business email, Google profile, and contact/booking forms — zero tech stress.',
+      prefill: 'I want a clean, done-for-you website for my business.'
+    },
+    {
+      label: 'Online store & bold social media / Reels',
+      div: 'div2',
+      accent: 'indigo',
+      pkg: 'Turnkey Storefront & Bold Growth',
+      title: 'Yes — we build storefronts & scroll-stopping Reels!',
+      text: 'Our creative team sets up your online store and builds bold, confident short-form video campaigns that actually get local and online buyers noticing your brand.',
+      prefill: 'I am interested in an online storefront and/or bold Reels & social media campaigns.'
+    },
+    {
+      label: 'Commercial equipment or control board repair',
+      div: 'div3',
+      accent: 'amber',
+      labTrack: 'Mail-In Control Board Repair (RMA)',
+      title: 'Yes — we repair commercial control boards & equipment!',
+      text: 'Skip 6-week OEM backorders. Send photos of the board or equipment first, and we will verify feasibility for local London drop-off or tracked mail-in repair.',
+      prefill: 'We have a commercial control board or specialized piece of equipment that needs repair.'
+    }
+  ],
+  custom: [
+    {
+      label: 'Mail in an AC / HVAC or appliance control board',
+      div: 'div3',
+      accent: 'amber',
+      labTrack: 'Mail-In Control Board Repair (RMA)',
+      title: 'Yes — Canada-wide mail-in board repair!',
+      text: 'Step 1: Send top & bottom photos in our form below. Step 2: We confirm we can fix it and send your ticket # & packing guide. Step 3: We replace failed parts (caps/relays/traces), test it, and mail it back safely.',
+      prefill: 'I want to mail in an AC/HVAC or appliance control board for repair. Model / symptoms:'
+    },
+    {
+      label: 'Design & build a custom circuit board (PCB)',
+      div: 'div3',
+      accent: 'amber',
+      labTrack: 'Custom PCB Design & Prototyping',
+      title: 'Yes — full-lifecycle custom PCB studio!',
+      text: 'Tell us what you want your board to do in plain English. We handle planning, schematic & PCB design, fabrication, hand assembly, and bench testing — priced clearly by milestone.',
+      prefill: 'I need a custom circuit board (PCB) designed, built, and tested. Here is my idea:'
+    },
+    {
+      label: 'Not sure if my electronic device can be fixed',
+      div: 'div3',
+      accent: 'amber',
+      labTrack: 'Local London Drop-Off Repair',
+      title: 'Send us a photo — we review case-by-case!',
+      text: 'Our main focus is appliances, control boards, and custom PCBs, and we are happy to look at other electronics after seeing a quick photo and description.',
+      prefill: 'I have an electronic device I am hoping you can look at and possibly repair:'
+    }
+  ]
+};
+
+/* Smart Conversational Service Assistant (Zero-Cost Client Engine — Worker AI Ready) */
+function answerAssistantQuestion(rawText) {
+  const q = rawText.toLowerCase();
+
+  if (/(120v|240v|breaker|panel|outlet|electrician|plumber|cut pipe|solder pipe|pipe)/.test(q)) {
+    return {
+      text: "Great question! We are <strong>not licensed electricians or plumbers</strong>, so we don't wire 120V/240V wall power, breaker panels, or cut plumbing pipes. We <strong>do</strong> handle all <strong>12–24V low-voltage lighting &amp; tech</strong>, Wi-Fi, cameras, and non-invasive smart water leak sensors!",
+      actionLabel: 'Ask About Low-Voltage / Leak Sensors',
+      div: 'div1'
+    };
+  }
+
+  if (/(wifi|wi-fi|internet|router|modem|network|dead zone|basement|mesh|ethernet|cable|camera|doorbell|security|cctv|ring|reolink|unifi)/.test(q)) {
+    return {
+      text: "<strong>Yes — we do that every day!</strong> Through our Home &amp; Office Tech team (London, ON &amp; surrounding areas), we fix slow/dropping Wi-Fi, install security cameras &amp; doorbells, clean up cables, and do flat-rate checkups. Just fill out our quick form and choose Phone, Text, or Email reply.",
+      actionLabel: 'Start a Wi-Fi / Camera Request',
+      div: 'div1'
+    };
+  }
+
+  if (/(water|leak|flood|sensor|light|led|smart home|thermostat|12v|24v)/.test(q)) {
+    return {
+      text: "<strong>Yes!</strong> We install smart water/leak detection sensors (so your phone alerts you before water causes damage) and install or fix <strong>12–24V low-voltage smart lighting</strong> and smart home hubs in London &amp; surrounding areas.",
+      actionLabel: 'Request Smart Tech Help',
+      div: 'div1'
+    };
+  }
+
+  if (/(website|web site|store|shopify|ecommerce|e-commerce|social|reel|tiktok|instagram|marketing|logo|brand|app|seo)/.test(q)) {
+    return {
+      text: "<strong>Yes!</strong> Our Digital Studio builds done-for-you business websites, online storefronts, custom web apps, and bold short-form Reels &amp; social campaigns — available remotely anywhere. We keep packages simple and handle all the tech setup for you.",
+      actionLabel: 'Inquire About Web & Socials',
+      div: 'div2'
+    };
+  }
+
+  if (/(mail|ship|canada|send in|rma|how does mail)/.test(q)) {
+    return {
+      text: "<strong>Mail-in repair is super easy (3 steps):</strong><br/>1) Submit our form below with top &amp; bottom photos of your board first so we confirm we can help before you pay to ship.<br/>2) We send you a ticket # and safe packing tips for tracked Canada-wide shipping.<br/>3) We repair, bench-test, and ship it back in an anti-static bag!",
+      actionLabel: 'Start a Mail-In Photo Check',
+      div: 'div3',
+      labTrack: 'Mail-In Control Board Repair (RMA)'
+    };
+  }
+
+  if (/(pcb|circuit|schematic|custom board|prototype|design a board|engineering)/.test(q)) {
+    return {
+      text: "<strong>Yes — that's our specialty!</strong> We handle full-lifecycle custom PCBs from plain-English idea → schematic &amp; layout → fabricated prototype → bench assembly &amp; testing, priced clearly by milestone.",
+      actionLabel: 'Start a Custom PCB Inquiry',
+      div: 'div3',
+      labTrack: 'Custom PCB Design & Prototyping'
+    };
+  }
+
+  if (/(appliance|washer|dryer|fridge|refrigerator|dishwasher|oven|stove|ac |hvac|furnace|control board|capacitor|relay|solder|repair|broken|fix)/.test(q)) {
+    return {
+      text: "<strong>Yes — we repair appliances, AC/HVAC control boards, and specialized electronics!</strong> Many failures come down to a bad capacitor, relay, sensor, or board trace. Send us your model # and a quick photo in the form below and we'll let you know right away if we can fix it.",
+      actionLabel: 'Start an Appliance / Board Repair',
+      div: 'div3',
+      labTrack: 'Appliance Diagnostics & Repair'
+    };
+  }
+
+  if (/(phone|iphone|samsung|screen|battery)/.test(q)) {
+    return {
+      text: "Our main focus is appliances, control boards, specialized electronics, and custom PCBs — though we occasionally review other electronics case-by-case. Drop a quick note in our form with what device you have and we'll give you an honest yes or no!",
+      actionLabel: 'Ask About My Device',
+      div: 'div3'
+    };
+  }
+
+  if (/(price|cost|much|rate|quote|free|fee)/.test(q)) {
+    return {
+      text: "We keep pricing straightforward:<br/>• <strong>Home &amp; Office Tech:</strong> Flat-rate checkup/diagnostic + hourly labor &amp; tested hardware (plus optional care plans).<br/>• <strong>Web &amp; Social:</strong> Simple done-for-you packages or custom quotes.<br/>• <strong>Repairs &amp; PCBs:</strong> Free photo pre-check first, then a clear quote before we do the work.",
+      actionLabel: 'Request a Clear Quote',
+      div: 'div1'
+    };
+  }
+
+  if (/(where|london|area|location|near|ontario|hours|book|schedule)/.test(q)) {
+    return {
+      text: "We're based in <strong>London, Ontario</strong>! On-site Home &amp; Office Tech visits serve London &amp; surrounding areas (with easy automated scheduling). Websites, Social Media, Mail-In Board Repairs, and Custom PCBs serve clients <strong>across Canada</strong>.",
+      actionLabel: 'Send Us a Request',
+      div: 'div1'
+    };
+  }
+
+  return {
+    text: "Great question! In short, we cover three areas:<br/>1) <strong>Home &amp; Office Tech</strong> (Wi-Fi, cameras, 12–24V smart lights, leak sensors)<br/>2) <strong>Websites &amp; Bold Social Media</strong><br/>3) <strong>Appliance, Control Board &amp; Custom PCB Lab</strong><br/>Tell us what you need in the form below and a real specialist will reply by Phone, Text, or Email!",
+    actionLabel: 'Open the Quick Request Form',
+    div: 'div1'
+  };
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  // Copyright year (locked to 2027 launch year minimum, auto-advances in 2028+)
+  // Copyright year (2027 launch year minimum)
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = Math.max(2027, new Date().getFullYear());
 
-  // Phone config display
+  // Phone display
   const phoneEl = document.getElementById('displayPhone');
   if (phoneEl) {
     if (SITE_CONFIG.phoneHref) {
@@ -27,21 +229,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Mobile Menu Toggle
+  // Mobile Menu
   const menuBtn = document.getElementById('mobileMenuBtn');
   const mobileNav = document.getElementById('mobileNav');
   if (menuBtn && mobileNav) {
     menuBtn.addEventListener('click', () => {
       const isHidden = mobileNav.hasAttribute('hidden');
-      if (isHidden) {
-        mobileNav.removeAttribute('hidden');
-        menuBtn.setAttribute('aria-expanded', 'true');
-      } else {
-        mobileNav.setAttribute('hidden', '');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      }
+      mobileNav.toggleAttribute('hidden', !isHidden);
+      menuBtn.setAttribute('aria-expanded', String(isHidden));
     });
-
     mobileNav.querySelectorAll('.mobile-link').forEach((link) => {
       link.addEventListener('click', () => {
         mobileNav.setAttribute('hidden', '');
@@ -50,7 +246,41 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Division Form Switching
+  // ========================================================================
+  // SERVICE TABS
+  // ========================================================================
+  const serviceTabs = document.querySelectorAll('.service-tab');
+  const tabPanels = {
+    div1: document.getElementById('panel-div1'),
+    div2: document.getElementById('panel-div2'),
+    div3: document.getElementById('panel-div3')
+  };
+
+  function activateServiceTab(tabKey) {
+    serviceTabs.forEach((btn) => {
+      const active = btn.dataset.tab === tabKey;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    Object.entries(tabPanels).forEach(([key, panel]) => {
+      if (!panel) return;
+      panel.toggleAttribute('hidden', key !== tabKey);
+    });
+  }
+
+  serviceTabs.forEach((btn) => {
+    btn.addEventListener('click', () => activateServiceTab(btn.dataset.tab));
+  });
+
+  document.querySelectorAll('.nav-tab-jump').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (link.dataset.tab) activateServiceTab(link.dataset.tab);
+    });
+  });
+
+  // ========================================================================
+  // INTAKE FORM DIVISION SWITCHING & PRE-FILL HELPER
+  // ========================================================================
   const divRadios = document.querySelectorAll('.div-radio');
   const divFieldBlocks = {
     div1: document.getElementById('fields-div1'),
@@ -58,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
     div3: document.getElementById('fields-div3')
   };
 
-  function selectDivisionInForm(divKey, optionalPackage) {
+  function selectDivisionInForm(divKey, opts = {}) {
     const mapVal = {
       div1: 'DIV.01 Field Systems',
       div2: 'DIV.02 Digital Studio',
@@ -75,16 +305,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
     Object.entries(divFieldBlocks).forEach(([key, block]) => {
       if (!block) return;
-      if (key === divKey) {
-        block.removeAttribute('hidden');
-      } else {
-        block.setAttribute('hidden', '');
-      }
+      block.toggleAttribute('hidden', key !== divKey);
     });
 
-    if (optionalPackage && divKey === 'div2') {
+    if (opts.pkg && divKey === 'div2') {
       const pkgSelect = document.getElementById('digitalPackage');
-      if (pkgSelect) pkgSelect.value = optionalPackage;
+      if (pkgSelect) pkgSelect.value = opts.pkg;
+    }
+    if (opts.service && divKey === 'div1') {
+      const svcSelect = document.getElementById('fieldServiceType');
+      if (svcSelect) svcSelect.value = opts.service;
+    }
+    if (opts.clientType && divKey === 'div1') {
+      const ctSelect = document.getElementById('fieldClientType');
+      if (ctSelect) ctSelect.value = opts.clientType;
+    }
+    if (opts.labTrack && divKey === 'div3') {
+      const ltSelect = document.getElementById('labTrack');
+      if (ltSelect) ltSelect.value = opts.labTrack;
+    }
+    if (opts.prefill) {
+      const detailsBox = document.getElementById('details');
+      if (detailsBox && !detailsBox.value.trim()) {
+        detailsBox.value = opts.prefill;
+      }
     }
   }
 
@@ -97,35 +341,202 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Jump-to-Intake buttons across the page
+  function jumpToIntake(divKey, opts = {}) {
+    selectDivisionInForm(divKey, opts);
+    const intakeSection = document.getElementById('intake');
+    if (intakeSection) intakeSection.scrollIntoView({ behavior: 'smooth' });
+  }
+
   document.querySelectorAll('.jump-intake').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const divKey = btn.dataset.selectDiv || 'div1';
-      const pkg = btn.dataset.package || '';
-      selectDivisionInForm(divKey, pkg);
-      const intakeSection = document.getElementById('intake');
-      if (intakeSection) intakeSection.scrollIntoView({ behavior: 'smooth' });
+      jumpToIntake(btn.dataset.selectDiv || 'div1', { pkg: btn.dataset.package || '' });
     });
   });
 
-  // DIV.01 Quick-Issue Shortcut Chips (pre-selects DIV.01 + service + starter text)
-  document.querySelectorAll('.issue-chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      selectDivisionInForm('div1');
-      const svcSelect = document.getElementById('fieldServiceType');
-      const detailsBox = document.getElementById('details');
-      if (svcSelect && chip.dataset.service) {
-        svcSelect.value = chip.dataset.service;
-      }
-      if (detailsBox && chip.dataset.prefill && !detailsBox.value.trim()) {
-        detailsBox.value = chip.dataset.prefill;
-      }
-      const intakeSection = document.getElementById('intake');
-      if (intakeSection) intakeSection.scrollIntoView({ behavior: 'smooth' });
+  // ========================================================================
+  // GUIDED 2-STEP HELPER LOGIC
+  // ========================================================================
+  const guideStep1Btns = document.querySelectorAll('#guideStep1 .guide-btn');
+  const guideTopicsEl = document.getElementById('guideTopics');
+  const guideResultEl = document.getElementById('guideResult');
+
+  let currentAudience = 'home';
+
+  function renderGuideResult(item) {
+    if (!guideResultEl || !item) return;
+    guideResultEl.className = `guide-result accent-border-${item.accent}`;
+    const btnClass = item.accent === 'indigo' ? 'btn-indigo' : item.accent === 'amber' ? 'btn-amber' : 'btn-primary';
+    guideResultEl.innerHTML = `
+      <div class="guide-result-copy">
+        <span class="mono-label accent-${item.accent}">WE'VE GOT YOU COVERED</span>
+        <h3>${item.title}</h3>
+        <p>${item.text}</p>
+      </div>
+      <button type="button" class="btn ${btnClass}" id="guideJumpBtn">
+        Start This Request &rarr;
+      </button>
+    `;
+    const jumpBtn = document.getElementById('guideJumpBtn');
+    if (jumpBtn) {
+      jumpBtn.addEventListener('click', () => {
+        activateServiceTab(item.div);
+        jumpToIntake(item.div, {
+          service: item.service,
+          clientType: item.clientType,
+          pkg: item.pkg,
+          labTrack: item.labTrack,
+          prefill: item.prefill
+        });
+      });
+    }
+  }
+
+  function renderGuideTopics(audienceKey) {
+    currentAudience = audienceKey;
+    const list = GUIDE_FLOWS[audienceKey] || GUIDE_FLOWS.home;
+
+    guideStep1Btns.forEach((b) => {
+      b.classList.toggle('active', b.dataset.audience === audienceKey);
     });
+
+    if (!guideTopicsEl) return;
+    guideTopicsEl.innerHTML = list.map((item, idx) => `
+      <button type="button" class="topic-pill ${idx === 0 ? 'active' : ''}" data-idx="${idx}">
+        ${item.label}
+      </button>
+    `).join('');
+
+    guideTopicsEl.querySelectorAll('.topic-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        guideTopicsEl.querySelectorAll('.topic-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        renderGuideResult(list[Number(pill.dataset.idx)]);
+      });
+    });
+
+    renderGuideResult(list[0]);
+  }
+
+  guideStep1Btns.forEach((btn) => {
+    btn.addEventListener('click', () => renderGuideTopics(btn.dataset.audience));
+  });
+  renderGuideTopics('home');
+
+  // ========================================================================
+  // FLOATING 3DT ASSISTANT CHAT WIDGET
+  // ========================================================================
+  const chatLauncher = document.getElementById('chatLauncher');
+  const chatDrawer = document.getElementById('chatDrawer');
+  const chatClose = document.getElementById('chatClose');
+  const chatMessages = document.getElementById('chatMessages');
+  const chatForm = document.getElementById('chatForm');
+  const chatInput = document.getElementById('chatInput');
+  let chatInitialized = false;
+
+  function appendChatMsg(role, html, actionObj = null) {
+    if (!chatMessages) return;
+    const div = document.createElement('div');
+    div.className = `chat-msg ${role === 'user' ? 'chat-msg-user' : 'chat-msg-bot'}`;
+    div.innerHTML = html;
+
+    if (actionObj) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chat-action-btn';
+      btn.textContent = actionObj.actionLabel;
+      btn.addEventListener('click', () => {
+        if (chatDrawer) chatDrawer.setAttribute('hidden', '');
+        activateServiceTab(actionObj.div);
+        jumpToIntake(actionObj.div, { labTrack: actionObj.labTrack });
+      });
+      div.appendChild(document.createElement('br'));
+      div.appendChild(btn);
+    }
+
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function openChat() {
+    if (!chatDrawer) return;
+    chatDrawer.removeAttribute('hidden');
+    if (!chatInitialized) {
+      chatInitialized = true;
+      appendChatMsg(
+        'bot',
+        "Hi! I'm the <strong>Third Dimension Tek Helper</strong>. Ask me anything in plain English — like <em>\"Can you fix my basement Wi-Fi?\"</em> or <em>\"Do you repair AC control boards?\"</em> — or tap a quick question below."
+      );
+    }
+    if (chatInput) chatInput.focus();
+  }
+
+  const chatHistory = [];
+
+  async function handleUserQuestion(questionText) {
+    const clean = questionText.trim();
+    if (!clean) return;
+    const safeUser = clean.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    appendChatMsg('user', safeUser);
+    chatHistory.push({ role: 'user', content: clean });
+
+    if (window.location.protocol !== 'file:') {
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: chatHistory })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok && data.reply) {
+          chatHistory.push({ role: 'assistant', content: data.reply });
+          const safeReply = data.reply.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br/>');
+          appendChatMsg('bot', safeReply, { actionLabel: 'Start This Request →', div: data.suggestedDiv || 'div1' });
+          return;
+        }
+      } catch {
+        /* fallback to local helper */
+      }
+    }
+
+    const reply = answerAssistantQuestion(clean);
+    setTimeout(() => {
+      appendChatMsg('bot', reply.text, reply);
+    }, 180);
+  }
+
+  if (chatLauncher) {
+    chatLauncher.addEventListener('click', () => {
+      if (chatDrawer && !chatDrawer.hasAttribute('hidden')) {
+        chatDrawer.setAttribute('hidden', '');
+      } else {
+        openChat();
+      }
+    });
+  }
+
+  document.querySelectorAll('.open-chat-trigger').forEach((btn) => {
+    btn.addEventListener('click', openChat);
   });
 
-  // Preferred Reply Method Pills
+  if (chatClose && chatDrawer) {
+    chatClose.addEventListener('click', () => chatDrawer.setAttribute('hidden', ''));
+  }
+
+  document.querySelectorAll('.chat-chip').forEach((chip) => {
+    chip.addEventListener('click', () => handleUserQuestion(chip.dataset.q || chip.textContent));
+  });
+
+  if (chatForm && chatInput) {
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      handleUserQuestion(chatInput.value);
+      chatInput.value = '';
+    });
+  }
+
+  // ========================================================================
+  // PREFERRED REPLY PILLS, PHOTO CHECK & LIVE FORM SUBMISSION
+  // ========================================================================
   const replyPills = document.querySelectorAll('.reply-pill');
   replyPills.forEach((pill) => {
     pill.addEventListener('click', () => {
@@ -135,32 +546,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // PCB Photo Validation Feedback
   const photoInput = document.getElementById('pcbPhotos');
   const fileFeedback = document.getElementById('fileFeedback');
   if (photoInput && fileFeedback) {
     photoInput.addEventListener('change', () => {
       const files = Array.from(photoInput.files || []);
-      if (files.length === 0) {
-        fileFeedback.textContent = '';
-        return;
-      }
-      if (files.length > 4) {
-        fileFeedback.textContent = 'Please attach up to 4 clear photos (top/bottom PCB views).';
-        photoInput.value = '';
-        return;
-      }
+      if (files.length === 0) { fileFeedback.textContent = ''; return; }
+      if (files.length > 4) { fileFeedback.textContent = 'Please attach up to 4 clear photos.'; photoInput.value = ''; return; }
       const oversized = files.find((f) => f.size > 5 * 1024 * 1024);
-      if (oversized) {
-        fileFeedback.textContent = `"${oversized.name}" exceeds the 5 MB per-photo limit.`;
-        photoInput.value = '';
-        return;
-      }
-      fileFeedback.textContent = `${files.length} photo(s) staged for triage: ${files.map((f) => f.name).join(', ')}`;
+      if (oversized) { fileFeedback.textContent = `"${oversized.name}" exceeds the 5 MB limit.`; photoInput.value = ''; return; }
+      fileFeedback.textContent = `${files.length} photo(s) ready: ${files.map((f) => f.name).join(', ')}`;
     });
   }
 
-  // Form Submission (Cloudflare Pages Function -> Apps Script Gmail/Sheets)
   const form = document.getElementById('intakeForm');
   const statusBox = document.getElementById('formStatus');
   const submitBtn = document.getElementById('submitBtn');
@@ -189,7 +587,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const details = form.details.value.trim();
 
       if (!fullName || !phone || !email || !details) {
-        showStatus('error', 'Please fill in your name, phone number, email address, and project/issue details.');
+        showStatus('error', 'Please fill in your name, phone number, email address, and a quick note on what you need.');
         return;
       }
 
@@ -217,17 +615,17 @@ document.addEventListener('DOMContentLoaded', () => {
       };
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Logging Request...';
+      submitBtn.textContent = 'Sending Request...';
 
       if (window.location.protocol === 'file:') {
         setTimeout(() => {
           showStatus(
             'success',
-            `<strong>Local Preview Mode:</strong> Validated <strong>${division}</strong> request for <strong>${fullName}</strong> (Preferred reply: <strong>${replyMethod}</strong>). Once deployed to Cloudflare Pages, this posts securely to your 3DT Request Log Sheet &amp; Gmail alias.`
+            `<strong>Local Preview Mode:</strong> Validated request for <strong>${fullName}</strong> (Reply via: <strong>${replyMethod}</strong>). On your live Cloudflare Worker, this logs straight into Google Sheets &amp; Gmail.`
           );
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Submit Request to Specialist Queue';
-        }, 350);
+          submitBtn.textContent = 'Send My Request';
+        }, 300);
         return;
       }
 
@@ -246,7 +644,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const ticketNote = data.ticketId ? ` (Ticket <strong>${data.ticketId}</strong>)` : '';
         showStatus(
           'success',
-          `<strong>Request Logged${ticketNote}!</strong> A Third Dimension Tek specialist will review your <strong>${division}</strong> details and follow up via <strong>${replyMethod}</strong>.`
+          `<strong>Request Logged${ticketNote}!</strong> A real Third Dimension Tek specialist will review your note and reach out via <strong>${replyMethod}</strong>.`
         );
         form.reset();
         selectDivisionInForm('div1');
@@ -258,7 +656,7 @@ document.addEventListener('DOMContentLoaded', () => {
         );
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit Request to Specialist Queue';
+        submitBtn.textContent = 'Send My Request';
       }
     });
   }
