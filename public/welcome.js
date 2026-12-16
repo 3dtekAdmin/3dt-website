@@ -214,6 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let moodTimer = null;
   let petIndex = 0;
   let lastSuggestedDiv = 'div1';
+  let alertState = { generalAlertSent: false, contactAlertSent: false };
   const conversationHistory = [];
 
   if (aiModeNote && window.location.protocol === 'file:') {
@@ -352,14 +353,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: conversationHistory })
+          body: JSON.stringify({
+            messages: conversationHistory,
+            alertState,
+            pageSource: 'TEK-BOT Welcome (/welcome)'
+          })
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok && data.reply) {
+          if (data.alertState) alertState = data.alertState;
           result = {
             reply: data.reply,
             mood: data.mood || 'excited',
-            suggestedDiv: data.suggestedDiv || 'div1'
+            suggestedDiv: data.suggestedDiv || 'div1',
+            contactCaptured: Boolean(data.teamNotified && data.hasContact)
           };
         }
       } catch {
@@ -380,9 +387,12 @@ document.addEventListener('DOMContentLoaded', () => {
       wink: 'GOTCHA COVERED!',
       curious: 'TELL ME MORE!'
     };
-    setFace(result.mood || 'excited', moodLabels[result.mood] || 'ONLINE · READY', 3800);
+    const finalStatus = result.contactCaptured
+      ? 'SENT STRAIGHT TO OUR TEAM!'
+      : (moodLabels[result.mood] || 'ONLINE · READY');
+    setFace(result.mood || 'excited', finalStatus, 3800);
     playHappyChime();
-    appendMessage('bot', result.reply, true);
+    appendMessage('bot', result.reply, !result.contactCaptured);
 
     if (botAskBtn) { botAskBtn.disabled = false; botAskBtn.textContent = 'Ask'; }
   }

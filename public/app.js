@@ -471,6 +471,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const chatHistory = [];
+  let chatAlertState = { generalAlertSent: false, contactAlertSent: false };
 
   async function handleUserQuestion(questionText) {
     const clean = questionText.trim();
@@ -484,10 +485,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: chatHistory })
+          body: JSON.stringify({
+            messages: chatHistory,
+            alertState: chatAlertState,
+            pageSource: 'Homepage Chat Widget (/)'
+          })
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok && data.reply) {
+          if (data.alertState) chatAlertState = data.alertState;
           chatHistory.push({ role: 'assistant', content: data.reply });
           const safeReply = data.reply.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br/>');
           appendChatMsg('bot', safeReply, { actionLabel: 'Start This Request →', div: data.suggestedDiv || 'div1' });
