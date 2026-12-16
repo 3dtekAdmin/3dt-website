@@ -82,18 +82,40 @@ async function handleChat(request, env) {
       return jsonResponse({ ok: false, error: 'AI binding unavailable.' }, 503);
     }
 
-    const aiResponse = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
-        ...cleanHistory
-      ],
-      temperature: 0.65,
-      max_tokens: 260
-    });
+    const models = [
+      '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+      '@cf/meta/llama-3.1-8b-instruct-fast'
+    ];
 
-    const replyText = String(aiResponse?.response || '').trim();
+    let replyText = '';
+    let lastErr = '';
+
+    for (const model of models) {
+      try {
+        const aiResponse = await env.AI.run(model, {
+          messages: [
+            { role: 'system', content: SYSTEM_PROMPT },
+            ...cleanHistory
+          ],
+          temperature: 0.65,
+          max_tokens: 280
+        });
+
+        replyText = String(
+          aiResponse?.response ||
+          aiResponse?.choices?.[0]?.message?.content ||
+          ''
+        ).trim();
+
+        if (replyText) break;
+      } catch (modelErr) {
+        lastErr = String(modelErr);
+        console.error(JSON.stringify({ event: 'chat_model_error', model, message: lastErr }));
+      }
+    }
+
     if (!replyText) {
-      return jsonResponse({ ok: false, error: 'Empty AI response.' }, 502);
+      return jsonResponse({ ok: false, error: 'Assistant temporarily unavailable.', detail: lastErr.slice(0, 180) }, 502);
     }
 
     const combined = (cleanHistory[cleanHistory.length - 1].content + ' ' + replyText).toLowerCase();
