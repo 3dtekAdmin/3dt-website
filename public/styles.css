@@ -467,6 +467,28 @@ strong {
 
 .card-link { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; }
 
+/* Local Trust Strip below Front Division Cards */
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.trust-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  background: rgba(13, 17, 23, 0.88);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: #CBD5E1;
+  backdrop-filter: blur(8px);
+}
+
 /* ==========================================================================
    GUIDED 2-STEP HELPER
    ========================================================================== */
@@ -693,6 +715,102 @@ strong {
 .mini-card h4 { font-size: 1rem; color: var(--text); margin-bottom: 0.35rem; }
 .mini-card p { font-size: 0.88rem; margin-bottom: 0; }
 .mini-card-cyan { border-color: rgba(0, 212, 255, 0.4); }
+.mini-card-amber { border-color: rgba(245, 158, 11, 0.45); }
+
+/* Guarantee Chips, Typical CAD Price Tags & Pre-Check Guide */
+.guarantee-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+
+.guarantee-chip {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  color: #E2E8F0;
+}
+
+.guarantee-cyan .guarantee-chip {
+  border-color: rgba(0, 212, 255, 0.4);
+  background: rgba(0, 212, 255, 0.07);
+  color: #BAE6FD;
+}
+
+.guarantee-indigo .guarantee-chip {
+  border-color: rgba(99, 102, 241, 0.45);
+  background: rgba(99, 102, 241, 0.09);
+  color: #C7D2FE;
+}
+
+.price-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.tier-top-row .price-tag { margin-bottom: 0; }
+
+.price-cyan {
+  background: rgba(0, 212, 255, 0.12);
+  border: 1px solid rgba(0, 212, 255, 0.45);
+  color: var(--cyan);
+}
+
+.price-indigo {
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.5);
+  color: #C7D2FE;
+}
+
+.price-amber {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.48);
+  color: #FDE68A;
+}
+
+.price-footnote {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin: -0.5rem 0 1.25rem 0;
+}
+
+.precheck-box {
+  background: var(--bg);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.precheck-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.precheck-item strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.precheck-item p {
+  font-size: 0.84rem;
+  margin-bottom: 0;
+}
 
 /* Tier Cards (DIV.02) */
 .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
@@ -751,6 +869,49 @@ strong {
 .notice-bar p { margin: 0.3rem 0 0 0; font-size: 0.88rem; }
 
 /* ==========================================================================
+   COMPACT 2027 LAUNCH SPECIALS STRIP
+   ========================================================================== */
+.promo-strip-section { padding: 2.75rem 0; }
+.promo-banner-box {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.06) 0%, rgba(22, 27, 34, 0.96) 45%, rgba(245, 158, 11, 0.05) 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+}
+.promo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.promo-head h2 { font-size: clamp(1.45rem, 2.8vw, 1.9rem); margin: 0.25rem 0 0 0; }
+.promo-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.promo-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+.promo-cyan { border-top: 3px solid var(--cyan); }
+.promo-indigo { border-top: 3px solid var(--indigo); }
+.promo-amber { border-top: 3px solid var(--amber); }
+.promo-card h3 { font-size: 1.12rem; margin: 0.15rem 0 0.2rem; color: var(--text); }
+.promo-card p { font-size: 0.87rem; margin-bottom: 0.5rem; flex: 1; }
+.promo-claim-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ==========================================================================
    SIMPLE REQUEST FORM
    ========================================================================== */
 .intake-shell { display: grid; grid-template-columns: 0.85fr 1.35fr; gap: 1.5rem; align-items: start; }
@@ -805,6 +966,25 @@ strong {
 .reply-pill.active { border-color: var(--cyan); background: rgba(0, 212, 255, 0.12); color: var(--cyan); }
 
 .dynamic-block[hidden] { display: none; }
+.optin-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.optin-row input[type="checkbox"] {
+  margin-top: 0.2rem;
+  accent-color: var(--cyan);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
 .form-submit-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem; padding-top: 0.5rem; }
 
 .form-status { padding: 0.9rem 1rem; border-radius: var(--radius); font-size: 0.9rem; border: 1px solid var(--border); }
@@ -982,7 +1162,8 @@ strong {
 /* Responsive */
 @media (max-width: 1020px) {
   .front-divisions { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
-  .guide-choice-row, .service-tabs, .pricing-strip, .cards-3, .lab-split, .intake-shell { grid-template-columns: 1fr; }
+  .trust-strip { grid-template-columns: repeat(2, 1fr); }
+  .guide-choice-row, .service-tabs, .pricing-strip, .cards-3, .promo-cards, .lab-split, .precheck-grid, .intake-shell { grid-template-columns: 1fr; }
   .div-header { flex-direction: column; align-items: flex-start; }
   .div-cta-stack { align-items: flex-start; }
 }
@@ -990,7 +1171,7 @@ strong {
 @media (max-width: 680px) {
   .nav-links { display: none; }
   .mobile-menu-btn { display: flex; }
-  .fix-columns, .form-row, .div-selector, .footer-grid { grid-template-columns: 1fr; }
+  .trust-strip, .fix-columns, .form-row, .div-selector, .footer-grid { grid-template-columns: 1fr; }
   .hero-banner { padding: 2.5rem 0 3rem; }
   .guide-shell, .tab-panel, .intake-form { padding: 1.25rem; }
 }

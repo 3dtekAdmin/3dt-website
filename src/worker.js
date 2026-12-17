@@ -4,11 +4,59 @@
  * Routes:
  *   POST /api/intake -> Logs form & TEK-BOT handoff tickets to Google Sheets + Gmail
  *   POST /api/chat   -> Live 70B Cloudflare Workers AI (TEK-BOT) with intelligent
- *                       auto-escalation alerts to Gmail/Sheets for urgent/high-stress
- *                       clients, hot leads refusing forms, contact drops in chat, or
- *                       difficult/red-flag behavior.
+ *                       auto-escalation alerts & invisible anti-abuse protections
  *   GET  /*          -> Static website assets from ./public
+ *
+ * Built-in Invisible Abuse & Cost Shields (Zero Friction for Real Visitors):
+ *   1. Strict Origin / Same-Site verification on all POST /api/* endpoints
+ *   2. Payload size cap (12 KB max) before touching Workers AI or Google Apps Script
+ *   3. Per-IP sliding-window rate limits:
+ *        - /api/chat:      15 messages / 10 mins per IP + friendly 12-turn session cap
+ *        - /api/intake:    4 submissions / hour per IP
+ *        - AI auto-alerts: 2 alert emails / hour per IP (even across page reloads)
  */
+
+const ALLOWED_ORIGINS = [
+  'https://thirddimensiontek.ca',
+  'https://www.thirddimensiontek.ca'
+];
+
+// Lightweight isolate-level sliding window store (pairs with Cloudflare Edge Rate Limiting Rule)
+const rateBuckets = new Map();
+
+function checkRateLimit(bucketKey, maxRequests, windowMs) {
+  const now = Date.now();
+  const cutoff = now - windowMs;
+  const list = (rateBuckets.get(bucketKey) || []).filter((ts) => ts > cutoff);
+
+  if (list.length >= maxRequests) {
+    rateBuckets.set(bucketKey, list);
+    return false;
+  }
+
+  list.push(now);
+  rateBuckets.set(bucketKey, list);
+
+  // Prevent unbounded Map growth under high-cardinality scans
+  if (rateBuckets.size > 2000) {
+    for (const [k, v] of rateBuckets.entries()) {
+      if (!v.length || v[v.length - 1] < cutoff) rateBuckets.delete(k);
+    }
+  }
+  return true;
+}
+
+function getClientIp(request) {
+  return request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || 'unknown';
+}
+
+function isAllowedOrigin(request) {
+  const origin = request.headers.get('Origin');
+  if (!origin) return true; // Same-origin fetch or curl diagnostics without Origin header
+  if (ALLOWED_ORIGINS.includes(origin)) return true;
+  if (/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/i.test(origin)) return true;
+  return false;
+}
 
 const SYSTEM_PROMPT = `You are TEK-BOT, the warm, friendly, witty, plain-English helper for Third Dimension Tek (thirddimensiontek.ca / 3dtek.ca), based in London, Ontario, Canada.
 
@@ -16,32 +64,41 @@ YOUR PERSONALITY:
 - Talk like a helpful, calm, cheerful human tech friend — zero intimidating jargon unless the user asks technical questions.
 - Keep answers concise (2 to 4 short sentences max), empathetic, and crystal-clear.
 - Ask smart clarifying questions when helpful (e.g., 12-24V low-voltage vs. 120V wall wiring, or what symptom an appliance/board shows).
-- If a customer refuses to fill out a form or asks to just talk to someone, NEVER push the form — warmly say: "No problem at all! Just drop your name and phone number (or email) right here in the chat and I'll pass it straight to our specialist myself!"
-- If a customer is stressed, frustrated, or having an urgent outage, stay extra calm, reassuring, and empathetic, and invite them to drop their phone number right in chat so a real specialist can prioritize them.
+- If a customer refuses to fill out a form or asks to just talk to someone, NEVER push the form — warmly say: "No problem at all! Just drop your name and phone number (or email) right here in the chat and I'll pass it along to our team so a specialist can review it and follow up when they're next available!"
+- If a customer is stressed, frustrated, or having an urgent outage, stay extra calm, reassuring, and empathetic, and invite them to drop their phone number or email in chat so our team has it flagged for review as soon as a specialist is free.
+- STRICT TIMING RULE: NEVER promise an immediate, instant, or same-minute callback. Never say "right away", "immediately", or "within minutes". Always set realistic, relaxed expectations — say our team will review their details and follow up as soon as a specialist is available (typically within 1 business day).
 
-WHAT THIRD DIMENSION TEK DOES (3 DIVISIONS):
+WHAT THIRD DIMENSION TEK DOES (INDEPENDENT & LOCAL IN LONDON, ON — NEVER A NATIONAL CALL CENTER — 3 DIVISIONS):
 1. Home & Office Tech (DIV.01 — Field Systems, on-site in London, ON & surrounding areas):
-   - Fixes slow/dead Wi-Fi, dropping routers, messy home/business networks, staff vs guest Wi-Fi.
-   - Installs & fixes security cameras (local recording without forced monthly fees), video doorbells, smart locks.
+   - Fixes slow/dead Wi-Fi, dropping routers, messy home/business networks, staff vs guest Wi-Fi, and clean, labeled cabling.
+   - Installs & fixes security cameras ($0/mo local NVR recording without forced cloud subscriptions), video doorbells, smart locks, and New Home / Move-In Tech Bundles.
    - Installs & troubleshoots 12-24V low-voltage smart lighting & LED systems, displays, workstations, and smart home hubs.
    - Installs non-invasive smart water & leak detection sensors (phone alerts under sinks, basements, server closets).
-   - Offers flat-rate diagnostics/checkups, hourly labor + field-tested vendor-agnostic hardware, and ongoing Residential/Commercial care plans.
+   - Typical CAD starting ranges (exact quote always confirmed upfront): Flat-rate checkup $89-$119 (credited toward approved installs), Wi-Fi mesh tuning from $129, smart leak sensor setups from $149, New Home tech bundles from $329, PoE camera drops from $175/drop, turnkey local NVR camera kits from $1,699 (+ HST). Optional ongoing Residential/Commercial care plans with priority code.
    - IMPORTANT BOUNDARY: We are NOT licensed electricians or plumbers. We do NOT wire 120V/240V wall power/breaker panels or cut/solder plumbing pipes. We DO handle 12-24V low-voltage tech and non-invasive smart leak monitoring.
 
 2. Websites & Social Media (DIV.02 — Digital Studio, remote/cloud anywhere):
-   - Done-for-you business websites, online storefronts, custom web apps, and full online setup (domain, email, Google profile, booking, payments).
+   - Done-for-you business websites, online storefronts, custom web apps, and full online setup (domain, email, Google Business Profile, booking, payments).
+   - Built on blazing-fast Cloudflare Edge (zero WordPress plugin bloat), Ontario AODA-aware, 100% client ownership from Day 1, and month-to-month socials (no 12-month agency lock-in).
    - Bold, confident social media & short-form Reels creative studio designed to make brands stand out.
-   - Simple turnkey packages plus custom quotes for specific needs.
+   - Typical CAD starting ranges (+ HST): Business Website Launch from $950, Online Stores & Interactive Apps from $2,200, Month-to-Month Reels & Socials from $399/mo, plus custom milestone quotes & split-payment options.
 
-3. Appliance, Control Board & Custom PCB Lab (DIV.03 — Hardware Lab, local London drop-off & Canada-wide mail-in):
-   - Repairs household & commercial appliances (washers, dryers, fridges, dishwashers, ovens, etc.), HVAC/AC control boards, and specialized electronics (bad capacitors, relays, sensors, burnt traces, power supplies).
-   - Canada-wide mail-in process: Step 1 submit top & bottom photos first (free pre-check before shipping), Step 2 receive RMA ticket # & packing guide, Step 3 bench repair, testing & ESD-safe tracked return. (For AC/HVAC/built-in appliances, customer or licensed tech handles safe removal/reinstall of the board.)
-   - Full-lifecycle Custom PCB Studio: concept -> schematic & PCB layout -> fabrication & bench assembly -> tested working board, priced by milestone.
+3. Appliance & Board Repair Lab (DIV.03 — Hardware Repair Lab, local London drop-off & Canada-wide mail-in):
+   - Primary focus: Repairing household & commercial appliances (washers, dryers, fridges, dishwashers, ovens), HVAC/AC & furnace control boards, pool & hot tub spa control boards, and specialized circuit boards/electronics (blown capacitors, relays, sensors, burnt traces, power supplies, micro-soldering).
+   - Typical CAD ranges: Free Photo Pre-Check ($0 before shipping), standard appliance/HVAC/spa control board repairs typically $129-$199 CAD (bench check waived on approved repairs), complex multi-layer/industrial bench repairs $199-$299+ CAD — always quoted clearly before work starts.
+   - Canada-wide mail-in process & Pre-Check tips: Step 1 double-check basic outlet/breaker/fuse power and submit sharp top & bottom photos first (free pre-check before shipping), Step 2 receive RMA ticket # & static-safe packing guide (anti-static bag or plain paper, no loose Styrofoam peanuts), Step 3 bench repair, testing & ESD-safe tracked return. (For AC/HVAC/built-in appliances, customer or licensed tech handles safe removal/reinstall of the board.)
+   - Background capability (only mention if the visitor specifically asks): We are also available for select custom PCB design consultation upon request, though our main focus is repairing boards and appliances.
    - Other electronics (like phones) are not our primary focus, though reviewed case-by-case after photos.
 
 CONTACT & FOLLOW-UP:
 - Direct email: contact@thirddimensiontek.ca (or field@, studio@, lab@thirddimensiontek.ca).
-- Never invent specific dollar amounts — explain pricing is upfront and transparent.
+- Always frame dollar amounts as typical CAD starting ranges (exact quote confirmed upfront after reviewing details/photos).
+- 2027 Launch Specials (mention if visitors ask about deals/promos):
+  1) Home & Office Tech: Diagnostic Credit Special (checkup fee credited toward an approved install/upgrade).
+  2) Websites & Socials: Local Founder Bonus (domain/business email setup + 1 bonus Launch Reel included with a turnkey website/storefront).
+  3) Appliance & Board Repair: Free Photo Pre-Check + Free Tracked Return Shipping on first Canada-wide mail-in board repair.
+  4) Cross-Division & Referrals: 10% off a client's first project in a second division, and $25 neighbour referral credit.
+- Remind callers/visitors that our team reviews requests between on-site jobs and bench work, so follow-ups happen as soon as a specialist is available (not instant live dispatch).
 
 INTERNAL TEAM ESCALATION TAG (CRITICAL — ALWAYS INCLUDE ON ITS OWN LAST LINE):
 At the very end of every reply, on a new final line, append ONE machine-readable JSON tag wrapped in [[META]] and [[/META]] (the server strips this before the customer sees it):
@@ -57,14 +114,22 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    if (url.pathname === '/api/intake') {
-      if (request.method === 'POST') return handleIntake(request, env);
-      return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
-    }
+    if (url.pathname === '/api/intake' || url.pathname === '/api/chat') {
+      if (request.method !== 'POST') {
+        return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
+      }
 
-    if (url.pathname === '/api/chat') {
-      if (request.method === 'POST') return handleChat(request, env, ctx);
-      return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
+      if (!isAllowedOrigin(request)) {
+        return jsonResponse({ ok: false, error: 'Forbidden origin.' }, 403);
+      }
+
+      const contentLength = Number(request.headers.get('Content-Length') || 0);
+      if (contentLength > 12288) {
+        return jsonResponse({ ok: false, error: 'Request payload too large.' }, 413);
+      }
+
+      if (url.pathname === '/api/intake') return handleIntake(request, env);
+      if (url.pathname === '/api/chat') return handleChat(request, env, ctx);
     }
 
     return env.ASSETS.fetch(request);
@@ -103,7 +168,6 @@ function parseMetaAndCleanReply(rawText) {
       /* ignore malformed JSON, keep stripped reply */
     }
   } else {
-    // Strip any partial unclosed [[META]] tag if model hit max_tokens
     cleanReply = rawText.replace(/\[\[META\]\][\s\S]*$/i, '').trim();
   }
 
@@ -172,10 +236,38 @@ async function sendAiEscalationAlert(env, { alertType, reason, suggestedDiv, con
 
 async function handleChat(request, env, ctx) {
   try {
+    const ip = getClientIp(request);
+
+    // Invisible per-IP rate limit: 15 AI chat turns per 10 minutes
+    if (!checkRateLimit(`chat:${ip}`, 15, 10 * 60 * 1000)) {
+      console.warn(JSON.stringify({ event: 'chat_rate_limited', ip }));
+      return jsonResponse({
+        ok: true,
+        reply: "Whoa, my circuits need a quick breather! To make sure a real specialist looks at everything properly, hit 'Send This to a Real 3DT Tech' below or email contact@thirddimensiontek.ca and we'll follow up as soon as someone is available.",
+        mood: 'wink',
+        suggestedDiv: 'div1',
+        teamNotified: false,
+        hasContact: false
+      }, 200);
+    }
+
     const body = await request.json();
     const rawHistory = Array.isArray(body.messages) ? body.messages : [];
     const alertState = body.alertState || {};
     const pageSource = String(body.pageSource || 'Website Chat').slice(0, 60);
+
+    // Friendly 12-user-turn cap per chat session so bots can't loop infinitely
+    const userTurnCount = rawHistory.filter((m) => m && m.role === 'user').length;
+    if (userTurnCount > 12) {
+      return jsonResponse({
+        ok: true,
+        reply: "We've covered a ton of great details! Let's hand this over to a real Third Dimension Tek specialist — click 'Send This to a Real 3DT Tech' below (or email contact@thirddimensiontek.ca) and we'll review your notes and reach out as soon as someone is available.",
+        mood: 'excited',
+        suggestedDiv: 'div1',
+        teamNotified: false,
+        hasContact: false
+      }, 200);
+    }
 
     const cleanHistory = rawHistory
       .slice(-8)
@@ -232,12 +324,11 @@ async function handleChat(request, env, ctx) {
 
     const { cleanReply, meta } = parseMetaAndCleanReply(rawReply);
 
-    // Determine division & mood cleanly
     const combined = (cleanHistory[cleanHistory.length - 1].content + ' ' + cleanReply).toLowerCase();
     let suggestedDiv = ['div1', 'div2', 'div3'].includes(meta.div) ? meta.div : 'div1';
     if (!meta.div) {
       if (/(website|storefront|social|reel|marketing|digital studio|brand)/.test(combined)) suggestedDiv = 'div2';
-      else if (/(pcb|circuit board|appliance|washer|dryer|fridge|ac board|control board|capacitor|mail-in|solder)/.test(combined)) suggestedDiv = 'div3';
+      else if (/(pcb|circuit board|appliance|washer|dryer|fridge|ac board|pool|spa|hot tub|control board|capacitor|mail-in|solder)/.test(combined)) suggestedDiv = 'div3';
     }
 
     let mood = ['excited', 'wink', 'curious'].includes(meta.mood) ? meta.mood : 'excited';
@@ -246,7 +337,6 @@ async function handleChat(request, env, ctx) {
       else if (cleanReply.includes('?')) mood = 'wink';
     }
 
-    // Check deterministic contact info drop in chat + AI escalation flag
     const contact = extractContactInfo(cleanHistory);
     const hasContact = Boolean(contact.phone || contact.email);
     const lastUserMsg = cleanHistory[cleanHistory.length - 1].content.toLowerCase();
@@ -262,7 +352,6 @@ async function handleChat(request, env, ctx) {
         : 'Visitor prefers direct contact / declined using the form.';
     }
 
-    // Throttle: send once when first flagged, and send again if they later provide contact info
     let teamNotified = false;
     let contactAlertSent = Boolean(alertState.contactAlertSent);
     let generalAlertSent = Boolean(alertState.generalAlertSent);
@@ -270,7 +359,8 @@ async function handleChat(request, env, ctx) {
     const shouldNotifyContact = hasContact && !contactAlertSent;
     const shouldNotifyGeneral = alertType !== 'NONE' && !generalAlertSent;
 
-    if (shouldNotifyContact || shouldNotifyGeneral) {
+    // Server-side IP cap on AI alert emails: max 2 per hour per IP (even across page reloads)
+    if ((shouldNotifyContact || shouldNotifyGeneral) && checkRateLimit(`alert:${ip}`, 2, 60 * 60 * 1000)) {
       teamNotified = true;
       if (hasContact) contactAlertSent = true;
       generalAlertSent = true;
@@ -319,6 +409,17 @@ async function handleChat(request, env, ctx) {
 
 async function handleIntake(request, env) {
   try {
+    const ip = getClientIp(request);
+
+    // Invisible per-IP rate limit: max 4 form submissions per hour
+    if (!checkRateLimit(`intake:${ip}`, 4, 60 * 60 * 1000)) {
+      console.warn(JSON.stringify({ event: 'intake_rate_limited', ip }));
+      return jsonResponse({
+        ok: false,
+        error: 'Too many requests from this connection. Please wait a bit or email contact@thirddimensiontek.ca.'
+      }, 429);
+    }
+
     const body = await request.json();
 
     const fullName = String(body.full_name || '').trim().slice(0, 120);
@@ -351,6 +452,7 @@ async function handleIntake(request, env) {
       division.includes('DIV.02') && body.digital_package ? `Package: ${body.digital_package}${body.existing_url ? ' | Site/Social: ' + body.existing_url : ''}` : '',
       division.includes('DIV.03') && body.lab_track ? `Lab Track: ${body.lab_track}${body.board_model ? ' | Model: ' + body.board_model : ''}` : '',
       Array.isArray(body.photo_names) && body.photo_names.length ? `Photos Noted (follow up by email/SMS): ${body.photo_names.join(', ')}` : '',
+      body.newsletter_opt_in ? `CASL Newsletter Opt-In: YES (Express consent via thirddimensiontek.ca)` : `CASL Newsletter Opt-In: No`,
       '',
       `Details: ${details}`
     ].filter(Boolean);

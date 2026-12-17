@@ -100,13 +100,13 @@ const GUIDE_FLOWS = {
       prefill: 'I want to mail in an AC/HVAC or appliance control board for repair. Model / symptoms:'
     },
     {
-      label: 'Design & build a custom circuit board (PCB)',
+      label: 'Pool / hot tub spa pack or furnace board',
       div: 'div3',
       accent: 'amber',
-      labTrack: 'Custom PCB Design & Prototyping',
-      title: 'Yes — full-lifecycle custom PCB studio!',
-      text: 'Tell us what you want your board to do in plain English. We handle planning, schematic & PCB design, fabrication, hand assembly, and bench testing — priced clearly by milestone.',
-      prefill: 'I need a custom circuit board (PCB) designed, built, and tested. Here is my idea:'
+      labTrack: 'Mail-In Control Board Repair (RMA)',
+      title: 'Yes — we repair pool, spa & furnace control boards!',
+      text: 'Don\'t spend $600–$1,200 on a whole new spa pack or OEM board over one burnt relay or blown capacitor. Send clear front & back photos first for a free pre-check.',
+      prefill: 'I have a pool, hot tub spa, or furnace control board that needs repair. Model / symptoms:'
     },
     {
       label: 'Not sure if my electronic device can be fixed',
@@ -114,8 +114,8 @@ const GUIDE_FLOWS = {
       accent: 'amber',
       labTrack: 'Local London Drop-Off Repair',
       title: 'Send us a photo — we review case-by-case!',
-      text: 'Our main focus is appliances, control boards, and custom PCBs, and we are happy to look at other electronics after seeing a quick photo and description.',
-      prefill: 'I have an electronic device I am hoping you can look at and possibly repair:'
+      text: 'Our main focus is appliances, control boards, and specialized electronics (with custom board consultation available upon request). Send a quick photo and we\'ll give you an honest answer.',
+      prefill: 'I have an electronic device or board I am hoping you can look at and possibly repair:'
     }
   ]
 };
@@ -165,19 +165,19 @@ function answerAssistantQuestion(rawText) {
     };
   }
 
-  if (/(pcb|circuit|schematic|custom board|prototype|design a board|engineering)/.test(q)) {
+  if (/(pcb|circuit|schematic|custom board|prototype|design a board)/.test(q)) {
     return {
-      text: "<strong>Yes — that's our specialty!</strong> We handle full-lifecycle custom PCBs from plain-English idea → schematic &amp; layout → fabricated prototype → bench assembly &amp; testing, priced clearly by milestone.",
-      actionLabel: 'Start a Custom PCB Inquiry',
+      text: "Our main focus is repairing appliances, control boards, and specialized electronics — and we're also available for select custom circuit board consultations upon request! Drop your details in our form and a specialist will review it.",
+      actionLabel: 'Ask About Board Repair / Consult',
       div: 'div3',
-      labTrack: 'Custom PCB Design & Prototyping'
+      labTrack: 'Board Consultation / Other Electronics'
     };
   }
 
-  if (/(appliance|washer|dryer|fridge|refrigerator|dishwasher|oven|stove|ac |hvac|furnace|control board|capacitor|relay|solder|repair|broken|fix)/.test(q)) {
+  if (/(appliance|washer|dryer|fridge|refrigerator|dishwasher|oven|stove|ac |hvac|furnace|pool|spa|hot tub|control board|capacitor|relay|solder|repair|broken|fix)/.test(q)) {
     return {
-      text: "<strong>Yes — we repair appliances, AC/HVAC control boards, and specialized electronics!</strong> Many failures come down to a bad capacitor, relay, sensor, or board trace. Send us your model # and a quick photo in the form below and we'll let you know right away if we can fix it.",
-      actionLabel: 'Start an Appliance / Board Repair',
+      text: "<strong>Yes — we repair appliances, HVAC/AC, pool/spa control boards, and specialized electronics!</strong> Many failures come down to a bad capacitor, relay, sensor, or burnt trace. Send your model # and sharp front/back photos in the form below for a free pre-check before shipping or drop-off.",
+      actionLabel: 'Start a Free Photo Pre-Check',
       div: 'div3',
       labTrack: 'Appliance Diagnostics & Repair'
     };
@@ -185,7 +185,7 @@ function answerAssistantQuestion(rawText) {
 
   if (/(phone|iphone|samsung|screen|battery)/.test(q)) {
     return {
-      text: "Our main focus is appliances, control boards, specialized electronics, and custom PCBs — though we occasionally review other electronics case-by-case. Drop a quick note in our form with what device you have and we'll give you an honest yes or no!",
+      text: "Our main focus is appliances, control boards, and specialized electronics — though we review other devices case-by-case after seeing photos. Drop a quick note in our form with what device you have and we'll give you an honest answer!",
       actionLabel: 'Ask About My Device',
       div: 'div3'
     };
@@ -193,8 +193,8 @@ function answerAssistantQuestion(rawText) {
 
   if (/(price|cost|much|rate|quote|free|fee)/.test(q)) {
     return {
-      text: "We keep pricing straightforward:<br/>• <strong>Home &amp; Office Tech:</strong> Flat-rate checkup/diagnostic + hourly labor &amp; tested hardware (plus optional care plans).<br/>• <strong>Web &amp; Social:</strong> Simple done-for-you packages or custom quotes.<br/>• <strong>Repairs &amp; PCBs:</strong> Free photo pre-check first, then a clear quote before we do the work.",
-      actionLabel: 'Request a Clear Quote',
+      text: "We keep pricing transparent (typical CAD starting ranges, confirmed upfront before work begins):<br/>• <strong>Home &amp; Office Tech:</strong> Checkups $89–$119 (credited to approved installs), Wi-Fi/leak setups $129–$399, PoE drops from $175.<br/>• <strong>Web &amp; Social:</strong> Launch sites from $950, storefronts from $2,200, month-to-month Reels from $399/mo.<br/>• <strong>Repair Lab:</strong> Free photo pre-check ($0), standard board repairs typically $129–$199.",
+      actionLabel: 'Request an Upfront Quote',
       div: 'div1'
     };
   }
@@ -350,6 +350,17 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.jump-intake').forEach((btn) => {
     btn.addEventListener('click', () => {
       jumpToIntake(btn.dataset.selectDiv || 'div1', { pkg: btn.dataset.package || '' });
+    });
+  });
+
+  // 2027 Launch Specials buttons pre-select division & mention the promo cleanly
+  document.querySelectorAll('.promo-claim-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const divKey = btn.dataset.div || 'div1';
+      const promoText = btn.dataset.promo || '';
+      const detailsBox = document.getElementById('details');
+      if (detailsBox && promoText) detailsBox.value = promoText;
+      jumpToIntake(divKey);
     });
   });
 
@@ -617,7 +628,8 @@ document.addEventListener('DOMContentLoaded', () => {
         existing_url: form.existing_url?.value.trim() || '',
         lab_track: form.lab_track?.value || '',
         board_model: form.board_model?.value.trim() || '',
-        photo_names: photoNames
+        photo_names: photoNames,
+        newsletter_opt_in: Boolean(form.newsletter_opt_in?.checked)
       };
 
       submitBtn.disabled = true;
@@ -650,7 +662,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const ticketNote = data.ticketId ? ` (Ticket <strong>${data.ticketId}</strong>)` : '';
         showStatus(
           'success',
-          `<strong>Request Logged${ticketNote}!</strong> A real Third Dimension Tek specialist will review your note and reach out via <strong>${replyMethod}</strong>.`
+          `<strong>Request Logged${ticketNote}!</strong> A Third Dimension Tek specialist will review your note and reach out via <strong>${replyMethod}</strong> as soon as they're available.`
         );
         form.reset();
         selectDivisionInForm('div1');

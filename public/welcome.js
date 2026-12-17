@@ -31,8 +31,8 @@ const OPTION_CATEGORIES = {
   repair: [
     { dot: 'dot-amber', label: 'Broken washer, fridge, or dryer', q: 'My home appliance stopped working properly — do you repair appliances?' },
     { dot: 'dot-amber', label: 'Mail in an AC / HVAC control board', q: 'My AC control board has a blown capacitor/relay — how does mail-in repair work?' },
-    { dot: 'dot-amber', label: 'Design & build a custom PCB', q: 'I have an idea for a custom circuit board (PCB) — can you design, build, and test it?' },
-    { dot: 'dot-amber', label: 'Other specialized electronics', q: 'I have a weird specialized electronic device that broke — will you take a look?' }
+    { dot: 'dot-amber', label: 'Burnt circuit board / soldering fix', q: 'I have a damaged circuit board with burnt components or broken connectors — can you fix it?' },
+    { dot: 'dot-amber', label: 'Pool / hot tub spa pack board', q: 'My hot tub or pool heater control board stopped working — do you repair spa boards?' },
   ],
   quick: [
     { dot: 'dot-muted', label: 'Do you do 120V outlets or plumbing?', q: 'Do you wire 120V electrical outlets or cut plumbing pipes?' },
@@ -124,58 +124,58 @@ function offlineSmartReply(rawText) {
   }
   if (/(pcb|circuit|schematic|custom board|prototype|design a board|microcontroller|arduino|esp32)/.test(q)) {
     return {
-      mood: 'excited',
+      mood: 'wink',
       suggestedDiv: 'div3',
-      reply: "Now you're speaking my language! Our Hardware Lab designs, fabricates, hand-assembles, and bench-tests custom PCBs from plain-English idea to working board — priced cleanly by milestone. Tell me a sentence or two about what you want your board to do!"
+      reply: "Our main focus is repairing appliances, HVAC/pool control boards, and specialized electronics — and we're also available for select custom circuit board consultations upon request! Tell me a sentence or two about what you're working on."
     };
   }
   if (/(mail|ship|send in|rma|canada)/.test(q)) {
     return {
       mood: 'wink',
       suggestedDiv: 'div3',
-      reply: "Mail-in repair across Canada is super easy: 1) Send top & bottom photos of your board first (free check before you ship!). 2) We send a ticket # and packing guide. 3) We replace the failed parts, bench-test it, and ship it back in an anti-static bag. What board are you looking to send in?"
+      reply: "Mail-in repair across Canada is super easy: 1) Check basic power/fuses and send sharp top & bottom photos first (free check before you ship!). 2) We send a ticket # and static-safe packing guide. 3) We repair, bench-test, and ship it back safely (plus free tracked return shipping on your first mail-in!). What board are you looking to send in?"
     };
   }
-  if (/(appliance|washer|dryer|fridge|refrigerator|freezer|dishwasher|oven|stove|microwave|ac |air conditioner|hvac|furnace|control board|capacitor|relay|solder|power supply|won't turn on|not spinning|clicking|burnt|dead|broken|fix|repair)/.test(q)) {
+  if (/(appliance|washer|dryer|fridge|refrigerator|freezer|dishwasher|oven|stove|microwave|ac |air conditioner|hvac|furnace|pool|spa|hot tub|control board|capacitor|relay|solder|power supply|won't turn on|not spinning|clicking|burnt|dead|broken|fix|repair)/.test(q)) {
     return {
       mood: 'excited',
       suggestedDiv: 'div3',
-      reply: "Yes — we repair appliances, HVAC/AC control boards, and specialized electronics! Tons of dead units just need a bad capacitor, relay, sensor, or board trace replaced instead of a $500–$1,000 replacement. What's the appliance or board doing (or not doing) right now?"
+      reply: "Yes — we repair appliances, HVAC/AC & pool/spa control boards, and specialized electronics! Tons of dead units just need a bad capacitor, relay, sensor, or board trace replaced (typically $129–$199 CAD) instead of a $500–$1,000 replacement. What's the appliance or board doing right now?"
     };
   }
   if (/(phone|iphone|samsung|ipad|screen|battery)/.test(q)) {
     return {
       mood: 'curious',
       suggestedDiv: 'div3',
-      reply: "Our main focus is appliances, control boards, specialized electronics, and custom PCBs — though we occasionally review other devices case-by-case after seeing photos. Send a quick note to our team and we'll give you a straight answer!"
+      reply: "Our main focus is appliances, control boards, and specialized electronics — though we review other devices case-by-case after seeing photos. Send a quick note to our team and we'll give you a straight answer!"
     };
   }
   if (/(price|cost|how much|rate|quote|fee|plan|maintenance)/.test(q)) {
     return {
       mood: 'wink',
       suggestedDiv: 'div1',
-      reply: "We keep pricing simple and upfront: Home & Office Tech uses a flat-rate checkup + hourly labor/tested gear (plus optional care plans); Websites use simple turnkey packages; Repairs start with a free photo pre-check before you commit to anything!"
+      reply: "We keep pricing transparent (typical CAD starting ranges, confirmed upfront): Home & Office checkups $89–$119 (credited to approved installs), Wi-Fi/leak setups $129–$399; Websites from $950 & month-to-month Reels from $399/mo (100% yours Day 1); Board repairs start with a free $0 photo check and standard repairs typically run $129–$199!"
     };
   }
   if (/(where|london|ontario|area|far|travel|hours|schedule|book)/.test(q)) {
     return {
       mood: 'excited',
       suggestedDiv: 'div1',
-      reply: "We're based right in London, Ontario! We do on-site visits across London & surrounding areas (scheduled easily with clear arrival windows), and we serve all of Canada for websites, social media, mail-in control board repairs, and custom PCBs."
+      reply: "We're an independent local team right in London, Ontario (never a national call center!). We do on-site visits across London & surrounding areas, and serve all of Canada for websites, social media, and mail-in appliance/control board repairs."
     };
   }
   if (/(hi|hello|hey|good|great|doing well|how are you|sup|yo)/.test(q)) {
     return {
       mood: 'excited',
       suggestedDiv: 'div1',
-      reply: "Doing awesome over here — all circuits nominal! What's on your mind today: home/office Wi-Fi & cameras, a website or social campaign, a broken appliance/control board, or a custom PCB?"
+      reply: "Doing awesome over here — all circuits nominal! What's on your mind today: home/office Wi-Fi & cameras, a website or social campaign, or a broken appliance/control board?"
     };
   }
 
   return {
     mood: 'curious',
     suggestedDiv: 'div1',
-    reply: "Ooh, tell me a tiny bit more! Is this something at your home/office (like Wi-Fi, cameras, lights, or a broken appliance/board), or something online (like a website or social media)? Or hit 'Send Chat to a Real Tech' below and a human specialist will review it right away!"
+    reply: "Ooh, tell me a tiny bit more! Is this something at your home/office (like Wi-Fi, cameras, lights, or a broken appliance/board), or something online (like a website or social media)? Or hit 'Send Chat to a Real Tech' below and a specialist will review it and follow up as soon as they're available!"
   };
 }
 
@@ -506,7 +506,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setFace('excited', 'SENT TO OUR TEAM!', 4000);
         playHappyChime();
         hoStatus.className = 'form-status success';
-        hoStatus.innerHTML = `<strong>Ticket Logged${data.ticketId ? ' (' + data.ticketId + ')' : ''}!</strong> A real Third Dimension Tek specialist now has our chat summary and will follow up via <strong>${reply_method}</strong>.`;
+        hoStatus.innerHTML = `<strong>Ticket Logged${data.ticketId ? ' (' + data.ticketId + ')' : ''}!</strong> Our team now has our chat summary and will follow up via <strong>${reply_method}</strong> as soon as a specialist is available.`;
         hoStatus.removeAttribute('hidden');
         handoffDrawer.reset();
       } catch (err) {
