@@ -541,9 +541,23 @@ async function runWizardAI(env, systemPrompt, userPrompt, maxTokens = 650) {
         temperature: 0.35,
         max_tokens: maxTokens
       });
-      const text = String(res?.response || res?.choices?.[0]?.message?.content || '').trim();
+
+      // Cloudflare Workers AI auto-deserializes pure JSON replies into a JS object in res.response!
+      if (res && res.response && typeof res.response === 'object' && !Array.isArray(res.response)) {
+        return { ok: true, data: res.response };
+      }
+
+      const rawContent = res?.choices?.[0]?.message?.content ?? res?.response ?? '';
+      if (rawContent && typeof rawContent === 'object' && !Array.isArray(rawContent)) {
+        return { ok: true, data: rawContent };
+      }
+
+      const text = String(rawContent || '').trim();
       const parsed = extractJsonObject(text);
       if (parsed && typeof parsed === 'object') return { ok: true, data: parsed };
+
+      lastErr = `Unparseable AI output (${model}): ${text.slice(0, 120)}`;
+      console.error(JSON.stringify({ event: 'wizard_ai_parse_miss', model, preview: text.slice(0, 160) }));
     } catch (err) {
       lastErr = String(err);
       console.error(JSON.stringify({ event: 'wizard_ai_error', model, message: lastErr }));

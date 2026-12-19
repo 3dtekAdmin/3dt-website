@@ -518,9 +518,11 @@ document.addEventListener('DOMContentLoaded', () => {
             state.deviceObj = { ...state.deviceObj, stickerTip: data.stickerTip };
           }
           renderBrandButtons(brandFilterInput.value);
+        } else {
+          brandFilterInput.placeholder = `Type your ${state.deviceName} brand above (or click Not Sure below)...`;
         }
       } catch {
-        /* keep fallback */
+        brandFilterInput.placeholder = `Type your ${state.deviceName} brand above (or click Not Sure below)...`;
       } finally {
         brandAiStatus.setAttribute('hidden', '');
       }
