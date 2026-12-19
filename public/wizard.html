@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Issue &amp; Model Wizard — Third Dimension Tek</title>
+  <meta name="description" content="Find your exact device model, diagnose what's likely wrong in plain English, and get an upfront repair or setup plan from Third Dimension Tek in London, ON & Canada-wide." />
+  <meta name="theme-color" content="#0D1117" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./wizard.css" />
+</head>
+<body class="grid-bg">
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-lockup" aria-label="Third Dimension Tek Home">
+        <svg class="brand-mark" width="36" height="36" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M60 8 L105 34 L94 40.3 L60 20.7 L26 40.3 L15 34 Z" fill="#F8FAFC"/>
+          <path d="M60 27.5 L87.5 43.4 L78 48.9 L60 38.5 L42 48.9 L32.5 43.4 Z" fill="#F8FAFC"/>
+          <path d="M15 41.5 L26 47.8 L26 87 L56 104.3 L56 116 L15 92.3 Z" fill="#F8FAFC"/>
+          <path d="M32.5 51.6 L42 57.1 L42 78.2 L56 86.3 L56 97.3 L32.5 83.7 Z" fill="#F8FAFC"/>
+          <path d="M105 41.5 L105 92.3 L64 116 L64 104.3 L94 87 L94 47.8 Z" fill="#F8FAFC"/>
+          <path d="M87.5 51.6 L87.5 83.7 L64 97.3 L64 86.3 L78 78.2 L78 57.1 Z" fill="#F8FAFC"/>
+          <polygon points="60,46.5 71.7,53.25 71.7,66.75 60,73.5 48.3,66.75 48.3,53.25" fill="#00D4FF"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">THIRD DIMENSION <span class="accent-cyan">TEK</span></span>
+          <span class="brand-sub">SMART ISSUE &amp; MODEL WIZARD</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Wizard Navigation">
+        <a href="./index.html">&larr; Main Website</a>
+        <a href="./welcome.html">Chat With TEK-BOT</a>
+        <a href="./index.html#intake" class="btn btn-outline-cyan btn-sm">Quick Form</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wizard-main">
+    <div class="container">
+
+      <div class="wizard-hero">
+        <div class="eyebrow-pill">
+          <span class="status-dot"></span>
+          <span>INTERACTIVE DEVICE, MODEL &amp; ISSUE FINDER</span>
+        </div>
+        <h1>Let's Figure Out Exactly What You Have &amp; <span class="gradient-text">How to Fix It</span></h1>
+        <p>
+          Pick your device, find your real model number (even if you only remember how it looks!),
+          and get a plain-English diagnosis &amp; ballpark plan in under 60 seconds.
+        </p>
+      </div>
+
+      <!-- 5-Step Progress Bar -->
+      <div class="wiz-stepper" id="wizStepper" role="tablist" aria-label="Wizard Steps">
+        <button type="button" class="wiz-step-pill active" data-step="1">
+          <span class="wiz-step-num">1</span>
+          <span class="wiz-step-label">Device</span>
+        </button>
+        <button type="button" class="wiz-step-pill" data-step="2" disabled>
+          <span class="wiz-step-num">2</span>
+          <span class="wiz-step-label">Brand</span>
+        </button>
+        <button type="button" class="wiz-step-pill" data-step="3" disabled>
+          <span class="wiz-step-num">3</span>
+          <span class="wiz-step-label">Exact Model</span>
+        </button>
+        <button type="button" class="wiz-step-pill" data-step="4" disabled>
+          <span class="wiz-step-num">4</span>
+          <span class="wiz-step-label">What's Wrong</span>
+        </button>
+        <button type="button" class="wiz-step-pill" data-step="5" disabled>
+          <span class="wiz-step-num">5</span>
+          <span class="wiz-step-label">Fix Plan</span>
+        </button>
+      </div>
+
+      <!-- Live Breadcrumb Bar -->
+      <div class="wiz-context-bar" id="wizContextBar" hidden>
+        <div class="wiz-crumbs" id="wizCrumbs"></div>
+        <button type="button" class="wiz-reset-link" id="wizResetBtn">Start Over</button>
+      </div>
+
+      <!-- Main Wizard Shell -->
+      <div class="wiz-card">
+
+        <!-- ================================================================
+             STEP 1: DEVICE TYPE
+             ================================================================ -->
+        <section class="wiz-pane" id="step-1">
+          <div class="wiz-pane-head">
+            <span class="mono-label accent-cyan">STEP 1 OF 5</span>
+            <h2>What kind of device or tech are we looking at?</h2>
+            <p>Tap the closest match — or choose <strong>Something Else</strong> to type literally anything.</p>
+          </div>
+
+          <div class="device-grid" id="deviceGrid">
+            <!-- Populated by wizard.js -->
+          </div>
+
+          <div class="wiz-inline-box" id="customDeviceBox" hidden>
+            <label class="form-label" for="customDeviceInput">What device or tech is it? (e.g., Treadmill, Espresso Machine, Guitar Amp, Commercial Cooler...)</label>
+            <div class="wiz-inline-row">
+              <input type="text" id="customDeviceInput" class="form-control" placeholder="Type your device..." />
+              <button type="button" class="btn btn-primary" id="customDeviceNextBtn">Continue &rarr;</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STEP 2: BRAND (DYNAMIC BASED ON DEVICE)
+             ================================================================ -->
+        <section class="wiz-pane" id="step-2" hidden>
+          <div class="wiz-pane-head">
+            <span class="mono-label accent-cyan">STEP 2 OF 5</span>
+            <h2 id="brandStepTitle">Which brand made it?</h2>
+            <p>These are the most common brands for this device — filter or type any brand below.</p>
+          </div>
+
+          <div class="brand-filter-row">
+            <input type="text" id="brandFilterInput" class="form-control" placeholder="Filter brands or type your brand name..." />
+            <button type="button" class="btn btn-outline-cyan" id="useTypedBrandBtn" hidden>Use Typed Brand &rarr;</button>
+          </div>
+
+          <div class="ai-status-line" id="brandAiStatus" hidden>
+            <span class="spinner-dot"></span>
+            <span>Finding popular brands for your device...</span>
+          </div>
+
+          <div class="brand-grid" id="brandGrid">
+            <!-- Populated dynamically by wizard.js -->
+          </div>
+
+          <div class="wiz-inline-box" id="customBrandBox" hidden>
+            <label class="form-label" for="customBrandInput">Enter the brand name (or type "Not sure"):</label>
+            <div class="wiz-inline-row">
+              <input type="text" id="customBrandInput" class="form-control" placeholder="e.g., Miele, NordicTrack, Generic / Unknown..." />
+              <button type="button" class="btn btn-primary" id="customBrandNextBtn">Continue &rarr;</button>
+            </div>
+          </div>
+
+          <div class="wiz-nav-bar">
+            <button type="button" class="btn btn-ghost" data-goto="1">&larr; Back to Devices</button>
+            <button type="button" class="btn btn-ghost" id="skipBrandBtn">Not sure of the brand &rarr;</button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STEP 3: EXACT MODEL FINDER (LIVE SEARCH + VISUAL CLUES)
+             ================================================================ -->
+        <section class="wiz-pane" id="step-3" hidden>
+          <div class="wiz-pane-head">
+            <span class="mono-label accent-cyan">STEP 3 OF 5</span>
+            <h2 id="modelStepTitle">Let's match your exact model</h2>
+            <p>
+              Pick one below, OR type a partial model number (like <code>CUH-22</code>, <code>VS501</code>, <code>RF28</code>)
+              or plain description (like <em>"matte black slim"</em> or <em>"white front-load washer"</em>) and click <strong>Search Models</strong>.
+            </p>
+          </div>
+
+          <div class="model-search-box">
+            <label class="form-label" for="modelSearchInput">Search by partial model #, series name, or how it looks:</label>
+            <div class="model-search-row">
+              <input type="text" id="modelSearchInput" class="form-control" placeholder="e.g., CUH-2215, Slim, Front-load stainless, 4K PoE..." />
+              <button type="button" class="btn btn-primary" id="modelSearchBtn">Search Models</button>
+            </div>
+            <div class="ai-status-line" id="modelAiStatus" hidden>
+              <span class="spinner-dot"></span>
+              <span>Searching matching models &amp; hardware revisions...</span>
+            </div>
+            <div class="sticker-tip" id="stickerTipBox">
+              <span><strong>Where to find your model #:</strong> <span id="stickerTipText">Check the back or bottom label near the power cord or serial barcode.</span></span>
+            </div>
+          </div>
+
+          <div class="model-cards" id="modelCards">
+            <!-- Populated by local catalog + live /api/wizard lookup_models -->
+          </div>
+
+          <div class="model-fallback-row">
+            <button type="button" class="btn btn-outline-cyan btn-sm" id="useExactTypedModelBtn">
+              Use What I Typed as My Model &rarr;
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="skipModelBtn">
+              I can't find the model # right now (Continue anyway) &rarr;
+            </button>
+          </div>
+
+          <div class="wiz-nav-bar">
+            <button type="button" class="btn btn-ghost" data-goto="2">&larr; Back to Brands</button>
+            <span class="mono-note">Tip: Even a rough match helps our bench check parts faster!</span>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STEP 4: SYMPTOMS & DETAILS
+             ================================================================ -->
+        <section class="wiz-pane" id="step-4" hidden>
+          <div class="wiz-pane-head">
+            <span class="mono-label accent-cyan">STEP 4 OF 5</span>
+            <h2 id="symptomStepTitle">What's going on with it?</h2>
+            <p>Tap all symptoms that apply, plus any error codes, blinking lights, or what happened right before it broke.</p>
+          </div>
+
+          <div class="symptom-chips" id="symptomChips">
+            <!-- Populated dynamically for device category -->
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="errorCodeInput">Any Error Code or Blinking Light Pattern? (Optional)</label>
+              <input type="text" id="errorCodeInput" class="form-control" placeholder="e.g., 4E, F02, pulsing blue light, red flashing LED..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="whenStartedInput">What happened right before it broke? (Optional)</label>
+              <input type="text" id="whenStartedInput" class="form-control" placeholder="e.g., Cord got yanked, power surge, stopped mid-cycle..." />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 0.9rem;">
+            <label class="form-label" for="symptomNotesInput">Anything else in your own words? (Optional — plain English is great!)</label>
+            <textarea id="symptomNotesInput" rows="3" class="form-control" placeholder="Example: The console powers on with a white light, but the TV says No Signal and the HDMI port feels wiggly..."></textarea>
+          </div>
+
+          <div class="wiz-nav-bar">
+            <button type="button" class="btn btn-ghost" data-goto="3">&larr; Back to Model</button>
+            <button type="button" class="btn btn-primary btn-lg" id="runDiagnosisBtn">
+              Analyze My Issue &amp; Build Fix Plan &rarr;
+            </button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STEP 5: LIVE DIAGNOSTIC REPORT + 1-CLICK SPECIALIST HANDOFF
+             ================================================================ -->
+        <section class="wiz-pane" id="step-5" hidden>
+          <div class="triage-loading" id="triageLoading">
+            <div class="eyebrow-pill">
+              <span class="spinner-dot"></span>
+              <span>ANALYZING YOUR MODEL &amp; SYMPTOMS...</span>
+            </div>
+            <h3>Checking common hardware faults &amp; safe quick checks...</h3>
+            <p class="small-muted">Hang tight — building your plain-English summary now.</p>
+          </div>
+
+          <div id="triageResults" hidden>
+            <div class="triage-banner" id="triageBanner">
+              <div class="triage-banner-top">
+                <span class="mono-label accent-cyan" id="triageDivBadge">3DT ASSESSMENT</span>
+                <span class="price-tag price-cyan" id="triagePriceTag">Typical Range</span>
+              </div>
+              <h3 id="triageHeadline">We can help with this!</h3>
+              <p id="triageSummary"></p>
+            </div>
+
+            <div class="triage-grid">
+              <div class="triage-panel">
+                <span class="mono-label accent-amber">MOST LIKELY CAUSES</span>
+                <h4>What Usually Causes This</h4>
+                <div class="cause-list" id="causeList"></div>
+              </div>
+
+              <div class="triage-panel">
+                <span class="mono-label accent-cyan">TRY THESE SAFE CHECKS FIRST</span>
+                <h4>Quick Things You Can Verify Right Now</h4>
+                <ul class="check-list" id="safeChecksList"></ul>
+              </div>
+            </div>
+
+            <!-- Interactive Narrow-It-Down Follow-Up Questions -->
+            <div class="followup-box" id="followupBox" hidden>
+              <div class="wiz-handoff-head">
+                <div>
+                  <span class="mono-label accent-indigo">OPTIONAL — NARROW IT DOWN FURTHER</span>
+                  <h4 style="margin:0.2rem 0 0;">Answer 1–2 Quick Questions to Refine Your Diagnosis</h4>
+                </div>
+                <button type="button" class="btn btn-outline-indigo btn-sm" id="refineDiagnosisBtn" hidden>
+                  Update Diagnosis With My Answers
+                </button>
+              </div>
+              <div id="followupList"></div>
+            </div>
+
+            <!-- Helpful Photo Tip -->
+            <div class="photo-tip-bar" id="photoTipBar">
+              <span><strong>Helpful Photo Tip:</strong> <span id="photoTipText">Snap a well-lit photo of the damaged port, model sticker, or board before dropping off or shipping.</span></span>
+            </div>
+
+            <!-- 1-Click Send To Real 3DT Specialist -->
+            <form class="wiz-handoff-box" id="wizardIntakeForm" novalidate>
+              <div class="wiz-handoff-head">
+                <div>
+                  <span class="mono-label accent-cyan">READY FOR A REAL SPECIALIST?</span>
+                  <h3 style="margin:0.2rem 0 0;">Send Your Full Diagnostic Report to Third Dimension Tek</h3>
+                  <p class="small-muted" style="margin:0.25rem 0 0;">
+                    All your device, model &amp; symptom details are already attached — just tell us how to reach you!
+                  </p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="copySummaryBtn">Copy Summary</button>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="wizName">Your Name *</label>
+                  <input type="text" id="wizName" class="form-control" placeholder="Alex Mercer" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="wizCity">City / Town</label>
+                  <input type="text" id="wizCity" class="form-control" placeholder="London, ON" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="wizPhone">Phone Number *</label>
+                  <input type="tel" id="wizPhone" class="form-control" placeholder="(519) 555-0199" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="wizEmail">Email Address *</label>
+                  <input type="email" id="wizEmail" class="form-control" placeholder="alex@example.ca" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Best way to reply?</label>
+                  <div class="reply-pills" id="wizReplyPills">
+                    <label class="reply-pill active">
+                      <input type="radio" name="wiz_reply" value="Phone Call" checked />
+                      <span>Phone Call</span>
+                    </label>
+                    <label class="reply-pill">
+                      <input type="radio" name="wiz_reply" value="Text / SMS" />
+                      <span>Text Message</span>
+                    </label>
+                    <label class="reply-pill">
+                      <input type="radio" name="wiz_reply" value="Email" />
+                      <span>Email</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="wizPhotos">Note Photos You Have (Optional)</label>
+                  <input type="file" id="wizPhotos" class="form-control file-input" accept="image/jpeg,image/png,image/webp" multiple />
+                  <div class="file-feedback" id="wizFileFeedback"></div>
+                </div>
+              </div>
+
+              <label class="optin-row" for="wizNewsletterOptIn">
+                <input type="checkbox" id="wizNewsletterOptIn" />
+                <span>
+                  <strong>Optional:</strong> Send me occasional plain-English tech tips, repair guides &amp; seasonal 3DT launch specials (unsubscribe anytime in 1 click).
+                </span>
+              </label>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-primary btn-lg" id="wizSubmitBtn">
+                  Send My Full Report to 3DT
+                </button>
+                <span class="small-muted">No obligation · A real specialist reviews and replies as soon as available</span>
+              </div>
+
+              <div class="form-status" id="wizFormStatus" role="status" aria-live="polite" hidden></div>
+            </form>
+
+            <div class="wiz-nav-bar">
+              <button type="button" class="btn btn-ghost" data-goto="4">&larr; Edit Symptoms</button>
+              <button type="button" class="btn btn-ghost" id="startAnotherBtn">Check Another Device</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p class="small-muted">
+        &copy; <span id="wizYear">2027</span> Third Dimension Tek · London, Ontario &amp; Canada-Wide ·
+        <a href="mailto:contact@thirddimensiontek.ca" style="color:var(--cyan);">contact@thirddimensiontek.ca</a> ·
+        On-site services cover low-voltage (12–24V max) &amp; smart monitoring only; not licensed electrical or plumbing contractors.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./wizard.js"></script>
+</body>
+</html>

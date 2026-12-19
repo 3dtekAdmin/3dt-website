@@ -10,7 +10,7 @@ const SITE_CONFIG = {
   apiEndpoint: '/api/intake'
 };
 
-/* Guided 2-Step Helper Data (Plain English) */
+/* Guided 2-Step Helper Data (Plain English + Everyday Consumer Friendly) */
 const GUIDE_FLOWS = {
   home: [
     {
@@ -32,13 +32,13 @@ const GUIDE_FLOWS = {
       prefill: 'I would like help installing or fixing security cameras / a video doorbell at home.'
     },
     {
-      label: 'Smart lights (12–24V) or water leak sensors',
-      div: 'div1',
-      accent: 'cyan',
-      service: 'Smart Water / Leak Monitoring',
-      title: 'Yes — we set up smart leak sensors & 12–24V lights!',
-      text: 'We install smart leak detectors under sinks/basements (that alert your phone) and troubleshoot or install 12–24V low-voltage smart lighting. (High-voltage 120V electrical & pipe cutting stay with licensed trades.)',
-      prefill: 'I need help with 12-24V smart lighting or installing smart water leak sensors at home.'
+      label: 'Fix a PS4/PS5/Xbox HDMI or charging port',
+      div: 'div3',
+      accent: 'amber',
+      labTrack: 'Game Console / HDMI / USB-C Port Repair',
+      title: 'Yes — we solder & replace broken console HDMI & USB-C ports!',
+      text: 'No picture on your PS4, PS5, Xbox, or Nintendo Switch? Bent pins or a loose charging port? Drop it off locally in London or ship it in — typical port & board repairs start around $95–$199 CAD.',
+      prefill: 'I have a game console with a broken HDMI or charging port that needs repair. Console model:'
     },
     {
       label: 'My washer, fridge, or AC board broke',
@@ -48,6 +48,33 @@ const GUIDE_FLOWS = {
       title: 'Yes — we repair appliances & control boards!',
       text: 'Many appliances fail from a single bad relay, sensor, capacitor, or control board. Send us your model number and photos first so we can confirm we can help before you pay a dime.',
       prefill: 'My home appliance or AC control board stopped working properly. Here is what is happening:'
+    },
+    {
+      label: 'Smart lights (12–24V) or water leak sensors',
+      div: 'div1',
+      accent: 'cyan',
+      service: 'Smart Water / Leak Monitoring',
+      title: 'Yes — we set up smart leak sensors & 12–24V lights!',
+      text: 'We install smart leak detectors under sinks/basements (that alert your phone) and troubleshoot or install 12–24V low-voltage smart lighting. (High-voltage 120V electrical & pipe cutting stay with licensed trades.)',
+      prefill: 'I need help with 12-24V smart lighting or installing smart water leak sensors at home.'
+    },
+    {
+      label: 'Home office, TV, computer or general tech setup',
+      div: 'div1',
+      accent: 'cyan',
+      service: 'Home Office / TV / Computer / General Tech Setup',
+      title: 'Yes — we handle everyday home tech setups & troubleshooting!',
+      text: 'From setting up monitors, home offices, printers, and streaming/TV gear to cleaning up tangled cables and mystery tech glitches — we make it simple.',
+      prefill: 'I need help setting up or troubleshooting my home tech / computer / TV gear:'
+    },
+    {
+      label: '+ Other — Type My Own Issue',
+      isOther: true,
+      div: 'other',
+      accent: 'cyan',
+      title: 'Tell us what you need — we probably fix or set it up!',
+      text: 'Type your own issue above and click below — we\'ll route your request straight to the right specialist with zero guesswork.',
+      prefill: ''
     }
   ],
   business: [
@@ -67,7 +94,7 @@ const GUIDE_FLOWS = {
       accent: 'indigo',
       pkg: 'Turnkey Business Launch',
       title: 'Yes — we build fast, done-for-you websites!',
-      text: 'We handle the entire launch for you: clean mobile-friendly site, domain, business email, Google profile, and contact/booking forms — zero tech stress.',
+      text: 'We handle the entire launch for you: clean mobile-friendly site (100% yours Day 1), domain, business email, Google profile, and contact/booking forms — zero tech stress.',
       prefill: 'I want a clean, done-for-you website for my business.'
     },
     {
@@ -76,8 +103,17 @@ const GUIDE_FLOWS = {
       accent: 'indigo',
       pkg: 'Turnkey Storefront & Bold Growth',
       title: 'Yes — we build storefronts & scroll-stopping Reels!',
-      text: 'Our creative team sets up your online store and builds bold, confident short-form video campaigns that actually get local and online buyers noticing your brand.',
+      text: 'Our creative team sets up your online store and builds bold, confident short-form video campaigns that actually get local and online buyers noticing your brand — month-to-month, no lock-in.',
       prefill: 'I am interested in an online storefront and/or bold Reels & social media campaigns.'
+    },
+    {
+      label: 'Fix my existing site or Google listing',
+      div: 'div2',
+      accent: 'indigo',
+      pkg: 'Website Fix / Speed Upgrade / Google Profile',
+      title: 'Yes — we rescue slow sites & fix broken online setups!',
+      text: 'Stuck with a sluggish WordPress site, broken contact form, or messy Google Business Profile? We clean it up or migrate you to blazing-fast edge hosting.',
+      prefill: 'I already have a business website or Google profile and need help fixing or upgrading it:'
     },
     {
       label: 'Commercial equipment or control board repair',
@@ -87,35 +123,72 @@ const GUIDE_FLOWS = {
       title: 'Yes — we repair commercial control boards & equipment!',
       text: 'Skip 6-week OEM backorders. Send photos of the board or equipment first, and we will verify feasibility for local London drop-off or tracked mail-in repair.',
       prefill: 'We have a commercial control board or specialized piece of equipment that needs repair.'
+    },
+    {
+      label: '+ Other — Type My Own Request',
+      isOther: true,
+      div: 'other',
+      accent: 'indigo',
+      title: 'Got something unique for your business? Let\'s hear it!',
+      text: 'Type what you need in the box above and hit the button below — we\'ll match you with the right specialist.',
+      prefill: ''
     }
   ],
   custom: [
     {
-      label: 'Mail in an AC / HVAC or appliance control board',
+      label: 'PS4 / PS5 / Xbox / Switch HDMI or USB-C port',
+      div: 'div3',
+      accent: 'amber',
+      labTrack: 'Game Console / HDMI / USB-C Port Repair',
+      title: 'Yes — console HDMI & charging port micro-soldering!',
+      text: 'Whether a PS4/PS5 HDMI port got knocked loose or a Switch USB-C port won\'t charge, we replace ports cleanly under magnification and test video/power before returning it.',
+      prefill: 'I need a game console HDMI or charging port repaired. Console model & symptom:'
+    },
+    {
+      label: 'Broken washer, fridge, dryer, or oven',
+      div: 'div3',
+      accent: 'amber',
+      labTrack: 'Appliance Diagnostics & Repair',
+      title: 'Yes — appliance diagnostics & control board repair!',
+      text: 'Don\'t scrap a good appliance over a burnt relay, bad capacitor, or faulty module. Send your model # and photos first for a free pre-check.',
+      prefill: 'My appliance stopped working properly and needs repair. Model & symptom:'
+    },
+    {
+      label: 'Mail in an AC / HVAC or furnace control board',
       div: 'div3',
       accent: 'amber',
       labTrack: 'Mail-In Control Board Repair (RMA)',
       title: 'Yes — Canada-wide mail-in board repair!',
       text: 'Step 1: Send top & bottom photos in our form below. Step 2: We confirm we can fix it and send your ticket # & packing guide. Step 3: We replace failed parts (caps/relays/traces), test it, and mail it back safely.',
-      prefill: 'I want to mail in an AC/HVAC or appliance control board for repair. Model / symptoms:'
+      prefill: 'I want to mail in an AC/HVAC or furnace control board for repair. Model / symptoms:'
     },
     {
-      label: 'Pool / hot tub spa pack or furnace board',
+      label: 'Pool / hot tub spa pack control board',
       div: 'div3',
       accent: 'amber',
       labTrack: 'Mail-In Control Board Repair (RMA)',
-      title: 'Yes — we repair pool, spa & furnace control boards!',
+      title: 'Yes — we repair pool, spa & hot tub control boards!',
       text: 'Don\'t spend $600–$1,200 on a whole new spa pack or OEM board over one burnt relay or blown capacitor. Send clear front & back photos first for a free pre-check.',
-      prefill: 'I have a pool, hot tub spa, or furnace control board that needs repair. Model / symptoms:'
+      prefill: 'I have a pool or hot tub spa control board that needs repair. Model / symptoms:'
     },
     {
-      label: 'Not sure if my electronic device can be fixed',
+      label: 'Audio amp, power supply, or broken jack/port',
       div: 'div3',
       accent: 'amber',
-      labTrack: 'Local London Drop-Off Repair',
-      title: 'Send us a photo — we review case-by-case!',
-      text: 'Our main focus is appliances, control boards, and specialized electronics (with custom board consultation available upon request). Send a quick photo and we\'ll give you an honest answer.',
-      prefill: 'I have an electronic device or board I am hoping you can look at and possibly repair:'
+      labTrack: 'Audio / Power Supply / Everyday Electronics',
+      title: 'Yes — everyday & specialized electronics bench repair!',
+      text: 'Loose power jacks, dead guitar/home amps, faulty power supplies, or snapped board connectors — drop off in London or mail in after a quick photo check.',
+      prefill: 'I have an electronic device / amp / power supply with a broken port or fault:'
+    },
+    {
+      label: '+ Other — Type What Broke',
+      isOther: true,
+      div: 'div3',
+      accent: 'amber',
+      labTrack: 'Other',
+      title: 'Not on the list? Send us a photo — we review case-by-case!',
+      text: 'Type what broke in the box above and we\'ll give you an honest answer on whether our bench can save it.',
+      prefill: ''
     }
   ]
 };
@@ -165,6 +238,15 @@ function answerAssistantQuestion(rawText) {
     };
   }
 
+  if (/(ps4|ps5|playstation|xbox|switch|nintendo|hdmi|usb-c|usbc|charging port|console|controller|jack)/.test(q)) {
+    return {
+      text: "<strong>Yes — we do HDMI &amp; USB-C port repairs on consoles and electronics!</strong> Whether it's a PS4, PS5, Xbox, Switch, or broken charging/power jack, we handle precision micro-soldering via local London drop-off or Canada mail-in (typically $95–$199 CAD).",
+      actionLabel: 'Start a Console / Port Repair',
+      div: 'div3',
+      labTrack: 'Game Console / HDMI / USB-C Port Repair'
+    };
+  }
+
   if (/(pcb|circuit|schematic|custom board|prototype|design a board)/.test(q)) {
     return {
       text: "Our main focus is repairing appliances, control boards, and specialized electronics — and we're also available for select custom circuit board consultations upon request! Drop your details in our form and a specialist will review it.",
@@ -201,16 +283,16 @@ function answerAssistantQuestion(rawText) {
 
   if (/(where|london|area|location|near|ontario|hours|book|schedule)/.test(q)) {
     return {
-      text: "We're based in <strong>London, Ontario</strong>! On-site Home &amp; Office Tech visits serve London &amp; surrounding areas (with easy automated scheduling). Websites, Social Media, Mail-In Board Repairs, and Custom PCBs serve clients <strong>across Canada</strong>.",
+      text: "We're based in <strong>London, Ontario</strong>! On-site Home &amp; Office Tech visits serve London &amp; surrounding areas (with easy automated scheduling). Websites, Social Media, and Mail-In Console/Board Repairs serve clients <strong>across Canada</strong>.",
       actionLabel: 'Send Us a Request',
       div: 'div1'
     };
   }
 
   return {
-    text: "Great question! In short, we cover three areas:<br/>1) <strong>Home &amp; Office Tech</strong> (Wi-Fi, cameras, 12–24V smart lights, leak sensors)<br/>2) <strong>Websites &amp; Bold Social Media</strong><br/>3) <strong>Appliance, Control Board &amp; Custom PCB Lab</strong><br/>Tell us what you need in the form below and a real specialist will reply by Phone, Text, or Email!",
+    text: "Great question! In short, we cover three areas:<br/>1) <strong>Home &amp; Office Tech</strong> (Wi-Fi, cameras, 12–24V smart lights, leak sensors, home tech setups)<br/>2) <strong>Websites &amp; Bold Social Media</strong><br/>3) <strong>Console, Appliance &amp; Control Board Repair</strong> (PS4/PS5 HDMI ports, appliances, HVAC &amp; spa boards)<br/>Not listed? Pick <strong>Other</strong> in the form below and describe what you need!",
     actionLabel: 'Open the Quick Request Form',
-    div: 'div1'
+    div: 'other'
   };
 }
 
@@ -285,14 +367,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const divFieldBlocks = {
     div1: document.getElementById('fields-div1'),
     div2: document.getElementById('fields-div2'),
-    div3: document.getElementById('fields-div3')
+    div3: document.getElementById('fields-div3'),
+    other: document.getElementById('fields-other')
   };
+
+  function syncOtherInputs() {
+    const pairs = [
+      ['fieldServiceType', 'other-div1-wrap'],
+      ['digitalPackage', 'other-div2-wrap'],
+      ['labTrack', 'other-div3-wrap']
+    ];
+    pairs.forEach(([selectId, wrapId]) => {
+      const sel = document.getElementById(selectId);
+      const wrap = document.getElementById(wrapId);
+      if (sel && wrap) {
+        wrap.toggleAttribute('hidden', sel.value !== 'Other');
+      }
+    });
+  }
+
+  ['fieldServiceType', 'digitalPackage', 'labTrack'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', syncOtherInputs);
+  });
 
   function selectDivisionInForm(divKey, opts = {}) {
     const mapVal = {
       div1: 'DIV.01 Field Systems',
       div2: 'DIV.02 Digital Studio',
-      div3: 'DIV.03 Hardware & PCB Lab'
+      div3: 'DIV.03 Hardware & PCB Lab',
+      other: 'General / Other Inquiry'
     };
     const targetValue = mapVal[divKey] || mapVal.div1;
 
@@ -324,9 +428,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const ltSelect = document.getElementById('labTrack');
       if (ltSelect) ltSelect.value = opts.labTrack;
     }
+    syncOtherInputs();
+
+    if (opts.customTopic) {
+      const targetInputId = divKey === 'div1' ? 'customTopicDiv1'
+        : divKey === 'div2' ? 'customTopicDiv2'
+        : divKey === 'div3' ? 'customTopicDiv3'
+        : 'customTopicGeneral';
+      const customEl = document.getElementById(targetInputId);
+      if (customEl) customEl.value = opts.customTopic;
+    }
+
     if (opts.prefill) {
       const detailsBox = document.getElementById('details');
-      if (detailsBox && !detailsBox.value.trim()) {
+      if (detailsBox && (opts.forcePrefill || !detailsBox.value.trim())) {
         detailsBox.value = opts.prefill;
       }
     }
@@ -337,6 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const val = label.querySelector('input').value;
       if (val.includes('DIV.02')) selectDivisionInForm('div2');
       else if (val.includes('DIV.03')) selectDivisionInForm('div3');
+      else if (val.includes('General / Other')) selectDivisionInForm('other');
       else selectDivisionInForm('div1');
     });
   });
@@ -370,11 +486,28 @@ document.addEventListener('DOMContentLoaded', () => {
   const guideStep1Btns = document.querySelectorAll('#guideStep1 .guide-btn');
   const guideTopicsEl = document.getElementById('guideTopics');
   const guideResultEl = document.getElementById('guideResult');
+  const guideCustomWrap = document.getElementById('guideCustomWrap');
+  const guideCustomInput = document.getElementById('guideCustomInput');
 
   let currentAudience = 'home';
 
+  function detectDivFromCustomText(text, fallbackDiv) {
+    const q = (text || '').toLowerCase();
+    if (/(ps4|ps5|xbox|switch|hdmi|usb-c|port|solder|board|appliance|washer|fridge|dryer|oven|ac |hvac|furnace|spa|amp|jack|broken|repair)/.test(q)) return 'div3';
+    if (/(website|web |store|shopify|social|reel|instagram|tiktok|logo|google profile|seo|marketing)/.test(q)) return 'div2';
+    if (/(wifi|wi-fi|router|camera|doorbell|ethernet|cable|leak|sensor|light|tv|printer|office|network)/.test(q)) return 'div1';
+    return fallbackDiv || 'other';
+  }
+
   function renderGuideResult(item) {
     if (!guideResultEl || !item) return;
+    if (guideCustomWrap) {
+      guideCustomWrap.toggleAttribute('hidden', !item.isOther);
+      if (item.isOther && guideCustomInput) {
+        guideCustomInput.focus();
+      }
+    }
+
     guideResultEl.className = `guide-result accent-border-${item.accent}`;
     const btnClass = item.accent === 'indigo' ? 'btn-indigo' : item.accent === 'amber' ? 'btn-amber' : 'btn-primary';
     guideResultEl.innerHTML = `
@@ -390,6 +523,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const jumpBtn = document.getElementById('guideJumpBtn');
     if (jumpBtn) {
       jumpBtn.addEventListener('click', () => {
+        if (item.isOther) {
+          const typed = guideCustomInput ? guideCustomInput.value.trim() : '';
+          const targetDiv = detectDivFromCustomText(typed, item.div);
+          if (targetDiv !== 'other') activateServiceTab(targetDiv);
+          jumpToIntake(targetDiv, {
+            service: targetDiv === 'div1' ? 'Other' : undefined,
+            pkg: targetDiv === 'div2' ? 'Other' : undefined,
+            labTrack: targetDiv === 'div3' ? 'Other' : undefined,
+            customTopic: typed,
+            prefill: typed ? `My issue / request: ${typed}` : '',
+            forcePrefill: Boolean(typed)
+          });
+          return;
+        }
         activateServiceTab(item.div);
         jumpToIntake(item.div, {
           service: item.service,
@@ -412,7 +559,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!guideTopicsEl) return;
     guideTopicsEl.innerHTML = list.map((item, idx) => `
-      <button type="button" class="topic-pill ${idx === 0 ? 'active' : ''}" data-idx="${idx}">
+      <button type="button" class="topic-pill ${item.isOther ? 'topic-pill-other' : ''} ${idx === 0 ? 'active' : ''}" data-idx="${idx}">
         ${item.label}
       </button>
     `).join('');
@@ -614,6 +761,17 @@ document.addEventListener('DOMContentLoaded', () => {
         ? Array.from(photoInput.files).map((f) => f.name)
         : [];
 
+      let customTopic = '';
+      if (division.includes('DIV.01') && form.service_type?.value === 'Other') {
+        customTopic = document.getElementById('customTopicDiv1')?.value.trim() || '';
+      } else if (division.includes('DIV.02') && form.digital_package?.value === 'Other') {
+        customTopic = document.getElementById('customTopicDiv2')?.value.trim() || '';
+      } else if (division.includes('DIV.03') && form.lab_track?.value === 'Other') {
+        customTopic = document.getElementById('customTopicDiv3')?.value.trim() || '';
+      } else if (division.includes('General / Other')) {
+        customTopic = document.getElementById('customTopicGeneral')?.value.trim() || '';
+      }
+
       const payload = {
         division,
         full_name: fullName,
@@ -622,6 +780,7 @@ document.addEventListener('DOMContentLoaded', () => {
         email,
         reply_method: replyMethod,
         details,
+        custom_topic: customTopic,
         client_type: form.client_type?.value || '',
         service_type: form.service_type?.value || '',
         digital_package: form.digital_package?.value || '',

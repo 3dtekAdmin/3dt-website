@@ -37,7 +37,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#guide">Find Your Service</a>
+        <a href="./wizard.html" class="accent-cyan">Issue Wizard</a>
         <a href="#services" class="nav-tab-jump" data-tab="div1">Home &amp; Office Tech</a>
         <a href="#services" class="nav-tab-jump" data-tab="div2">Web &amp; Social</a>
         <a href="#services" class="nav-tab-jump" data-tab="div3">Board &amp; Appliance Repair</a>
@@ -51,6 +51,7 @@
 
     <!-- Mobile Dropdown -->
     <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="./wizard.html" class="mobile-link accent-cyan">Smart Device &amp; Issue Wizard &rarr;</a>
       <a href="#guide" class="mobile-link">Not Sure? Find Your Service</a>
       <a href="#services" class="mobile-link nav-tab-jump" data-tab="div1">Home &amp; Office Tech</a>
       <a href="#services" class="mobile-link nav-tab-jump" data-tab="div2">Websites &amp; Social Media</a>
@@ -87,7 +88,8 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#guide" class="btn btn-primary">Help Me Choose (2 Quick Questions)</a>
+            <a href="./wizard.html" class="btn btn-primary">Launch Smart Device &amp; Issue Wizard &rarr;</a>
+            <a href="#guide" class="btn btn-ghost">Quick 2-Step Picker</a>
             <button type="button" class="btn btn-ghost open-chat-trigger">Ask Our Assistant: "Do You Do That?"</button>
           </div>
         </div>
@@ -109,7 +111,7 @@
               <ul class="front-bullets">
                 <li>Fix dead Wi-Fi zones &amp; set up reliable home/office networks</li>
                 <li>Install security cameras, doorbells &amp; 12–24V smart lights</li>
-                <li>Add water leak sensors &amp; New Home tech bundles</li>
+                <li>Leak sensors, TV/PC setups, tech fixes &amp; <strong>much more!</strong></li>
               </ul>
               <div class="front-card-actions">
                 <a href="#services" class="card-link accent-cyan nav-tab-jump" data-tab="div1">See What We Fix &rarr;</a>
@@ -134,7 +136,7 @@
               <ul class="front-bullets">
                 <li>Done-for-you business websites &amp; online stores</li>
                 <li>Domain, business email, Google profile &amp; booking wired up</li>
-                <li>Bold short-form Reels &amp; standout social campaigns</li>
+                <li>Bold Reels, branding, site rescues &amp; <strong>much more!</strong></li>
               </ul>
               <div class="front-card-actions">
                 <a href="#services" class="card-link accent-indigo nav-tab-jump" data-tab="div2">See Packages &rarr;</a>
@@ -155,11 +157,11 @@
             </a>
             <div class="front-card-body">
               <h3>Appliance &amp; Board Repair Lab</h3>
-              <p class="plain-hook">Broken appliance, AC control board, or faulty electronics?</p>
+              <p class="plain-hook">Broken PS4/PS5 HDMI port, appliance, or circuit board?</p>
               <ul class="front-bullets">
+                <li>Game console HDMI / USB-C ports (PS4, PS5, Xbox, Switch)</li>
                 <li>Appliance, AC/HVAC &amp; pool/spa control board repair</li>
-                <li>Precision PCB soldering &amp; component replacement</li>
-                <li>Free photo pre-check before local drop-off or mail-in</li>
+                <li>Everyday electronics, soldering &amp; <strong>much more!</strong></li>
               </ul>
               <div class="front-card-actions">
                 <a href="#services" class="card-link accent-amber nav-tab-jump" data-tab="div3">How Repair Works &rarr;</a>
@@ -212,16 +214,16 @@
             </div>
             <div class="guide-choice-row" id="guideStep1">
               <button type="button" class="guide-btn active" data-audience="home">
-                <strong>My Home / Personal</strong>
-                <span>Wi-Fi, cameras, appliances, smart home</span>
+                <strong>My Home / Everyday Tech</strong>
+                <span>Wi-Fi, cameras, consoles, appliances &amp; smart tech</span>
               </button>
               <button type="button" class="guide-btn" data-audience="business">
                 <strong>My Business</strong>
-                <span>Office Wi-Fi, websites, socials, commercial gear</span>
+                <span>Office Wi-Fi, websites, socials &amp; commercial gear</span>
               </button>
               <button type="button" class="guide-btn" data-audience="custom">
-                <strong>Appliance &amp; Mail-In Board Repair</strong>
-                <span>AC/HVAC boards, washers, fridges &amp; electronics</span>
+                <strong>Consoles, Appliances &amp; Board Repair</strong>
+                <span>PS4/PS5 HDMI ports, washers, AC &amp; circuit boards</span>
               </button>
             </div>
           </div>
@@ -230,10 +232,14 @@
           <div class="guide-step">
             <div class="guide-step-label">
               <span class="guide-num">2</span>
-              <span>What do you need help with?</span>
+              <span>What do you need help with? (Pick one or type your own)</span>
             </div>
             <div class="guide-topics" id="guideTopics">
               <!-- Populated cleanly by app.js based on Step 1 -->
+            </div>
+            <div class="guide-custom-wrap" id="guideCustomWrap" hidden>
+              <label class="form-label" for="guideCustomInput">Tell us in your own words what you need fixed or set up:</label>
+              <input type="text" id="guideCustomInput" class="form-control" placeholder="e.g., My PS4 HDMI port is bent with no signal, or my basement printer won't connect..." />
             </div>
           </div>
 
@@ -325,7 +331,7 @@
                 <li><strong>12–24V low-voltage &amp; smart lights</strong> flickering, stuck, or not responding</li>
                 <li><strong>Water leak sensors</strong> under sinks, laundry rooms, and basements (phone alerts!)</li>
                 <li><strong>New Home / Move-In Tech Bundle</strong> — Wi-Fi, doorbell &amp; smart sensors set up cleanly in one visit</li>
-                <li><strong>Everyday hardware setup</strong> — home offices, smart hubs, TVs/monitors &amp; gear</li>
+                <li><strong>Everyday tech &amp; much more!</strong> — home offices, TVs/streaming, printers, smart locks, mystery glitches — just ask!</li>
               </ul>
             </div>
 
@@ -340,7 +346,7 @@
                 <li><strong>Wired security camera systems</strong> that record locally (no monthly cloud ransom)</li>
                 <li><strong>Workstations, screens &amp; tech setups</strong> for offices, clinics, shops &amp; studios</li>
                 <li><strong>Water &amp; leak alerts</strong> for back rooms, cafés, clinics &amp; server closets</li>
-                <li><strong>Full tech checkups &amp; care plans</strong> to stop downtime before it happens</li>
+                <li><strong>Full tech checkups, care plans &amp; much more!</strong> — POS/office gear, backup internet &amp; custom setups</li>
               </ul>
             </div>
           </div>
@@ -460,7 +466,7 @@
                   <li>Custom web apps, interactive helpers &amp; portals</li>
                   <li>Automated booking, forms &amp; workflow tools</li>
                   <li>Standalone logo, brand kit, or Reels shoot</li>
-                  <li>Straightforward quote before we start</li>
+                  <li>Site rescues, email migrations, video edits &amp; <strong>much more!</strong></li>
                 </ul>
               </div>
               <button type="button" class="btn btn-outline-indigo btn-full jump-intake" data-select-div="div2" data-package="Custom App / À La Carte">
@@ -476,11 +482,11 @@
           <div class="div-header">
             <div>
               <span class="mono-label accent-amber">3DT HARDWARE REPAIR LAB · LONDON DROP-OFF &amp; CANADA MAIL-IN</span>
-              <h3>Appliance, Control Board &amp; Electronics Repair</h3>
+              <h3>Consoles, Appliances &amp; Control Board Repair</h3>
               <p class="div-intro">
-                Many broken appliances and specialized electronics only need a failed capacitor, relay,
-                sensor, or control board repaired — not a $1,000 replacement. Drop off locally in London
-                or ship your board in from anywhere in Canada.
+                From a broken <strong>PS4/PS5/Xbox HDMI port</strong> to a dead appliance or AC control board,
+                most electronics only need one failed port, capacitor, or relay replaced — not a $500–$1,000
+                replacement. Drop off locally in London or ship in from anywhere in Canada.
               </p>
             </div>
             <div class="div-cta-stack">
@@ -533,11 +539,11 @@
                 to a bad relay or sensor, we troubleshoot down to the component level:
               </p>
               <ul class="compact-list">
+                <li><strong>Game Consoles &amp; Ports (PS4, PS5, Xbox, Switch):</strong> Broken/loose HDMI ports, USB-C charging ports, power jacks &amp; no-signal fixes.</li>
                 <li><strong>AC, HVAC &amp; Furnace Control Boards:</strong> Blown capacitors, stuck relays, burnt solder joints &amp; traces.</li>
                 <li><strong>Home &amp; Commercial Appliances:</strong> Washers, dryers, fridges, dishwashers, ovens &amp; control modules.</li>
                 <li><strong>Pool &amp; Spa Control Boards:</strong> Hot tub spa packs, pool heater relays, burnt traces &amp; power faults.</li>
-                <li><strong>Specialized Electronics:</strong> Power supplies, audio/AV modules, commercial timers &amp; niche boards.</li>
-                <li><strong>Board Consultation:</strong> Need advice on a custom circuit board project? Available upon request.</li>
+                <li><strong>Everyday &amp; Specialized Electronics — Plus Much More!</strong> Audio/AV amps, power supplies, controllers, treadmills, broken connectors &amp; niche gadgets. If it has a circuit board or port, ask us!</li>
               </ul>
 
               <details class="tech-details">
@@ -558,9 +564,9 @@
               <p>Send sharp front &amp; back photos before paying a dime to ship — we check visual feasibility upfront.</p>
             </div>
             <div class="mini-card mini-card-amber">
-              <span class="price-tag price-amber">Typical: $129 – $199 CAD</span>
-              <h4>2. Standard Board Repair</h4>
-              <p>Common appliance, furnace/AC, and pool/spa board fixes (relays, caps, burnt traces). Bench check waived on approved repairs.</p>
+              <span class="price-tag price-amber">Typical: $95 – $199 CAD</span>
+              <h4>2. Ports &amp; Standard Board Repair</h4>
+              <p>Console HDMI/USB-C ports, plus appliance, furnace/AC &amp; pool/spa board repairs (relays, caps, traces). Bench check waived on approved repairs.</p>
             </div>
             <div class="mini-card">
               <span class="price-tag price-amber">Typical: $199 – $299+ CAD</span>
@@ -594,6 +600,24 @@
               electronics can be reviewed case-by-case after seeing photos). For AC/HVAC and built-in
               appliances, you or a licensed tech handle safely removing and reinstalling the board.
             </p>
+          </div>
+        </div>
+
+        <!-- "Don't See It Listed?" Open-Door Banner -->
+        <div class="more-banner">
+          <div>
+            <span class="mono-label accent-cyan">DON'T SEE YOUR EXACT ISSUE LISTED?</span>
+            <h3>We Fix &amp; Set Up Way More Than We Can Fit on One Page!</h3>
+            <p>
+              Whether it's a PS4 HDMI port, a finicky printer, a broken guitar amp jack, or a one-off tech headache —
+              just tell us what you have and we'll give you a straight, honest answer.
+            </p>
+          </div>
+          <div class="more-banner-actions">
+            <a href="./wizard.html" class="btn btn-primary">Try the Smart Device Wizard &rarr;</a>
+            <button type="button" class="btn btn-outline-cyan jump-intake" data-select-div="other">
+              Choose "Other" in Form
+            </button>
           </div>
         </div>
 
@@ -671,8 +695,8 @@
           <span class="mono-label accent-cyan">EASY REQUEST FORM</span>
           <h2>Tell Us What You Need — We'll Reach Out Ready to Help</h2>
           <p>
-            Pick how you'd like us to reply (<strong>Phone Call, Text, or Email</strong>). A real specialist
-            reviews your note first so we call or message you with answers — never rushed.
+            Don't see your exact item? Just pick <strong>Not Sure / Other</strong> (or <strong>Other</strong> in any dropdown) and describe it in plain English!
+            Choose <strong>Phone Call, Text, or Email</strong> and a real specialist will review your note first.
           </p>
         </div>
 
@@ -727,8 +751,8 @@
 
             <!-- Step 1: Select Area -->
             <div class="form-group">
-              <label class="form-label">1. What area is this for?</label>
-              <div class="div-selector" role="radiogroup" aria-label="Choose Service Area">
+              <label class="form-label">1. What area is this for? (Or choose Not Sure / Other)</label>
+              <div class="div-selector div-selector-4" role="radiogroup" aria-label="Choose Service Area">
                 <label class="div-radio active" data-accent="cyan">
                   <input type="radio" name="division" value="DIV.01 Field Systems" checked />
                   <span class="radio-code">HOME &amp; OFFICE</span>
@@ -742,69 +766,104 @@
                 <label class="div-radio" data-accent="amber">
                   <input type="radio" name="division" value="DIV.03 Hardware & PCB Lab" />
                   <span class="radio-code">REPAIR LAB</span>
-                  <span class="radio-name">Appliances &amp; Boards</span>
+                  <span class="radio-name">Consoles, Appliances &amp; Boards</span>
+                </label>
+                <label class="div-radio div-radio-other" data-accent="cyan">
+                  <input type="radio" name="division" value="General / Other Inquiry" />
+                  <span class="radio-code">NOT SURE / OTHER</span>
+                  <span class="radio-name">Something Else &amp; More</span>
                 </label>
               </div>
             </div>
 
             <!-- Dynamic Subfields -->
-            <div class="form-row dynamic-block" id="fields-div1">
-              <div class="form-group">
-                <label class="form-label" for="fieldClientType">Home or Business?</label>
-                <select id="fieldClientType" name="client_type" class="form-control">
-                  <option value="Residential (Home)">My Home (Residential)</option>
-                  <option value="Commercial (Business / Office)">My Business / Office</option>
-                </select>
+            <div class="dynamic-block" id="fields-div1">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="fieldClientType">Home or Business?</label>
+                  <select id="fieldClientType" name="client_type" class="form-control">
+                    <option value="Residential (Home)">My Home (Residential)</option>
+                    <option value="Commercial (Business / Office)">My Business / Office</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="fieldServiceType">What do you need help with?</label>
+                  <select id="fieldServiceType" name="service_type" class="form-control">
+                    <option value="Wi-Fi / Networking Audit or Install">Fix Bad Wi-Fi / Internet Setup</option>
+                    <option value="Security Cameras / Smart Access">Security Cameras / Doorbell ($0/mo Local)</option>
+                    <option value="New Home / Move-In Tech Bundle">New Home / Move-In Tech Bundle</option>
+                    <option value="Home Office / TV / Computer / General Tech Setup">Home Office, TV, Computer or General Tech</option>
+                    <option value="12-24V Low-Voltage Lighting / Hardware">12–24V Smart Lights / Smart Hubs</option>
+                    <option value="Smart Water / Leak Monitoring">Water Leak Sensor Install</option>
+                    <option value="Flat-Rate Diagnostic / Maintenance Plan">General Checkup / Maintenance Plan</option>
+                    <option value="Other">Other — Something Else (Plus Much More!)</option>
+                  </select>
+                </div>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="fieldServiceType">What do you need help with?</label>
-                <select id="fieldServiceType" name="service_type" class="form-control">
-                  <option value="Wi-Fi / Networking Audit or Install">Fix Bad Wi-Fi / Internet Setup</option>
-                  <option value="Security Cameras / Smart Access">Security Cameras / Doorbell ($0/mo Local)</option>
-                  <option value="New Home / Move-In Tech Bundle">New Home / Move-In Tech Bundle</option>
-                  <option value="12-24V Low-Voltage Lighting / Hardware">12–24V Smart Lights / Hardware Setup</option>
-                  <option value="Smart Water / Leak Monitoring">Water Leak Sensor Install</option>
-                  <option value="Flat-Rate Diagnostic / Maintenance Plan">General Checkup / Maintenance Plan</option>
-                </select>
+              <div class="form-group custom-other-wrap" id="other-div1-wrap" hidden>
+                <label class="form-label" for="customTopicDiv1">What do you need help with? (In your own words)</label>
+                <input type="text" id="customTopicDiv1" class="form-control" placeholder="e.g., Printer keeps disconnecting, garage Ethernet run, smart lock setup..." />
               </div>
             </div>
 
-            <div class="form-row dynamic-block" id="fields-div2" hidden>
-              <div class="form-group">
-                <label class="form-label" for="digitalPackage">What are you looking for?</label>
-                <select id="digitalPackage" name="digital_package" class="form-control">
-                  <option value="Turnkey Business Launch">Done-For-You Business Website</option>
-                  <option value="Turnkey Storefront & Bold Growth">Online Store &amp; Bold Social Media</option>
-                  <option value="Short-Form Reels / Social Campaign">Short-Form Reels / Social Campaign</option>
-                  <option value="Custom App / À La Carte">Custom App / Something Specific</option>
-                </select>
+            <div class="dynamic-block" id="fields-div2" hidden>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="digitalPackage">What are you looking for?</label>
+                  <select id="digitalPackage" name="digital_package" class="form-control">
+                    <option value="Turnkey Business Launch">Done-For-You Business Website</option>
+                    <option value="Turnkey Storefront & Bold Growth">Online Store &amp; Bold Social Media</option>
+                    <option value="Short-Form Reels / Social Campaign">Short-Form Reels / Social Campaign</option>
+                    <option value="Website Fix / Speed Upgrade / Google Profile">Fix or Speed Up Existing Site / Google Profile</option>
+                    <option value="Custom App / À La Carte">Custom App / Automated Booking Tool</option>
+                    <option value="Other">Other — Something Else (Plus Much More!)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="existingUrl">Current Website or Social Page (Optional)</label>
+                  <input type="text" id="existingUrl" name="existing_url" class="form-control" placeholder="e.g., @yourbusiness or yoursite.ca" />
+                </div>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="existingUrl">Current Website or Social Page (Optional)</label>
-                <input type="text" id="existingUrl" name="existing_url" class="form-control" placeholder="e.g., @yourbusiness or yoursite.ca" />
+              <div class="form-group custom-other-wrap" id="other-div2-wrap" hidden>
+                <label class="form-label" for="customTopicDiv2">What online or creative help do you need?</label>
+                <input type="text" id="customTopicDiv2" class="form-control" placeholder="e.g., Logo redesign, business email migration, promo video..." />
               </div>
             </div>
 
             <div class="dynamic-block" id="fields-div3" hidden>
               <div class="form-row">
                 <div class="form-group">
-                  <label class="form-label" for="labTrack">What do you need?</label>
+                  <label class="form-label" for="labTrack">What needs repair?</label>
                   <select id="labTrack" name="lab_track" class="form-control">
-                    <option value="Appliance Diagnostics & Repair">Appliance Repair / Diagnosis</option>
-                    <option value="Mail-In Control Board Repair (RMA)">Mail-In Control Board Repair (AC / Appliance / Spa)</option>
+                    <option value="Game Console / HDMI / USB-C Port Repair">Game Console / HDMI / USB-C Port (PS4, PS5, Xbox, Switch)</option>
+                    <option value="Appliance Diagnostics & Repair">Appliance Repair / Diagnosis (Washer, Fridge, Dryer, Oven)</option>
+                    <option value="Mail-In Control Board Repair (RMA)">Control Board Repair (AC / Furnace / Appliance / Spa)</option>
+                    <option value="Audio / Power Supply / Everyday Electronics">Audio Gear, Power Supply &amp; Everyday Electronics</option>
                     <option value="Local London Drop-Off Repair">Local London Electronics Drop-Off</option>
-                    <option value="Board Consultation / Other Electronics">Board Consultation / Other Electronics</option>
+                    <option value="Board Consultation / Other Electronics">Board Consultation</option>
+                    <option value="Other">Other — Tell Us What Broke (Plus Much More!)</option>
                   </select>
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="boardModel">Model Number (If You Have It)</label>
-                  <input type="text" id="boardModel" name="board_model" class="form-control" placeholder="e.g., Washer, Fridge, Spa, or AC Board #" />
+                  <label class="form-label" for="boardModel">Device or Model # (If You Have It)</label>
+                  <input type="text" id="boardModel" name="board_model" class="form-control" placeholder="e.g., PS4 Slim, PS5, Washer, Spa, or AC Board #" />
                 </div>
               </div>
+              <div class="form-group custom-other-wrap" id="other-div3-wrap" hidden>
+                <label class="form-label" for="customTopicDiv3">What device or broken part is it?</label>
+                <input type="text" id="customTopicDiv3" class="form-control" placeholder="e.g., Broken charging port on tablet, guitar amp jack, treadmill board..." />
+              </div>
               <div class="form-group">
-                <label class="form-label" for="pcbPhotos">Photos of the Board or Label (Optional — helps us check faster)</label>
+                <label class="form-label" for="pcbPhotos">Photos of the Port, Device, or Board (Optional — helps us check faster)</label>
                 <input type="file" id="pcbPhotos" name="pcb_photos" class="form-control file-input" accept="image/jpeg,image/png,image/webp" multiple />
                 <div class="file-feedback" id="fileFeedback"></div>
+              </div>
+            </div>
+
+            <div class="dynamic-block" id="fields-other" hidden>
+              <div class="form-group">
+                <label class="form-label" for="customTopicGeneral">What do you need help with? (Type anything — we'll route it to the right person)</label>
+                <input type="text" id="customTopicGeneral" class="form-control" placeholder="e.g., PS4 HDMI port, slow Wi-Fi, business website, or something totally unique..." />
               </div>
             </div>
 
@@ -853,7 +912,7 @@
             <!-- Plain-English Details -->
             <div class="form-group">
               <label class="form-label" for="details">Tell us what's happening (plain English is great!) *</label>
-              <textarea id="details" name="details" rows="4" class="form-control" placeholder="Example: Our basement Wi-Fi keeps cutting out, or my AC control board stopped clicking on..." required></textarea>
+              <textarea id="details" name="details" rows="4" class="form-control" placeholder="Example: My PS4 HDMI port broke, our basement Wi-Fi keeps cutting out, or my AC board stopped clicking on..." required></textarea>
             </div>
 
             <!-- Optional CASL-Compliant Newsletter Opt-In (Unchecked by Default) -->
@@ -873,26 +932,6 @@
 
             <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
           </form>
-        </div>
-
-        <!-- Local Trust & Transparency Strip -->
-        <div class="trust-strip" aria-label="Why London Chooses Third Dimension Tek">
-          <div class="trust-pill">
-            <span class="dot dot-cyan"></span>
-            <span><strong>Independent &amp; Local in London, ON</strong> — Never a National Call Center</span>
-          </div>
-          <div class="trust-pill">
-            <span class="dot dot-cyan"></span>
-            <span><strong>Clear Upfront Quotes</strong> Before Any Work Starts</span>
-          </div>
-          <div class="trust-pill">
-            <span class="dot dot-indigo"></span>
-            <span><strong>No Forced Cloud Fees</strong> or 12-Month Agency Lock-In</span>
-          </div>
-          <div class="trust-pill">
-            <span class="dot dot-amber"></span>
-            <span><strong>Free Photo Pre-Check</strong> Before You Ship Any Board</span>
-          </div>
         </div>
       </div>
     </section>
@@ -928,7 +967,7 @@
       <p class="small-muted">
         &copy; <span id="year">2027</span> Third Dimension Tek. All rights reserved.
         On-site services cover low-voltage (12–24V max) &amp; smart monitoring only; not licensed electrical or plumbing contractors.
-        <span class="mono-note">· v3.2</span>
+        <span class="mono-note">· v3.4</span>
       </p>
     </div>
   </footer>
@@ -956,15 +995,15 @@
     <div class="chat-messages" id="chatMessages"></div>
 
     <div class="chat-quick-chips" id="chatQuickChips">
+      <button type="button" class="chat-chip" data-q="Can you fix a broken PS4 or PS5 HDMI port?">PS4 / PS5 HDMI port?</button>
       <button type="button" class="chat-chip" data-q="Do you fix slow home Wi-Fi?">Fix home Wi-Fi?</button>
       <button type="button" class="chat-chip" data-q="Do you repair appliances or AC boards?">Appliances / AC boards?</button>
-      <button type="button" class="chat-chip" data-q="Do you do electrical outlets or plumbing?">Electrical / plumbing?</button>
       <button type="button" class="chat-chip" data-q="Can you build my website and social media?">Websites &amp; socials?</button>
       <button type="button" class="chat-chip" data-q="How does mail-in repair work?">Mail-in repair?</button>
     </div>
 
     <form class="chat-input-row" id="chatForm">
-      <input type="text" id="chatInput" class="chat-input" placeholder="Ask e.g. 'Can you fix my fridge board?'" autocomplete="off" />
+      <input type="text" id="chatInput" class="chat-input" placeholder="Ask e.g. 'Can you fix my PS4 HDMI port?'" autocomplete="off" />
       <button type="submit" class="btn btn-primary btn-sm">Ask</button>
     </form>
   </aside>

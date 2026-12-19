@@ -29,10 +29,10 @@ const OPTION_CATEGORIES = {
     { dot: 'dot-cyan', label: 'Ongoing business care plan', q: 'Do you offer monthly or quarterly tech maintenance plans with priority support?' }
   ],
   repair: [
+    { dot: 'dot-amber', label: 'Fix PS4 / PS5 / Xbox HDMI port', q: 'My PS4 or PS5 HDMI port is broken with no signal — do you fix game console ports?' },
     { dot: 'dot-amber', label: 'Broken washer, fridge, or dryer', q: 'My home appliance stopped working properly — do you repair appliances?' },
     { dot: 'dot-amber', label: 'Mail in an AC / HVAC control board', q: 'My AC control board has a blown capacitor/relay — how does mail-in repair work?' },
-    { dot: 'dot-amber', label: 'Burnt circuit board / soldering fix', q: 'I have a damaged circuit board with burnt components or broken connectors — can you fix it?' },
-    { dot: 'dot-amber', label: 'Pool / hot tub spa pack board', q: 'My hot tub or pool heater control board stopped working — do you repair spa boards?' },
+    { dot: 'dot-amber', label: 'Pool / hot tub spa pack board', q: 'My hot tub or pool heater control board stopped working — do you repair spa boards?' }
   ],
   quick: [
     { dot: 'dot-muted', label: 'Do you do 120V outlets or plumbing?', q: 'Do you wire 120V electrical outlets or cut plumbing pipes?' },
@@ -120,6 +120,13 @@ function offlineSmartReply(rawText) {
       mood: 'excited',
       suggestedDiv: 'div2',
       reply: "Our Digital Studio is built for exactly that! We do simple, done-for-you business websites and online stores (domain, business email, booking & Google all wired up), plus bold short-form Reels & social campaigns so your brand stands out. Are you launching fresh or upgrading an existing business?"
+    };
+  }
+  if (/(ps4|ps5|playstation|xbox|switch|nintendo|hdmi|usb-c|usbc|charging port|console|jack)/.test(q)) {
+    return {
+      mood: 'excited',
+      suggestedDiv: 'div3',
+      reply: "Yes — we love saving game consoles! We replace broken PS4, PS5, Xbox, and Nintendo Switch HDMI and USB-C charging ports cleanly under magnification (typically $95–$199 CAD) via local London drop-off or Canada mail-in. Which console is giving you trouble?"
     };
   }
   if (/(pcb|circuit|schematic|custom board|prototype|design a board|microcontroller|arduino|esp32)/.test(q)) {

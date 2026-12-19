@@ -2,9 +2,10 @@
  * Third Dimension Tek — Cloudflare Worker
  * ---------------------------------------
  * Routes:
- *   POST /api/intake -> Logs form & TEK-BOT handoff tickets to Google Sheets + Gmail
+ *   POST /api/intake -> Logs form, TEK-BOT & Wizard handoff tickets to Google Sheets + Gmail
  *   POST /api/chat   -> Live 70B Cloudflare Workers AI (TEK-BOT) with intelligent
  *                       auto-escalation alerts & invisible anti-abuse protections
+ *   POST /api/wizard -> Live 70B Cloudflare Workers AI Device/Brand/Model Finder & Triage Engine
  *   GET  /*          -> Static website assets from ./public
  *
  * Built-in Invisible Abuse & Cost Shields (Zero Friction for Real Visitors):
@@ -83,12 +84,12 @@ WHAT THIRD DIMENSION TEK DOES (INDEPENDENT & LOCAL IN LONDON, ON — NEVER A NAT
    - Bold, confident social media & short-form Reels creative studio designed to make brands stand out.
    - Typical CAD starting ranges (+ HST): Business Website Launch from $950, Online Stores & Interactive Apps from $2,200, Month-to-Month Reels & Socials from $399/mo, plus custom milestone quotes & split-payment options.
 
-3. Appliance & Board Repair Lab (DIV.03 — Hardware Repair Lab, local London drop-off & Canada-wide mail-in):
-   - Primary focus: Repairing household & commercial appliances (washers, dryers, fridges, dishwashers, ovens), HVAC/AC & furnace control boards, pool & hot tub spa control boards, and specialized circuit boards/electronics (blown capacitors, relays, sensors, burnt traces, power supplies, micro-soldering).
-   - Typical CAD ranges: Free Photo Pre-Check ($0 before shipping), standard appliance/HVAC/spa control board repairs typically $129-$199 CAD (bench check waived on approved repairs), complex multi-layer/industrial bench repairs $199-$299+ CAD — always quoted clearly before work starts.
-   - Canada-wide mail-in process & Pre-Check tips: Step 1 double-check basic outlet/breaker/fuse power and submit sharp top & bottom photos first (free pre-check before shipping), Step 2 receive RMA ticket # & static-safe packing guide (anti-static bag or plain paper, no loose Styrofoam peanuts), Step 3 bench repair, testing & ESD-safe tracked return. (For AC/HVAC/built-in appliances, customer or licensed tech handles safe removal/reinstall of the board.)
-   - Background capability (only mention if the visitor specifically asks): We are also available for select custom PCB design consultation upon request, though our main focus is repairing boards and appliances.
-   - Other electronics (like phones) are not our primary focus, though reviewed case-by-case after photos.
+3. Appliance, Console & Board Repair Lab (DIV.03 — Hardware Repair Lab, local London drop-off & Canada-wide mail-in):
+   - Primary focus: Practical micro-soldering & electronics repair — including game consoles (PS4, PS5, Xbox, Nintendo Switch HDMI & USB-C charging ports, loose power jacks), household & commercial appliances (washers, dryers, fridges, dishwashers, ovens), HVAC/AC & furnace control boards, pool & hot tub spa control boards, audio/AV amps, power supplies, and specialized circuit boards (blown capacitors, relays, sensors, burnt traces).
+   - Typical CAD ranges: Free Photo Pre-Check ($0 before shipping), console HDMI/USB-C ports & standard control board repairs typically $95-$199 CAD (bench check waived on approved repairs), complex multi-layer/industrial bench repairs $199-$299+ CAD — always quoted clearly before work starts.
+   - Canada-wide mail-in process & Pre-Check tips: Step 1 double-check basic outlet/breaker/fuse power (or test a known-good HDMI cable/TV) and submit sharp photos first (free pre-check before shipping), Step 2 receive RMA ticket # & static-safe packing guide (anti-static bag or plain paper, no loose Styrofoam peanuts), Step 3 bench repair, testing & ESD-safe tracked return. (For AC/HVAC/built-in appliances, customer or licensed tech handles safe removal/reinstall of the board.)
+   - Background capability (only mention if the visitor specifically asks): We are also available for select custom PCB design consultation upon request, though our main focus is repairing consoles, ports, boards, and appliances.
+   - Other everyday electronics (including phones/tablets) are reviewed case-by-case after seeing photos — encourage people to describe whatever broke even if it isn't listed!
 
 CONTACT & FOLLOW-UP:
 - Direct email: contact@thirddimensiontek.ca (or field@, studio@, lab@thirddimensiontek.ca).
@@ -114,7 +115,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    if (url.pathname === '/api/intake' || url.pathname === '/api/chat') {
+    if (url.pathname === '/api/intake' || url.pathname === '/api/chat' || url.pathname === '/api/wizard') {
       if (request.method !== 'POST') {
         return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
       }
@@ -130,6 +131,7 @@ export default {
 
       if (url.pathname === '/api/intake') return handleIntake(request, env);
       if (url.pathname === '/api/chat') return handleChat(request, env, ctx);
+      if (url.pathname === '/api/wizard') return handleWizard(request, env);
     }
 
     return env.ASSETS.fetch(request);
@@ -328,7 +330,7 @@ async function handleChat(request, env, ctx) {
     let suggestedDiv = ['div1', 'div2', 'div3'].includes(meta.div) ? meta.div : 'div1';
     if (!meta.div) {
       if (/(website|storefront|social|reel|marketing|digital studio|brand)/.test(combined)) suggestedDiv = 'div2';
-      else if (/(pcb|circuit board|appliance|washer|dryer|fridge|ac board|pool|spa|hot tub|control board|capacitor|mail-in|solder)/.test(combined)) suggestedDiv = 'div3';
+      else if (/(ps4|ps5|xbox|switch|hdmi|usb-c|console|port|pcb|circuit board|appliance|washer|dryer|fridge|ac board|pool|spa|hot tub|control board|capacitor|mail-in|solder)/.test(combined)) suggestedDiv = 'div3';
     }
 
     let mood = ['excited', 'wink', 'curious'].includes(meta.mood) ? meta.mood : 'excited';
@@ -443,6 +445,8 @@ async function handleIntake(request, env) {
     else if (division.includes('DIV.02')) toEmail = 'studio@thirddimensiontek.ca';
     else if (division.includes('DIV.03')) toEmail = 'lab@thirddimensiontek.ca';
 
+    const customTopic = String(body.custom_topic || '').trim().slice(0, 220);
+
     const lines = [
       `Name: ${fullName}`,
       body.city_area ? `Location: ${body.city_area}` : '',
@@ -450,16 +454,23 @@ async function handleIntake(request, env) {
       `Email: ${email}`,
       division.includes('DIV.01') && body.client_type ? `Property: ${body.client_type} | Need: ${body.service_type}` : '',
       division.includes('DIV.02') && body.digital_package ? `Package: ${body.digital_package}${body.existing_url ? ' | Site/Social: ' + body.existing_url : ''}` : '',
-      division.includes('DIV.03') && body.lab_track ? `Lab Track: ${body.lab_track}${body.board_model ? ' | Model: ' + body.board_model : ''}` : '',
+      division.includes('DIV.03') && body.lab_track ? `Lab Track: ${body.lab_track}${body.board_model ? ' | Device/Model: ' + body.board_model : ''}` : '',
+      customTopic ? `Custom / Other Issue: ${customTopic}` : '',
       Array.isArray(body.photo_names) && body.photo_names.length ? `Photos Noted (follow up by email/SMS): ${body.photo_names.join(', ')}` : '',
       body.newsletter_opt_in ? `CASL Newsletter Opt-In: YES (Express consent via thirddimensiontek.ca)` : `CASL Newsletter Opt-In: No`,
       '',
       `Details: ${details}`
     ].filter(Boolean);
 
+    const channelName = body.source === 'TEK-BOT Welcome'
+      ? 'TEK-BOT Chat Intake'
+      : body.source === 'Smart Issue Wizard'
+        ? 'Smart Issue Wizard'
+        : 'Website Intake';
+
     const formParams = new URLSearchParams({
       secret: env.WEBHOOK_SECRET,
-      channel: body.source === 'TEK-BOT Welcome' ? 'TEK-BOT Chat Intake' : 'Website Intake',
+      channel: channelName,
       division,
       to_email: toEmail,
       caller: `${fullName} (${phone} / ${email})`,
@@ -492,6 +503,168 @@ async function handleIntake(request, env) {
   } catch (err) {
     console.error(JSON.stringify({ event: 'intake_exception', message: String(err) }));
     return jsonResponse({ ok: false, error: 'Invalid request payload.' }, 400);
+  }
+}
+
+function extractJsonObject(raw) {
+  if (!raw) return null;
+  const cleaned = String(raw).replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const start = cleaned.indexOf('{');
+    const end = cleaned.lastIndexOf('}');
+    if (start !== -1 && end > start) {
+      try {
+        return JSON.parse(cleaned.slice(start, end + 1));
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  }
+}
+
+async function runWizardAI(env, systemPrompt, userPrompt, maxTokens = 650) {
+  const models = [
+    '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+    '@cf/meta/llama-3.1-8b-instruct-fast'
+  ];
+  let lastErr = '';
+  for (const model of models) {
+    try {
+      const res = await env.AI.run(model, {
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt }
+        ],
+        temperature: 0.35,
+        max_tokens: maxTokens
+      });
+      const text = String(res?.response || res?.choices?.[0]?.message?.content || '').trim();
+      const parsed = extractJsonObject(text);
+      if (parsed && typeof parsed === 'object') return { ok: true, data: parsed };
+    } catch (err) {
+      lastErr = String(err);
+      console.error(JSON.stringify({ event: 'wizard_ai_error', model, message: lastErr }));
+    }
+  }
+  return { ok: false, error: lastErr || 'AI parse failure' };
+}
+
+async function handleWizard(request, env) {
+  try {
+    const ip = getClientIp(request);
+
+    // Invisible per-IP rate limit: 25 wizard lookups per 10 minutes
+    if (!checkRateLimit(`wizard:${ip}`, 25, 10 * 60 * 1000)) {
+      return jsonResponse({
+        ok: false,
+        rateLimited: true,
+        error: 'Wizard search limit reached briefly — you can still pick or type your model and send your request below!'
+      }, 429);
+    }
+
+    if (!env.AI) {
+      return jsonResponse({ ok: false, error: 'AI binding unavailable.' }, 503);
+    }
+
+    const body = await request.json();
+    const action = String(body.action || '').trim();
+    const device = String(body.device || '').trim().slice(0, 120);
+    const brand = String(body.brand || '').trim().slice(0, 100);
+    const query = String(body.query || '').trim().slice(0, 180);
+    const model = String(body.model || '').trim().slice(0, 140);
+    const symptoms = Array.isArray(body.symptoms)
+      ? body.symptoms.map((s) => String(s).trim().slice(0, 100)).filter(Boolean).slice(0, 8)
+      : [];
+    const details = String(body.details || '').trim().slice(0, 600);
+    const followups = Array.isArray(body.followups) ? body.followups.slice(0, 4) : [];
+
+    if (action === 'lookup_brands') {
+      if (!device) return jsonResponse({ ok: false, error: 'Missing device.' }, 400);
+      const sys = `You are a practical Canadian hardware & tech catalog assistant for Third Dimension Tek (London, Ontario).
+Return ONLY strict valid JSON (no markdown, no extra text) matching:
+{"brands":["Brand 1","Brand 2",...],"stickerTip":"1 short friendly sentence explaining where to find the model number sticker on this device type"}
+List 8 to 10 real, popular brands sold in Canada for the requested device type.`;
+      const user = `Device type: ${device}`;
+      const result = await runWizardAI(env, sys, user, 300);
+      if (!result.ok) return jsonResponse({ ok: false, error: 'Could not look up brands.' }, 502);
+      return jsonResponse({ ok: true, ...result.data }, 200);
+    }
+
+    if (action === 'lookup_models') {
+      if (!device || !brand) return jsonResponse({ ok: false, error: 'Missing device or brand.' }, 400);
+      const sys = `You are a practical hardware & model identification helper for Third Dimension Tek (London, Ontario, Canada).
+Your job is to help everyday people identify the EXACT real model/revision they own from a brand + partial model number OR plain-English physical description (like "matte black PS4 slim", "white front load washer", "CUH-22", "VS501", "2021 Carrier furnace").
+Return ONLY strict valid JSON (no markdown, no extra text):
+{
+  "models": [
+    {
+      "name": "Exact Product Name & Series",
+      "code": "Real model number or model prefix (e.g., CUH-2215A / CUH-22xx)",
+      "clue": "1 short visual or physical clue to help the owner confirm it matches theirs",
+      "commonIssues": ["Short common hardware/tech issue 1", "Short issue 2"]
+    }
+  ],
+  "stickerTip": "Exact spot on this brand/device to find the printed model sticker or serial tag",
+  "clarifyTip": "Optional 1-sentence tip if their search was broad (or empty string)"
+}
+Provide 4 to 6 accurate, real-world models commonly found in Canada. Never invent fake gibberish model numbers — use real product lines and real prefixes (like CUH-22xx, CFI-20xx, RF28R..., VS501Z, etc.).`;
+      const user = `Device: ${device}\nBrand: ${brand}\nUser search clue / partial model: ${query || '(popular models in Canada)'}`;
+      const result = await runWizardAI(env, sys, user, 650);
+      if (!result.ok) return jsonResponse({ ok: false, error: 'Could not search models.' }, 502);
+      return jsonResponse({ ok: true, ...result.data }, 200);
+    }
+
+    if (action === 'diagnose') {
+      if (!device) return jsonResponse({ ok: false, error: 'Missing device.' }, 400);
+      const sys = `You are the friendly, practical Issue Diagnostic Wizard for Third Dimension Tek (London, Ontario, Canada).
+STRICT BRAND RULES:
+- Plain, warm, reassuring English (never intimidating jargon).
+- NEVER use the words "engineer", "engineered", or "engineering".
+- NEVER promise immediate/instant callbacks (say a specialist reviews requests and follows up as soon as available).
+- Safety boundaries: We are NOT licensed electricians or plumbers. Never instruct users to open live 120V/240V panels, touch live AC mains, or cut plumbing pipes. Safe checks only (check outlet/breaker/GFCI, swap known-good cable/TV port, reboot router, check error code, snap photos). For HVAC/built-in appliances, customer or licensed tech handles safe board removal/reinstall.
+- Divisions & Typical CAD Ranges (always frame as typical ballpark, confirmed upfront):
+  - div1 (Home & Office Tech — London, ON & surrounding areas): Wi-Fi, cameras ($0/mo local NVR), 12-24V smart lights, smart leak sensors, home office/TV/computer setups. Checkups $89-$119 CAD (credited to approved installs), Wi-Fi/leak/bundles $129-$399 CAD, PoE drops from $175.
+  - div2 (Websites & Social Media — Remote anywhere): Websites from $950, stores/apps from $2,200, month-to-month Reels from $399/mo.
+  - div3 (Consoles, Appliances & Board Repair Lab — London drop-off & Canada mail-in): PS4/PS5/Xbox/Switch HDMI & USB-C ports, appliances, AC/HVAC & furnace boards, pool/spa boards, audio/power supplies. Free Photo Pre-Check ($0), standard port & board repairs typically $95-$199 CAD, complex/industrial $199-$299+ CAD.
+
+Return ONLY strict valid JSON (no markdown, no prose outside JSON):
+{
+  "headline": "Short reassuring 5-10 word plain-English diagnosis headline",
+  "summary": "2-3 warm plain-English sentences explaining the most likely root cause specific to their brand/model & symptoms.",
+  "canWeHelp": "YES_REPAIR | YES_FIELD | YES_DIGITAL | CASE_BY_CASE | SAFETY_BOUNDARY",
+  "division": "div1 | div2 | div3",
+  "divisionLabel": "Human-friendly division name (e.g., Console, Appliance & Board Repair Lab)",
+  "serviceTag": "Best short service category label",
+  "estimatedRange": "Typical ballpark CAD range (e.g., Free Photo Pre-Check · Typical Repair: $95 – $199 CAD)",
+  "likelyCauses": [
+    {"part": "Likely failing part or cause", "likelihood": "High | Medium", "note": "1 short plain-English sentence"}
+  ],
+  "safeChecks": [
+    "Safe quick check 1 the user can try right now",
+    "Safe quick check 2",
+    "Safe quick check 3"
+  ],
+  "followUpQuestions": [
+    {"question": "Helpful clarifying question to narrow down the issue further", "choices": ["Option A", "Option B", "Option C", "Not sure"]}
+  ],
+  "photoTip": "1 short sentence on what photo would help a 3DT tech confirm fastest (e.g. close-up of the HDMI port or front/back of control board)."
+}`;
+      const fuText = followups.length
+        ? `\nFollow-up answers already given:\n${followups.map((f) => `- ${f.q}: ${f.a}`).join('\n')}`
+        : '';
+      const user = `Device: ${device}\nBrand: ${brand || 'Unknown'}\nModel: ${model || 'Not sure yet'}\nSelected Symptoms: ${symptoms.join(', ') || 'None selected'}\nUser Details / Error Codes: ${details || 'None provided'}${fuText}`;
+      const result = await runWizardAI(env, sys, user, 850);
+      if (!result.ok) return jsonResponse({ ok: false, error: 'Could not run diagnostic.' }, 502);
+      return jsonResponse({ ok: true, ...result.data }, 200);
+    }
+
+    return jsonResponse({ ok: false, error: 'Unknown wizard action.' }, 400);
+  } catch (err) {
+    console.error(JSON.stringify({ event: 'wizard_exception', message: String(err) }));
+    return jsonResponse({ ok: false, error: 'Wizard temporarily unavailable.' }, 500);
   }
 }
 

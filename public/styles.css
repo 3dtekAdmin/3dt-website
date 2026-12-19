@@ -585,6 +585,21 @@ strong {
   border-color: var(--cyan);
   color: var(--cyan);
 }
+.topic-pill-other {
+  border-style: dashed;
+  border-color: rgba(0, 212, 255, 0.55);
+}
+.guide-custom-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+  padding: 0.9rem 1rem;
+  background: var(--bg);
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  border-radius: var(--radius);
+}
+.guide-custom-wrap[hidden] { display: none; }
 
 .guide-result {
   background: var(--bg);
@@ -868,6 +883,23 @@ strong {
 .notice-amber { border-left-color: var(--amber); }
 .notice-bar p { margin: 0.3rem 0 0 0; font-size: 0.88rem; }
 
+/* "Don't See It Listed?" Open-Door Banner */
+.more-banner {
+  margin-top: 1.5rem;
+  padding: 1.4rem 1.65rem;
+  background: linear-gradient(120deg, rgba(0, 212, 255, 0.08) 0%, var(--surface) 60%);
+  border: 1px dashed rgba(0, 212, 255, 0.5);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.more-banner h3 { font-size: 1.25rem; margin: 0.25rem 0 0.35rem; }
+.more-banner p { margin: 0; max-width: 620px; font-size: 0.92rem; color: #CBD5E1; }
+.more-banner-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
 /* ==========================================================================
    COMPACT 2027 LAUNCH SPECIALS STRIP
    ========================================================================== */
@@ -949,6 +981,10 @@ strong {
 .file-feedback { font-family: var(--font-mono); font-size: 0.76rem; color: var(--amber); }
 
 .div-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; }
+.div-selector-4 { grid-template-columns: repeat(4, 1fr); }
+.div-radio-other { border-style: dashed; border-color: rgba(0, 212, 255, 0.55); }
+.custom-other-wrap { margin-top: 0.85rem; }
+.custom-other-wrap[hidden] { display: none; }
 .div-radio { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.75rem; background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--radius); cursor: pointer; transition: all 150ms ease; }
 .div-radio input { display: none; }
 .radio-code { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); }
@@ -1162,7 +1198,7 @@ strong {
 /* Responsive */
 @media (max-width: 1020px) {
   .front-divisions { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
-  .trust-strip { grid-template-columns: repeat(2, 1fr); }
+  .trust-strip, .div-selector-4 { grid-template-columns: repeat(2, 1fr); }
   .guide-choice-row, .service-tabs, .pricing-strip, .cards-3, .promo-cards, .lab-split, .precheck-grid, .intake-shell { grid-template-columns: 1fr; }
   .div-header { flex-direction: column; align-items: flex-start; }
   .div-cta-stack { align-items: flex-start; }
