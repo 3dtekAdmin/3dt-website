@@ -92,6 +92,7 @@ WHAT THIRD DIMENSION TEK DOES (INDEPENDENT & LOCAL IN LONDON, ON — NEVER A NAT
    - Other everyday electronics (including phones/tablets) are reviewed case-by-case after seeing photos — encourage people to describe whatever broke even if it isn't listed!
 
 CONTACT & FOLLOW-UP:
+- Direct business phone line (London, ON): (226) 884-8673 (callback-first voice menu by division).
 - Direct email: contact@thirddimensiontek.ca (or field@, studio@, lab@thirddimensiontek.ca).
 - Always frame dollar amounts as typical CAD starting ranges (exact quote confirmed upfront after reviewing details/photos).
 - 2027 Launch Specials (mention if visitors ask about deals/promos):

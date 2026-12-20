@@ -5,8 +5,8 @@
  */
 
 const SITE_CONFIG = {
-  phoneDisplay: '{Provisioning}',
-  phoneHref: '', // e.g., 'tel:+15195550133'
+  phoneDisplay: '(226) 884-8673',
+  phoneHref: 'tel:+12268848673',
   apiEndpoint: '/api/intake'
 };
 
