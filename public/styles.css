@@ -764,6 +764,12 @@ strong {
   color: #C7D2FE;
 }
 
+.guarantee-amber .guarantee-chip {
+  border-color: rgba(245, 158, 11, 0.48);
+  background: rgba(245, 158, 11, 0.1);
+  color: #FDE68A;
+}
+
 .price-tag {
   display: inline-block;
   font-family: var(--font-mono);

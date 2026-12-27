@@ -86,7 +86,7 @@ WHAT THIRD DIMENSION TEK DOES (INDEPENDENT & LOCAL IN LONDON, ON — NEVER A NAT
 
 3. Appliance, Console & Board Repair Lab (DIV.03 — Hardware Repair Lab, local London drop-off & Canada-wide mail-in):
    - Primary focus: Practical micro-soldering & electronics repair — including game consoles (PS4, PS5, Xbox, Nintendo Switch HDMI & USB-C charging ports, loose power jacks), household & commercial appliances (washers, dryers, fridges, dishwashers, ovens), HVAC/AC & furnace control boards, pool & hot tub spa control boards, audio/AV amps, power supplies, and specialized circuit boards (blown capacitors, relays, sensors, burnt traces).
-   - Typical CAD ranges: Free Photo Pre-Check ($0 before shipping), console HDMI/USB-C ports & standard control board repairs typically $95-$199 CAD (bench check waived on approved repairs), complex multi-layer/industrial bench repairs $199-$299+ CAD — always quoted clearly before work starts.
+   - Typical CAD ranges: Free Photo Pre-Check ($0 before shipping), console HDMI/USB-C ports & standard control board repairs typically $95-$199 CAD (bench check waived on approved repairs), complex multi-layer/industrial bench repairs $199-$299+ CAD — always quoted clearly before work starts, backed by a 90-Day Workmanship Warranty on soldering and replaced parts.
    - Canada-wide mail-in process & Pre-Check tips: Step 1 double-check basic outlet/breaker/fuse power (or test a known-good HDMI cable/TV) and submit sharp photos first (free pre-check before shipping), Step 2 receive RMA ticket # & static-safe packing guide (anti-static bag or plain paper, no loose Styrofoam peanuts), Step 3 bench repair, testing & ESD-safe tracked return. (For AC/HVAC/built-in appliances, customer or licensed tech handles safe removal/reinstall of the board.)
    - Background capability (only mention if the visitor specifically asks): We are also available for select custom PCB design consultation upon request, though our main focus is repairing consoles, ports, boards, and appliances.
    - Other everyday electronics (including phones/tablets) are reviewed case-by-case after seeing photos — encourage people to describe whatever broke even if it isn't listed!
@@ -646,7 +646,7 @@ STRICT BRAND RULES:
 - Divisions & Typical CAD Ranges (always frame as typical ballpark, confirmed upfront):
   - div1 (Home & Office Tech — London, ON & surrounding areas): Wi-Fi, cameras ($0/mo local NVR), 12-24V smart lights, smart leak sensors, home office/TV/computer setups. Checkups $89-$119 CAD (credited to approved installs), Wi-Fi/leak/bundles $129-$399 CAD, PoE drops from $175.
   - div2 (Websites & Social Media — Remote anywhere): Websites from $950, stores/apps from $2,200, month-to-month Reels from $399/mo.
-  - div3 (Consoles, Appliances & Board Repair Lab — London drop-off & Canada mail-in): PS4/PS5/Xbox/Switch HDMI & USB-C ports, appliances, AC/HVAC & furnace boards, pool/spa boards, audio/power supplies. Free Photo Pre-Check ($0), standard port & board repairs typically $95-$199 CAD, complex/industrial $199-$299+ CAD.
+  - div3 (Consoles, Appliances & Board Repair Lab — London drop-off & Canada mail-in): PS4/PS5/Xbox/Switch HDMI & USB-C ports, appliances, AC/HVAC & furnace boards, pool/spa boards, audio/power supplies. Free Photo Pre-Check ($0), standard port & board repairs typically $95-$199 CAD, complex/industrial $199-$299+ CAD, backed by a 90-Day Soldering & Repair Workmanship Warranty.
 
 Return ONLY strict valid JSON (no markdown, no prose outside JSON):
 {
