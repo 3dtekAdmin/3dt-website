@@ -186,9 +186,76 @@ When to trigger an alert (set "alert" to something other than "NONE"):
 - "RED_FLAG_CLIENT": Customer is rude, abusive, threatening, or aggressively pushing for unlicensed/unsafe 120V electrical or structural plumbing work.
 - Otherwise set "alert":"NONE".`;
 
+async function hmacSha256Hex(message, secret) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw',
+    enc.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(message));
+  return Array.from(new Uint8Array(sig))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function timingSafeHexEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+async function signPhotoUrl(origin, key, secret, ttlSeconds = 60 * 60 * 24 * 30) {
+  const exp = Math.floor(Date.now() / 1000) + ttlSeconds;
+  const sig = await hmacSha256Hex(`${key}|${exp}`, secret);
+  return `${origin}/api/photo?k=${encodeURIComponent(key)}&exp=${exp}&sig=${sig}`;
+}
+
+async function verifyPhotoSig(key, exp, sig, secret) {
+  if (!/^\d{10,12}$/.test(exp)) return false;
+  const expNum = Number(exp);
+  if (!Number.isFinite(expNum) || expNum < Math.floor(Date.now() / 1000)) return false;
+  if (!/^[a-f0-9]{64}$/i.test(sig)) return false;
+  const expected = await hmacSha256Hex(`${key}|${exp}`, secret);
+  return timingSafeHexEqual(sig.toLowerCase(), expected);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    if (url.pathname === '/api/photo' && request.method === 'GET') {
+      const key = String(url.searchParams.get('k') || '');
+      const exp = String(url.searchParams.get('exp') || '');
+      const sig = String(url.searchParams.get('sig') || '');
+      if (!key.startsWith('intake/') || key.includes('..') || !env.WEBHOOK_SECRET || !env.PHOTOS) {
+        return jsonResponse({ ok: false, error: 'Invalid photo link.' }, 403);
+      }
+      const valid = await verifyPhotoSig(key, exp, sig, env.WEBHOOK_SECRET);
+      if (!valid) {
+        return jsonResponse({ ok: false, error: 'Photo link is invalid or expired.' }, 403);
+      }
+      const obj = await env.PHOTOS.get(key);
+      if (!obj) {
+        return jsonResponse({ ok: false, error: 'Photo not found.' }, 404);
+      }
+      return new Response(obj.body, {
+        status: 200,
+        headers: {
+          'Content-Type': obj.httpMetadata?.contentType || 'application/octet-stream',
+          'Content-Disposition': 'inline',
+          'X-Content-Type-Options': 'nosniff',
+          'X-Frame-Options': 'DENY',
+          'Referrer-Policy': 'no-referrer',
+          'Cache-Control': 'private, max-age=3600'
+        }
+      });
+    }
 
     if (url.pathname === '/api/chat/poll' && request.method === 'GET') {
       if (!isAllowedOrigin(request, false)) return jsonResponse({ ok: false, error: 'Forbidden origin.' }, 403);
@@ -804,6 +871,15 @@ async function handleIntake(request, env, ctx) {
     else if (division.includes('DIV.03')) toEmail = 'lab@thirddimensiontek.ca';
 
     const customTopic = String(body.custom_topic || '').trim().slice(0, 220);
+    const requestOrigin = new URL(request.url).origin;
+    const signedPhotoLinks = [];
+    for (const key of uploadedPhotoKeys) {
+      if (key.startsWith('intake/')) {
+        signedPhotoLinks.push(await signPhotoUrl(requestOrigin, key, env.WEBHOOK_SECRET));
+      } else {
+        signedPhotoLinks.push(key);
+      }
+    }
 
     const lines = [
       `Name: ${fullName}`,
@@ -814,7 +890,9 @@ async function handleIntake(request, env, ctx) {
       division.includes('DIV.02') && digitalPackage ? `Package: ${digitalPackage}${existingUrl ? ' | Site/Social: ' + existingUrl : ''}` : '',
       division.includes('DIV.03') && labTrack ? `Lab Track: ${labTrack}${boardModel ? ' | Device/Model: ' + boardModel : ''}` : '',
       customTopic ? `Custom / Other Issue: ${customTopic}` : '',
-      uploadedPhotoKeys.length ? `Uploaded Photos (R2): ${uploadedPhotoKeys.join(', ')}` : (Array.isArray(body.photo_names) && body.photo_names.length ? `Photos Noted: ${body.photo_names.slice(0, 4).map((n) => String(n).slice(0, 80)).join(', ')}` : ''),
+      signedPhotoLinks.length
+        ? `Uploaded Photos (30-Day Private Links):\n${signedPhotoLinks.map((u) => `- ${u}`).join('\n')}`
+        : (Array.isArray(body.photo_names) && body.photo_names.length ? `Photos Noted: ${body.photo_names.slice(0, 4).map((n) => String(n).slice(0, 80)).join(', ')}` : ''),
       body.newsletter_opt_in ? `CASL Newsletter Opt-In: YES (Express consent via thirddimensiontek.ca)` : `CASL Newsletter Opt-In: No`,
       '',
       `Details: ${details}`
