@@ -262,6 +262,22 @@ export default {
       return handleChatPoll(request, env, url);
     }
 
+    if (url.pathname === '/api/public-qa' && request.method === 'GET') {
+      const opsOrigin = resolveOpsOrigin(env);
+      if (!opsOrigin || !env.OPS_INGEST_SECRET) {
+        return jsonResponse({ ok: true, items: [] }, 200);
+      }
+      try {
+        const res = await fetch(`${opsOrigin}/api/bridge/public-qa`, {
+          headers: { 'X-3DT-Ingest-Secret': env.OPS_INGEST_SECRET }
+        });
+        const data = await res.json().catch(() => ({ ok: true, items: [] }));
+        return jsonResponse({ ok: true, items: Array.isArray(data.items) ? data.items : [] }, 200);
+      } catch {
+        return jsonResponse({ ok: true, items: [] }, 200);
+      }
+    }
+
     if (url.pathname === '/api/intake' || url.pathname === '/api/chat' || url.pathname === '/api/wizard') {
       if (request.method !== 'POST') {
         return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);

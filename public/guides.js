@@ -349,6 +349,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderAll();
 
+  // Pull live approved Public Q&As published from 3DT Ops Suite
+  if (window.location.protocol !== 'file:') {
+    fetch('/api/public-qa')
+      .then((r) => r.json())
+      .then((data) => {
+        if (!data || !Array.isArray(data.items) || !data.items.length) return;
+        const mapped = data.items.map((row) => {
+          const catRaw = String(row.category || '');
+          let cat = 'wifi';
+          let accent = 'cyan';
+          if (/console|hdmi|usb-c/i.test(catRaw)) { cat = 'console'; accent = 'amber'; }
+          else if (/appliance|board|hvac|spa/i.test(catRaw)) { cat = 'boards'; accent = 'amber'; }
+          else if (/website|store|social/i.test(catRaw)) { cat = 'web'; accent = 'indigo'; }
+          return {
+            id: `qa-live-${row.id}`,
+            cat,
+            catLabel: catRaw || 'Community Q&A',
+            accent,
+            asker: `${row.asker_name || 'Local Neighbour'}${row.city ? ` · ${row.city}` : ''}`,
+            date: 'Answered Live',
+            question: row.question || '',
+            answer: row.answer || ''
+          };
+        });
+        COMMUNITY_QA.unshift(...mapped);
+        renderAll();
+      })
+      .catch(() => { /* fallback to featured Q&As */ });
+  }
+
   // ========================================================================
   // PUBLIC Q&A MODERATED SUBMISSION -> /api/intake (3DT Request Log + Gmail)
   // ========================================================================
