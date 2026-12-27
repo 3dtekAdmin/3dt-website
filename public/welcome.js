@@ -518,6 +518,15 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       if (hoStatus) hoStatus.setAttribute('hidden', '');
 
+      const hpVal = document.getElementById('hoHp')?.value.trim() || '';
+      if (hpVal !== '') {
+        hoStatus.className = 'form-status success';
+        hoStatus.textContent = 'Thank you — your request has been received.';
+        hoStatus.removeAttribute('hidden');
+        handoffDrawer.reset();
+        return;
+      }
+
       const full_name = document.getElementById('hoName').value.trim();
       const phone = document.getElementById('hoPhone').value.trim();
       const email = document.getElementById('hoEmail').value.trim();
@@ -548,7 +557,8 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
           setFace('excited', 'TICKET PREVIEWED!', 3000);
           hoStatus.className = 'form-status success';
-          hoStatus.innerHTML = `<strong>Local Preview:</strong> Ready to send <strong>${divMap[lastSuggestedDiv]}</strong> chat transcript for <strong>${full_name}</strong> (Reply via ${reply_method}) once pushed live to Cloudflare!`;
+          const escH = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+          hoStatus.innerHTML = `<strong>Local Preview:</strong> Ready to send <strong>${escH(divMap[lastSuggestedDiv])}</strong> chat transcript for <strong>${escH(full_name)}</strong> (Reply via ${escH(reply_method)}) once pushed live to Cloudflare!`;
           hoStatus.removeAttribute('hidden');
           hoSubmitBtn.disabled = false;
           hoSubmitBtn.textContent = 'Send Chat to Specialist →';
@@ -567,6 +577,7 @@ document.addEventListener('DOMContentLoaded', () => {
             phone,
             email,
             reply_method,
+            website_hp: hpVal,
             details: transcript
           })
         });

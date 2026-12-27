@@ -51,12 +51,54 @@ function getClientIp(request) {
   return request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || 'unknown';
 }
 
-function isAllowedOrigin(request) {
+function isAllowedOrigin(request, requireOrigin = false) {
   const origin = request.headers.get('Origin');
-  if (!origin) return true; // Same-origin fetch or curl diagnostics without Origin header
-  if (ALLOWED_ORIGINS.includes(origin)) return true;
-  if (/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/i.test(origin)) return true;
-  return false;
+  if (origin) {
+    return ALLOWED_ORIGINS.includes(origin);
+  }
+  const referer = request.headers.get('Referer') || '';
+  if (referer) {
+    try {
+      return ALLOWED_ORIGINS.includes(new URL(referer).origin);
+    } catch {
+      return false;
+    }
+  }
+  return !requireOrigin;
+}
+
+async function readBoundedJson(request, maxBytes = 12288) {
+  const text = await request.text();
+  if (text.length > maxBytes) {
+    const err = new Error('Request payload too large.');
+    err.status = 413;
+    throw err;
+  }
+  return JSON.parse(text || '{}');
+}
+
+async function verifyTurnstileToken(env, token, ip) {
+  if (!env.TURNSTILE_SECRET_KEY) return { ok: true, skipped: true };
+  if (!token || typeof token !== 'string') {
+    return { ok: false, error: 'Please complete the human verification check and try again.' };
+  }
+  try {
+    const form = new URLSearchParams({
+      secret: env.TURNSTILE_SECRET_KEY,
+      response: token.slice(0, 2048),
+      remoteip: ip
+    });
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: form.toString()
+    });
+    const data = await res.json().catch(() => ({}));
+    if (data.success) return { ok: true };
+    return { ok: false, error: 'Human verification failed. Please refresh and try again.' };
+  } catch {
+    return { ok: false, error: 'Verification service temporarily unavailable. Please try again.' };
+  }
 }
 
 const SYSTEM_PROMPT = `You are TEK-BOT, the warm, friendly, witty, plain-English helper for Third Dimension Tek (thirddimensiontek.ca), based in London, Ontario, Canada.
@@ -118,7 +160,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === '/api/chat/poll' && request.method === 'GET') {
-      if (!isAllowedOrigin(request)) return jsonResponse({ ok: false, error: 'Forbidden origin.' }, 403);
+      if (!isAllowedOrigin(request, false)) return jsonResponse({ ok: false, error: 'Forbidden origin.' }, 403);
       return handleChatPoll(request, env, url);
     }
 
@@ -127,7 +169,7 @@ export default {
         return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
       }
 
-      if (!isAllowedOrigin(request)) {
+      if (!isAllowedOrigin(request, true)) {
         return jsonResponse({ ok: false, error: 'Forbidden origin.' }, 403);
       }
 
@@ -378,7 +420,7 @@ async function handleChat(request, env, ctx) {
       }, 200);
     }
 
-    const body = await request.json();
+    const body = await readBoundedJson(request, 12288);
     const rawHistory = Array.isArray(body.messages) ? body.messages : [];
     const alertState = body.alertState || {};
     const pageSource = String(body.pageSource || 'Website Chat').slice(0, 60);
@@ -633,7 +675,20 @@ async function handleIntake(request, env, ctx) {
       }
       body.newsletter_opt_in = body.newsletter_opt_in === 'true' || body.newsletter_opt_in === '1' || body.newsletter_opt_in === 'on';
     } else {
-      body = await request.json();
+      body = await readBoundedJson(request, 12288);
+    }
+
+    // Server-side honeypot check (silently accept and drop bots)
+    const hpVal = String(body.company_website || body.website_hp || '').trim();
+    if (hpVal !== '') {
+      console.warn(JSON.stringify({ event: 'intake_honeypot_dropped', ip }));
+      return jsonResponse({ ok: true, ticketId: null, photosUploaded: 0 }, 200);
+    }
+
+    // Optional server-side Cloudflare Turnstile verification (active when TURNSTILE_SECRET_KEY is configured)
+    const tsCheck = await verifyTurnstileToken(env, body['cf-turnstile-response'] || body.turnstile_token || '', ip);
+    if (!tsCheck.ok) {
+      return jsonResponse({ ok: false, error: tsCheck.error }, 403);
     }
 
     if (uploadedFiles.length > 4) {
@@ -643,9 +698,16 @@ async function handleIntake(request, env, ctx) {
     const fullName = String(body.full_name || '').trim().slice(0, 120);
     const phone = String(body.phone || '').trim().slice(0, 40);
     const email = String(body.email || '').trim().slice(0, 140);
+    const cityArea = String(body.city_area || '').trim().slice(0, 80);
+    const existingUrl = String(body.existing_url || '').trim().slice(0, 200);
+    const boardModel = String(body.board_model || '').trim().slice(0, 160);
+    const clientType = String(body.client_type || '').trim().slice(0, 60);
+    const serviceType = String(body.service_type || '').trim().slice(0, 120);
+    const digitalPackage = String(body.digital_package || '').trim().slice(0, 120);
+    const labTrack = String(body.lab_track || '').trim().slice(0, 120);
     const details = String(body.details || '').trim().slice(0, 2500);
-    const division = String(body.division || 'DIV.01 Field Systems').trim();
-    const replyMethod = String(body.reply_method || 'Phone Call').trim();
+    const division = String(body.division || 'DIV.01 Field Systems').trim().slice(0, 60);
+    const replyMethod = String(body.reply_method || 'Phone Call').trim().slice(0, 40);
 
     const isPublicQa = body.source === 'Public Q&A Hub';
     const phoneRequired = !isPublicQa && replyMethod !== 'Email';
@@ -668,6 +730,9 @@ async function handleIntake(request, env, ctx) {
         return jsonResponse({ ok: false, error: `"${String(file.name || 'Photo').slice(0, 60)}" exceeds the 5 MB limit.` }, 400);
       }
       const buf = await file.arrayBuffer();
+      if (buf.byteLength > 5 * 1024 * 1024) {
+        return jsonResponse({ ok: false, error: `"${String(file.name || 'Photo').slice(0, 60)}" exceeds the 5 MB limit.` }, 400);
+      }
       const sig = detectImageSignature(new Uint8Array(buf, 0, Math.min(16, buf.byteLength)));
       if (!sig || (file.type && !allowedMimes.has(file.type.toLowerCase()) && file.type !== 'application/octet-stream')) {
         return jsonResponse({ ok: false, error: 'Only valid JPEG, PNG, or WebP image files are accepted.' }, 400);
@@ -675,7 +740,10 @@ async function handleIntake(request, env, ctx) {
       const safeKey = `intake/${todayPrefix}/${crypto.randomUUID()}.${sig.ext}`;
       if (env.PHOTOS) {
         await env.PHOTOS.put(safeKey, buf, {
-          httpMetadata: { contentType: sig.mime },
+          httpMetadata: {
+            contentType: sig.mime,
+            contentDisposition: 'attachment'
+          },
           customMetadata: {
             originalName: String(file.name || 'photo').slice(0, 120),
             division: division.slice(0, 60)
@@ -701,14 +769,14 @@ async function handleIntake(request, env, ctx) {
 
     const lines = [
       `Name: ${fullName}`,
-      body.city_area ? `Location: ${body.city_area}` : '',
+      cityArea ? `Location: ${cityArea}` : '',
       phone ? `Phone: ${phone}` : 'Phone: (Not provided — Email reply requested)',
       email ? `Email: ${email}` : '',
-      division.includes('DIV.01') && body.client_type ? `Property: ${body.client_type} | Need: ${body.service_type}` : '',
-      division.includes('DIV.02') && body.digital_package ? `Package: ${body.digital_package}${body.existing_url ? ' | Site/Social: ' + body.existing_url : ''}` : '',
-      division.includes('DIV.03') && body.lab_track ? `Lab Track: ${body.lab_track}${body.board_model ? ' | Device/Model: ' + body.board_model : ''}` : '',
+      division.includes('DIV.01') && clientType ? `Property: ${clientType} | Need: ${serviceType}` : '',
+      division.includes('DIV.02') && digitalPackage ? `Package: ${digitalPackage}${existingUrl ? ' | Site/Social: ' + existingUrl : ''}` : '',
+      division.includes('DIV.03') && labTrack ? `Lab Track: ${labTrack}${boardModel ? ' | Device/Model: ' + boardModel : ''}` : '',
       customTopic ? `Custom / Other Issue: ${customTopic}` : '',
-      uploadedPhotoKeys.length ? `Uploaded Photos (R2): ${uploadedPhotoKeys.join(', ')}` : (Array.isArray(body.photo_names) && body.photo_names.length ? `Photos Noted: ${body.photo_names.join(', ')}` : ''),
+      uploadedPhotoKeys.length ? `Uploaded Photos (R2): ${uploadedPhotoKeys.join(', ')}` : (Array.isArray(body.photo_names) && body.photo_names.length ? `Photos Noted: ${body.photo_names.slice(0, 4).map((n) => String(n).slice(0, 80)).join(', ')}` : ''),
       body.newsletter_opt_in ? `CASL Newsletter Opt-In: YES (Express consent via thirddimensiontek.ca)` : `CASL Newsletter Opt-In: No`,
       '',
       `Details: ${details}`
@@ -857,7 +925,7 @@ async function handleWizard(request, env) {
       return jsonResponse({ ok: false, error: 'AI binding unavailable.' }, 503);
     }
 
-    const body = await request.json();
+    const body = await readBoundedJson(request, 12288);
     const action = String(body.action || '').trim();
     const device = String(body.device || '').trim().slice(0, 120);
     const brand = String(body.brand || '').trim().slice(0, 100);

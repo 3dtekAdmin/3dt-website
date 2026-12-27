@@ -914,6 +914,7 @@ document.addEventListener('DOMContentLoaded', () => {
       formData.append('lab_track', form.lab_track?.value || '');
       formData.append('board_model', form.board_model?.value.trim() || '');
       formData.append('newsletter_opt_in', form.newsletter_opt_in?.checked ? 'true' : 'false');
+      formData.append('website_hp', hp ? hp.value.trim() : '');
       photoFiles.forEach((f) => formData.append('photos', f, f.name));
 
       submitBtn.disabled = true;

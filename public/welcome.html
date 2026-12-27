@@ -504,6 +504,10 @@
 
         <!-- Inline 1-Click Handoff Form (Auto-copies chat into live Sheet & Gmail!) -->
         <form class="handoff-drawer" id="handoffDrawer" hidden>
+          <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+            <label for="hoHp">Leave blank</label>
+            <input type="text" id="hoHp" name="website_hp" tabindex="-1" autocomplete="off" />
+          </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
             <div>
               <span class="mono-label accent-cyan">SEND THIS CHAT TO A REAL 3DT TECH</span>

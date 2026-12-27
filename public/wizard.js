@@ -1023,6 +1023,13 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     wizFormStatus.setAttribute('hidden', '');
 
+    const hpVal = document.getElementById('wizHp')?.value.trim() || '';
+    if (hpVal !== '') {
+      showWizStatus('success', 'Thank you — your request has been received.');
+      wizardIntakeForm.reset();
+      return;
+    }
+
     const fullName = document.getElementById('wizName').value.trim();
     const city = document.getElementById('wizCity').value.trim();
     const phone = document.getElementById('wizPhone').value.trim();
@@ -1062,6 +1069,7 @@ document.addEventListener('DOMContentLoaded', () => {
     formData.append('lab_track', state.diagnosis?.serviceTag || state.deviceName);
     formData.append('board_model', state.modelCode ? `${state.modelName} (${state.modelCode})` : state.modelName);
     formData.append('newsletter_opt_in', newsletterOptIn ? 'true' : 'false');
+    formData.append('website_hp', hpVal);
     formData.append('details', buildFullReportText());
     photoFiles.forEach((f) => formData.append('photos', f, f.name));
 
