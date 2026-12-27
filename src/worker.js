@@ -432,7 +432,8 @@ async function handleIntake(request, env) {
     const division = String(body.division || 'DIV.01 Field Systems').trim();
     const replyMethod = String(body.reply_method || 'Phone Call').trim();
 
-    if (!fullName || !phone || !email || !details) {
+    const isPublicQa = body.source === 'Public Q&A Hub';
+    if (!fullName || !details || (!isPublicQa && (!phone || !email))) {
       return jsonResponse({ ok: false, error: 'Missing required fields.' }, 400);
     }
 
@@ -467,7 +468,9 @@ async function handleIntake(request, env) {
       ? 'TEK-BOT Chat Intake'
       : body.source === 'Smart Issue Wizard'
         ? 'Smart Issue Wizard'
-        : 'Website Intake';
+        : body.source === 'Public Q&A Hub'
+          ? 'Public Q&A Question'
+          : 'Website Intake';
 
     const formParams = new URLSearchParams({
       secret: env.WEBHOOK_SECRET,

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Guides, What NOT To Do &amp; Public Q&amp;A — Third Dimension Tek</title>
+  <meta name="description" content="Plain-English Quick How-To's, What NOT To Do guides, FAQs, and London, ON Public Tech Q&A from Third Dimension Tek — covering Wi-Fi, cameras, PS4/PS5 HDMI ports, appliances, control boards & websites." />
+  <meta name="theme-color" content="#0D1117" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./guides.css" />
+
+  <!-- Google Rich Results FAQ Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do you fix broken PS4, PS5, Xbox, or Nintendo Switch HDMI and USB-C ports in London, ON?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! Third Dimension Tek handles precision HDMI and USB-C port micro-soldering via local London drop-off and Canada-wide mail-in. Typical port and standard board repairs run $95–$199 CAD after a free photo pre-check."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do security cameras require a monthly cloud subscription fee?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. We specialize in hardwired PoE security cameras and local NVR storage so you own your footage outright with $0/month cloud subscription fees."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Canada-wide mail-in control board repair work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Step 1: Send sharp front and back photos for a free $0 pre-check. Step 2: Receive your ticket number and static-safe packing instructions. Step 3: We repair failed capacitors, relays, or burnt traces, bench-test the board, and ship it back safely."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you do 120V electrical outlets or plumbing pipe work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. We work strictly on 12–24V low-voltage tech, Wi-Fi, cameras, and non-invasive smart water leak sensors. High-voltage 120V/240V electrical wiring and cutting plumbing pipes stay with licensed trades."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="grid-bg">
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-lockup" aria-label="Third Dimension Tek Home">
+        <svg class="brand-mark" width="36" height="36" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M60 8 L105 34 L94 40.3 L60 20.7 L26 40.3 L15 34 Z" fill="#F8FAFC"/>
+          <path d="M60 27.5 L87.5 43.4 L78 48.9 L60 38.5 L42 48.9 L32.5 43.4 Z" fill="#F8FAFC"/>
+          <path d="M15 41.5 L26 47.8 L26 87 L56 104.3 L56 116 L15 92.3 Z" fill="#F8FAFC"/>
+          <path d="M32.5 51.6 L42 57.1 L42 78.2 L56 86.3 L56 97.3 L32.5 83.7 Z" fill="#F8FAFC"/>
+          <path d="M105 41.5 L105 92.3 L64 116 L64 104.3 L94 87 L94 47.8 Z" fill="#F8FAFC"/>
+          <path d="M87.5 51.6 L87.5 83.7 L64 97.3 L64 86.3 L78 78.2 L78 57.1 Z" fill="#F8FAFC"/>
+          <polygon points="60,46.5 71.7,53.25 71.7,66.75 60,73.5 48.3,66.75 48.3,53.25" fill="#00D4FF"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">THIRD DIMENSION <span class="accent-cyan">TEK</span></span>
+          <span class="brand-sub">GUIDES · FAQ · COMMUNITY Q&amp;A</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Guides Navigation">
+        <a href="./index.html">&larr; Main Site</a>
+        <a href="#howtos">How-To's &amp; Don'ts</a>
+        <a href="#community-qa">Public Q&amp;A</a>
+        <a href="#faq">FAQ</a>
+        <a href="./wizard.html" class="btn btn-primary btn-sm">Device Wizard</a>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="./index.html" class="mobile-link">&larr; Main Website</a>
+      <a href="#howtos" class="mobile-link">Quick How-To's &amp; What NOT To Do</a>
+      <a href="#community-qa" class="mobile-link">Public Q&amp;A Board</a>
+      <a href="#faq" class="mobile-link">Frequently Asked Questions</a>
+      <a href="#ask-public" class="mobile-link accent-cyan">Ask a Public Question</a>
+      <a href="./wizard.html" class="btn btn-primary btn-full mobile-link">Launch Device Wizard</a>
+    </div>
+  </header>
+
+  <main class="guides-main">
+    <div class="container">
+
+      <!-- Hero -->
+      <section class="guides-hero">
+        <div class="eyebrow-pill">
+          <span class="status-dot"></span>
+          <span>LONDON, ON TECH KNOWLEDGE HUB · PLAIN ENGLISH</span>
+        </div>
+        <h1>Quick How-To's, <span class="gradient-text">What NOT To Do</span> &amp; Public Q&amp;A</h1>
+        <p>
+          Honest, plain-English tech tips from a small local London team — save yourself from costly mistakes,
+          browse real questions from neighbours, or ask your own question below so we can answer it publicly!
+        </p>
+        <div class="guides-hero-actions">
+          <a href="#ask-public" class="btn btn-primary">Ask a Public Question &rarr;</a>
+          <a href="./wizard.html" class="btn btn-ghost">Try the 60-Second Device Wizard</a>
+        </div>
+      </section>
+
+      <!-- Live Search & Category Filter -->
+      <div class="hub-toolbar">
+        <div class="hub-search-row">
+          <input type="search" id="hubSearchInput" class="form-control" placeholder="Search guides, HDMI ports, Wi-Fi extenders, spa boards, pricing..." />
+          <span class="mono-note" id="hubResultCount">Showing all guides &amp; Q&amp;As</span>
+        </div>
+        <div class="hub-filter-pills" id="hubFilterPills" role="tablist" aria-label="Filter by topic">
+          <button type="button" class="filter-pill active" data-cat="all">All Topics</button>
+          <button type="button" class="filter-pill" data-cat="wifi">Wi-Fi &amp; Cameras</button>
+          <button type="button" class="filter-pill" data-cat="console">Consoles &amp; Ports</button>
+          <button type="button" class="filter-pill" data-cat="boards">Appliances &amp; Boards</button>
+          <button type="button" class="filter-pill" data-cat="web">Websites &amp; Socials</button>
+          <button type="button" class="filter-pill" data-cat="pricing">Pricing &amp; Safety</button>
+        </div>
+      </div>
+
+      <!-- SECTION 1: QUICK HOW-TO'S & WHAT NOT TO DO -->
+      <section class="hub-section" id="howtos">
+        <div class="hub-section-head">
+          <div>
+            <span class="mono-label accent-amber">SAVE MONEY &amp; HEADACHES</span>
+            <h2>Quick How-To's &amp; What NOT To Do</h2>
+          </div>
+          <span class="mono-note">Also shared weekly on our Facebook Page!</span>
+        </div>
+
+        <div class="howto-grid" id="howtoGrid">
+          <!-- Populated cleanly by guides.js -->
+        </div>
+      </section>
+
+      <!-- SECTION 2: MODERATED PUBLIC COMMUNITY Q&A BOARD -->
+      <section class="hub-section" id="community-qa">
+        <div class="hub-section-head">
+          <div>
+            <span class="mono-label accent-cyan">ASK A LONDON TECH</span>
+            <h2>Community Public Q&amp;A Board</h2>
+          </div>
+          <a href="#ask-public" class="btn btn-outline-cyan btn-sm">+ Submit Your Question</a>
+        </div>
+
+        <div class="qa-list" id="qaList">
+          <!-- Populated cleanly by guides.js -->
+        </div>
+      </section>
+
+      <!-- SECTION 3: QUICK FAQ ACCORDION -->
+      <section class="hub-section" id="faq">
+        <div class="hub-section-head">
+          <div>
+            <span class="mono-label accent-indigo">STRAIGHT ANSWERS</span>
+            <h2>Frequently Asked Questions</h2>
+          </div>
+          <span class="mono-note">Zero fine print · London, ON &amp; Canada-Wide</span>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <!-- Populated cleanly by guides.js -->
+        </div>
+      </section>
+
+      <!-- SECTION 4: SUBMIT A PUBLIC QUESTION + FACEBOOK COMMUNITY CARD -->
+      <section class="hub-section" id="ask-public">
+        <div class="ask-shell">
+          <form class="ask-form-card" id="publicQaForm" novalidate>
+            <div>
+              <span class="mono-label accent-cyan">PUBLIC Q&amp;A SUBMISSION</span>
+              <h2 style="margin:0.2rem 0 0.35rem;font-size:1.55rem;">Got a Tech Question? Ask Us Publicly!</h2>
+              <p class="small-muted" style="margin:0;">
+                Ask anything about Wi-Fi, cameras, PS4/PS5/Xbox repairs, appliances, control boards, or websites.
+                We review every submission to keep out spam, then post helpful answers publicly here (and often on Facebook too!)—<strong>we never publish your email or private contact info</strong>.
+              </p>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="qaHp">Leave blank</label>
+              <input type="text" id="qaHp" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="qaName">First Name or Initials (Shown Publicly) *</label>
+                <input type="text" id="qaName" class="form-control" placeholder="e.g., Mike D. or Sarah" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="qaCity">Neighbourhood / City</label>
+                <input type="text" id="qaCity" class="form-control" placeholder="e.g., Byron, London ON" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="qaCategory">Topic *</label>
+                <select id="qaCategory" class="form-control">
+                  <option value="Wi-Fi, Cameras & Home Tech">Wi-Fi, Cameras &amp; Home Tech</option>
+                  <option value="Game Console / HDMI / USB-C Repair">Game Console / HDMI / USB-C Repair</option>
+                  <option value="Appliance / HVAC / Spa Control Board">Appliance / HVAC / Spa Control Board</option>
+                  <option value="Websites, Stores & Social Media">Websites, Stores &amp; Social Media</option>
+                  <option value="Other Tech Question">Other / Something Else</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="qaEmail">Email (Optional — Private, to notify you when answered)</label>
+                <input type="email" id="qaEmail" class="form-control" placeholder="you@example.ca (never shown publicly)" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="qaQuestion">Your Question (Plain English is great!) *</label>
+              <textarea id="qaQuestion" rows="4" class="form-control" placeholder="Example: My PS5 turns on with a white light and the HDMI cable feels wobbly — could it just be the cable or is the port damaged?" required></textarea>
+            </div>
+
+            <div class="form-submit-row">
+              <button type="submit" class="btn btn-primary btn-lg" id="qaSubmitBtn">
+                Submit Public Question
+              </button>
+              <span class="small-muted">Moderated for zero spam · Need a private quote? Use the <a href="./index.html#intake" style="color:var(--cyan);text-decoration:underline;">Request Form</a></span>
+            </div>
+
+            <div class="form-status" id="qaFormStatus" role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <aside class="fb-side-card">
+            <span class="mono-label accent-indigo">FOLLOW THE WEEKLY TIPS</span>
+            <h3>Quick How-To's &amp; What NOT To Do on Facebook</h3>
+            <p class="small-muted" style="margin:0;">
+              Every week we share short, practical London tech tips—what <em>not</em> to buy, safe checks to try before paying for repairs, and real Q&amp;A answers from neighbours right here in Southwestern Ontario.
+            </p>
+            <ul class="compact-list" style="margin:0.25rem 0;">
+              <li><strong>Mondays:</strong> "What NOT To Do" quick warnings</li>
+              <li><strong>Wednesdays:</strong> 30-Second Plain-English How-To's</li>
+              <li><strong>Fridays:</strong> Public Community Q&amp;A Spotlight</li>
+            </ul>
+            <div style="display:grid;gap:0.6rem;margin-top:0.25rem;">
+              <a href="./wizard.html" class="btn btn-indigo btn-full">Need Help Right Now? Try Device Wizard &rarr;</a>
+              <a href="tel:+12268848673" class="btn btn-ghost btn-full">Call / Text: (226) 884-8673</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p class="small-muted">
+        &copy; <span id="guidesYear">2027</span> Third Dimension Tek · London, Ontario &amp; Canada-Wide ·
+        <a href="tel:+12268848673" style="color:var(--cyan);">(226) 884-8673</a> ·
+        <a href="mailto:contact@thirddimensiontek.ca" style="color:var(--cyan);">contact@thirddimensiontek.ca</a> ·
+        On-site services cover low-voltage (12–24V max) &amp; smart monitoring only; not licensed electrical or plumbing contractors.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./guides.js"></script>
+</body>
+</html>
