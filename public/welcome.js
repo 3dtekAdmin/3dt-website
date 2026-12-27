@@ -502,6 +502,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (handoffDrawer) {
+    const hoReplyEl = document.getElementById('hoReply');
+    const hoPhoneEl = document.getElementById('hoPhone');
+    function syncHoPhoneReq() {
+      const isEmail = (hoReplyEl?.value || 'Phone Call') === 'Email';
+      if (hoPhoneEl) {
+        hoPhoneEl.required = !isEmail;
+        hoPhoneEl.placeholder = isEmail ? 'Phone # (Optional for Email)' : 'Phone # *';
+      }
+    }
+    if (hoReplyEl) hoReplyEl.addEventListener('change', syncHoPhoneReq);
+    syncHoPhoneReq();
+
     handoffDrawer.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (hoStatus) hoStatus.setAttribute('hidden', '');
@@ -511,9 +523,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const email = document.getElementById('hoEmail').value.trim();
       const reply_method = document.getElementById('hoReply').value;
 
-      if (!full_name || !phone || !email) {
+      if (!full_name || !email || (reply_method !== 'Email' && !phone)) {
         hoStatus.className = 'form-status error';
-        hoStatus.textContent = 'Please enter your name, phone number, and email.';
+        hoStatus.textContent = reply_method === 'Email'
+          ? 'Please enter your name and email address.'
+          : 'Please enter your name, phone number, and email.';
         hoStatus.removeAttribute('hidden');
         return;
       }
