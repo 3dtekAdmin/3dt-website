@@ -903,6 +903,8 @@
               </span>
             </label>
 
+            <div id="homeTurnstile" data-tdt-turnstile="intake_home" style="margin:0.35rem 0;"></div>
+
             <div class="form-submit-row">
               <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
                 Send My Request
@@ -993,6 +995,8 @@
     </form>
   </aside>
 
+  <script src="./turnstile-init.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTdtTurnstileLoad&render=explicit" async defer></script>
   <script src="./app.js"></script>
 </body>
 </html>

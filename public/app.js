@@ -915,6 +915,8 @@ document.addEventListener('DOMContentLoaded', () => {
       formData.append('board_model', form.board_model?.value.trim() || '');
       formData.append('newsletter_opt_in', form.newsletter_opt_in?.checked ? 'true' : 'false');
       formData.append('website_hp', hp ? hp.value.trim() : '');
+      const tsToken = window.TDT_TURNSTILE ? window.TDT_TURNSTILE.getToken('homeTurnstile') : '';
+      if (tsToken) formData.append('cf-turnstile-response', tsToken);
       photoFiles.forEach((f) => formData.append('photos', f, f.name));
 
       submitBtn.disabled = true;
@@ -959,6 +961,7 @@ document.addEventListener('DOMContentLoaded', () => {
           `We couldn't reach the intake server automatically (${escHtml(err.message)}). Please email <a href="mailto:contact@thirddimensiontek.ca" style="color:#00D4FF;text-decoration:underline;">contact@thirddimensiontek.ca</a> directly.`
         );
       } finally {
+        if (window.TDT_TURNSTILE) window.TDT_TURNSTILE.reset('homeTurnstile');
         submitBtn.disabled = false;
         submitBtn.textContent = 'Send My Request';
       }

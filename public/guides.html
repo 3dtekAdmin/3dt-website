@@ -235,6 +235,8 @@
               <textarea id="qaQuestion" rows="4" class="form-control" placeholder="Example: My PS5 turns on with a white light and the HDMI cable feels wobbly — could it just be the cable or is the port damaged?" required></textarea>
             </div>
 
+            <div id="qaTurnstile" data-tdt-turnstile="intake_qa" style="margin:0.35rem 0;"></div>
+
             <div class="form-submit-row">
               <button type="submit" class="btn btn-primary btn-lg" id="qaSubmitBtn">
                 Submit Public Question
@@ -279,6 +281,8 @@
     </div>
   </footer>
 
+  <script src="./turnstile-init.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTdtTurnstileLoad&render=explicit" async defer></script>
   <script src="./guides.js"></script>
 </body>
 </html>

@@ -399,6 +399,8 @@ document.addEventListener('DOMContentLoaded', () => {
         email: email || 'No email (Public Q&A only)',
         reply_method: email ? 'Public Post + Private Email Ping' : 'Public Q&A Post',
         custom_topic: `PUBLIC Q&A [${category}]`,
+        website_hp: hp ? hp.value.trim() : '',
+        'cf-turnstile-response': window.TDT_TURNSTILE ? window.TDT_TURNSTILE.getToken('qaTurnstile') : '',
         details: `PUBLIC QUESTION SUBMITTED BY ${askerName} (${city || 'Local Visitor'}):\n\n"${question}"\n\n(Approved answers may be posted on thirddimensiontek.ca/guides & Facebook — private email is never published.)`
       };
 
@@ -436,6 +438,7 @@ document.addEventListener('DOMContentLoaded', () => {
           `Couldn't submit automatically (${esc(err.message)}). Feel free to email your question to <a href="mailto:contact@thirddimensiontek.ca" style="color:#00D4FF;text-decoration:underline;">contact@thirddimensiontek.ca</a>!`
         );
       } finally {
+        if (window.TDT_TURNSTILE) window.TDT_TURNSTILE.reset('qaTurnstile');
         qaSubmitBtn.disabled = false;
         qaSubmitBtn.textContent = 'Submit Public Question';
       }

@@ -77,25 +77,56 @@ async function readBoundedJson(request, maxBytes = 12288) {
   return JSON.parse(text || '{}');
 }
 
-async function verifyTurnstileToken(env, token, ip) {
+const EXPECTED_TURNSTILE_HOSTNAMES = new Set([
+  'thirddimensiontek.ca',
+  'www.thirddimensiontek.ca'
+]);
+const EXPECTED_TURNSTILE_ACTIONS = new Set([
+  'intake_home',
+  'intake_wizard',
+  'intake_qa',
+  'intake_welcome'
+]);
+
+async function verifyTurnstileToken(env, token, ip, expectedAction = '') {
   if (!env.TURNSTILE_SECRET_KEY) return { ok: true, skipped: true };
-  if (!token || typeof token !== 'string') {
-    return { ok: false, error: 'Please complete the human verification check and try again.' };
+  if (typeof token !== 'string' || token.length === 0 || token.length > 2048) {
+    return { ok: false, error: 'Please complete the quick human verification check and try again.' };
   }
   try {
     const form = new URLSearchParams({
       secret: env.TURNSTILE_SECRET_KEY,
-      response: token.slice(0, 2048),
+      response: token,
       remoteip: ip
     });
     const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      signal: AbortSignal.timeout(10000),
       body: form.toString()
     });
-    const data = await res.json().catch(() => ({}));
-    if (data.success) return { ok: true };
-    return { ok: false, error: 'Human verification failed. Please refresh and try again.' };
+    if (!res.ok) {
+      return { ok: false, error: 'Verification service temporarily unavailable. Please try again.' };
+    }
+    const data = await res.json();
+    const actionOk = expectedAction
+      ? data.action === expectedAction
+      : EXPECTED_TURNSTILE_ACTIONS.has(data.action);
+    if (
+      data.success === true &&
+      EXPECTED_TURNSTILE_HOSTNAMES.has(data.hostname) &&
+      actionOk
+    ) {
+      return { ok: true };
+    }
+    console.warn(JSON.stringify({
+      event: 'turnstile_rejected',
+      success: data.success,
+      hostname: data.hostname,
+      action: data.action,
+      codes: data['error-codes'] || []
+    }));
+    return { ok: false, error: 'Human verification failed or expired. Please try submitting again.' };
   } catch {
     return { ok: false, error: 'Verification service temporarily unavailable. Please try again.' };
   }
@@ -685,8 +716,15 @@ async function handleIntake(request, env, ctx) {
       return jsonResponse({ ok: true, ticketId: null, photosUploaded: 0 }, 200);
     }
 
-    // Optional server-side Cloudflare Turnstile verification (active when TURNSTILE_SECRET_KEY is configured)
-    const tsCheck = await verifyTurnstileToken(env, body['cf-turnstile-response'] || body.turnstile_token || '', ip);
+    // Server-side Cloudflare Turnstile verification (active when TURNSTILE_SECRET_KEY is configured)
+    const expectedAction = body.source === 'TEK-BOT Welcome'
+      ? 'intake_welcome'
+      : body.source === 'Smart Issue Wizard'
+        ? 'intake_wizard'
+        : body.source === 'Public Q&A Hub'
+          ? 'intake_qa'
+          : 'intake_home';
+    const tsCheck = await verifyTurnstileToken(env, body['cf-turnstile-response'] || body.turnstile_token || '', ip, expectedAction);
     if (!tsCheck.ok) {
       return jsonResponse({ ok: false, error: tsCheck.error }, 403);
     }

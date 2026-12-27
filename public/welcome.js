@@ -578,6 +578,7 @@ document.addEventListener('DOMContentLoaded', () => {
             email,
             reply_method,
             website_hp: hpVal,
+            'cf-turnstile-response': window.TDT_TURNSTILE ? window.TDT_TURNSTILE.getToken('welcomeTurnstile') : '',
             details: transcript
           })
         });
@@ -596,6 +597,7 @@ document.addEventListener('DOMContentLoaded', () => {
         hoStatus.textContent = `Could not submit automatically (${err.message}). Please email contact@thirddimensiontek.ca.`;
         hoStatus.removeAttribute('hidden');
       } finally {
+        if (window.TDT_TURNSTILE) window.TDT_TURNSTILE.reset('welcomeTurnstile');
         hoSubmitBtn.disabled = false;
         hoSubmitBtn.textContent = 'Send Chat to Specialist →';
       }

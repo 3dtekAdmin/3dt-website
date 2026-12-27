@@ -368,6 +368,8 @@
                 </span>
               </label>
 
+              <div id="wizTurnstile" data-tdt-turnstile="intake_wizard" style="margin:0.35rem 0;"></div>
+
               <div class="form-submit-row">
                 <button type="submit" class="btn btn-primary btn-lg" id="wizSubmitBtn">
                   Send My Full Report to 3DT
@@ -401,6 +403,8 @@
     </div>
   </footer>
 
+  <script src="./turnstile-init.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTdtTurnstileLoad&render=explicit" async defer></script>
   <script src="./wizard.js"></script>
 </body>
 </html>
