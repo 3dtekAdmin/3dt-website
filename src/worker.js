@@ -116,6 +116,11 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    if (url.pathname === '/api/chat/poll' && request.method === 'GET') {
+      if (!isAllowedOrigin(request)) return jsonResponse({ ok: false, error: 'Forbidden origin.' }, 403);
+      return handleChatPoll(request, env, url);
+    }
+
     if (url.pathname === '/api/intake' || url.pathname === '/api/chat' || url.pathname === '/api/wizard') {
       if (request.method !== 'POST') {
         return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
@@ -130,7 +135,7 @@ export default {
         return jsonResponse({ ok: false, error: 'Request payload too large.' }, 413);
       }
 
-      if (url.pathname === '/api/intake') return handleIntake(request, env);
+      if (url.pathname === '/api/intake') return handleIntake(request, env, ctx);
       if (url.pathname === '/api/chat') return handleChat(request, env, ctx);
       if (url.pathname === '/api/wizard') return handleWizard(request, env);
     }
@@ -175,6 +180,108 @@ function parseMetaAndCleanReply(rawText) {
   }
 
   return { cleanReply, meta };
+}
+
+function resolveOpsOrigin(env) {
+  const raw = String(env.OPS_BASE_URL || env.OPS_INGEST_URL || '').trim();
+  if (!raw) return '';
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return '';
+  }
+}
+
+async function forwardToOpsSuite(env, payload) {
+  const opsOrigin = resolveOpsOrigin(env);
+  if (!opsOrigin || !env.OPS_INGEST_SECRET) return;
+  try {
+    const res = await fetch(`${opsOrigin}/api/webhook/ingest`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-3DT-Ingest-Secret': env.OPS_INGEST_SECRET
+      },
+      body: JSON.stringify(payload)
+    });
+    console.log(JSON.stringify({ event: 'ops_suite_forwarded', status: res.status }));
+  } catch (err) {
+    console.error(JSON.stringify({ event: 'ops_suite_forward_error', message: String(err) }));
+  }
+}
+
+async function opsPrecheckChat(env, { sessionId, ip, pageSource, userMessage, contact }) {
+  const opsOrigin = resolveOpsOrigin(env);
+  if (!opsOrigin || !env.OPS_INGEST_SECRET || !sessionId) return { action: 'allow_ai', ai_custom_directive: '' };
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 3500);
+  try {
+    const res = await fetch(`${opsOrigin}/api/bridge/chat-precheck`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-3DT-Ingest-Secret': env.OPS_INGEST_SECRET
+      },
+      body: JSON.stringify({
+        session_id: sessionId,
+        ip,
+        page_source: pageSource,
+        user_message: userMessage,
+        contact_phone: contact.phone || '',
+        contact_email: contact.email || ''
+      }),
+      signal: ctrl.signal
+    });
+    clearTimeout(timer);
+    if (!res.ok) return { action: 'allow_ai', ai_custom_directive: '' };
+    return await res.json();
+  } catch {
+    clearTimeout(timer);
+    return { action: 'allow_ai', ai_custom_directive: '' };
+  }
+}
+
+async function opsLogAiReply(env, { sessionId, aiReply, alertLevel, suggestedDiv }) {
+  const opsOrigin = resolveOpsOrigin(env);
+  if (!opsOrigin || !env.OPS_INGEST_SECRET || !sessionId) return;
+  try {
+    await fetch(`${opsOrigin}/api/bridge/chat-log-ai`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-3DT-Ingest-Secret': env.OPS_INGEST_SECRET
+      },
+      body: JSON.stringify({
+        session_id: sessionId,
+        ai_reply: aiReply,
+        alert_level: alertLevel || 'NONE',
+        suggested_div: suggestedDiv || 'div1'
+      })
+    });
+  } catch { /* non-blocking */ }
+}
+
+async function handleChatPoll(request, env, url) {
+  const opsOrigin = resolveOpsOrigin(env);
+  const sid = String(url.searchParams.get('sid') || '').trim().slice(0, 80);
+  const after = Math.max(0, Number(url.searchParams.get('after') || 0));
+  if (!opsOrigin || !env.OPS_INGEST_SECRET || !sid) {
+    return jsonResponse({ ok: true, mode: 'ai', messages: [] }, 200);
+  }
+  const ip = getClientIp(request);
+  if (!checkRateLimit(`poll:${ip}`, 90, 60 * 1000)) {
+    return jsonResponse({ ok: true, mode: 'ai', messages: [] }, 200);
+  }
+  try {
+    const target = `${opsOrigin}/api/bridge/chat-poll?sid=${encodeURIComponent(sid)}&after=${after}&ip=${encodeURIComponent(ip)}`;
+    const res = await fetch(target, {
+      headers: { 'X-3DT-Ingest-Secret': env.OPS_INGEST_SECRET }
+    });
+    const data = await res.json().catch(() => ({ ok: true, mode: 'ai', messages: [] }));
+    return jsonResponse(data, 200);
+  } catch {
+    return jsonResponse({ ok: true, mode: 'ai', messages: [] }, 200);
+  }
 }
 
 async function sendAiEscalationAlert(env, { alertType, reason, suggestedDiv, contact, history, pageSource }) {
@@ -235,6 +342,18 @@ async function sendAiEscalationAlert(env, { alertType, reason, suggestedDiv, con
   } catch (err) {
     console.error(JSON.stringify({ event: 'ai_escalation_failed', message: String(err) }));
   }
+
+  // Optional live mirror into isolated 3DT Ops Suite (active once OPS_INGEST_URL + OPS_INGEST_SECRET are set)
+  await forwardToOpsSuite(env, {
+    full_name: contactDisplay,
+    phone: contact.phone || '',
+    email: contact.email || '',
+    division: divInfo.name,
+    channel: channelLabel,
+    reply_method: preferredReply,
+    subject: `${channelLabel}: ${reason || 'Live AI Chat Escalation'}`,
+    details: summaryBlock
+  });
 }
 
 async function handleChat(request, env, ctx) {
@@ -258,6 +377,7 @@ async function handleChat(request, env, ctx) {
     const rawHistory = Array.isArray(body.messages) ? body.messages : [];
     const alertState = body.alertState || {};
     const pageSource = String(body.pageSource || 'Website Chat').slice(0, 60);
+    const sessionId = String(body.sessionId || '').trim().slice(0, 80);
 
     // Friendly 12-user-turn cap per chat session so bots can't loop infinitely
     const userTurnCount = rawHistory.filter((m) => m && m.role === 'user').length;
@@ -285,9 +405,48 @@ async function handleChat(request, env, ctx) {
       return jsonResponse({ ok: false, error: 'Please enter a message.' }, 400);
     }
 
+    const contactPre = extractContactInfo(cleanHistory);
+    const lastVisitorMsg = cleanHistory[cleanHistory.length - 1].content;
+    const precheck = await opsPrecheckChat(env, {
+      sessionId,
+      ip,
+      pageSource,
+      userMessage: lastVisitorMsg,
+      contact: contactPre
+    });
+
+    if (precheck.action === 'banned' || precheck.action === 'closed' || precheck.action === 'paused' || precheck.action === 'human_queue') {
+      return jsonResponse({
+        ok: true,
+        reply: precheck.reply || 'A specialist will review your message shortly.',
+        mode: precheck.action,
+        banned: precheck.action === 'banned',
+        mood: 'curious',
+        suggestedDiv: 'div1',
+        teamNotified: false,
+        hasContact: Boolean(contactPre.phone || contactPre.email)
+      }, 200);
+    }
+
+    if (precheck.action === 'human_takeover') {
+      return jsonResponse({
+        ok: true,
+        humanTakeover: true,
+        operatorName: precheck.operator_name || '3DT Specialist',
+        reply: '',
+        mode: 'human',
+        mood: 'excited',
+        suggestedDiv: 'div1'
+      }, 200);
+    }
+
     if (!env.AI) {
       return jsonResponse({ ok: false, error: 'AI binding unavailable.' }, 503);
     }
+
+    const effectiveSystemPrompt = precheck.ai_custom_directive
+      ? `${SYSTEM_PROMPT}\n\nLIVE TEAM OVERRIDE DIRECTIVE (ACTIVE RIGHT NOW — FOLLOW THIS):\n${String(precheck.ai_custom_directive).slice(0, 600)}`
+      : SYSTEM_PROMPT;
 
     const models = [
       '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
@@ -301,7 +460,7 @@ async function handleChat(request, env, ctx) {
       try {
         const aiResponse = await env.AI.run(model, {
           messages: [
-            { role: 'system', content: SYSTEM_PROMPT },
+            { role: 'system', content: effectiveSystemPrompt },
             ...cleanHistory
           ],
           temperature: 0.65,
@@ -385,6 +544,14 @@ async function handleChat(request, env, ctx) {
       }
     }
 
+    const logAiPromise = opsLogAiReply(env, {
+      sessionId,
+      aiReply: cleanReply,
+      alertLevel: alertType,
+      suggestedDiv
+    });
+    if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(logAiPromise);
+
     console.log(JSON.stringify({
       event: 'chat_reply',
       suggestedDiv,
@@ -410,7 +577,7 @@ async function handleChat(request, env, ctx) {
   }
 }
 
-async function handleIntake(request, env) {
+async function handleIntake(request, env, ctx) {
   try {
     const ip = getClientIp(request);
 
@@ -500,6 +667,26 @@ async function handleIntake(request, env) {
     if (!parsed.ok) {
       console.error(JSON.stringify({ event: 'intake_upstream_error', status: upstream.status, error: parsed.error || 'unknown' }));
       return jsonResponse({ ok: false, error: parsed.error || 'Upstream logger rejected request.' }, 502);
+    }
+
+    // Optional live mirror into isolated 3DT Ops Suite (non-blocking; never delays customer confirmation)
+    const opsPayload = {
+      full_name: fullName,
+      phone,
+      email,
+      city_area: String(body.city_area || '').trim(),
+      division,
+      channel: channelName,
+      reply_method: replyMethod,
+      board_model: String(body.board_model || '').trim(),
+      custom_topic: customTopic,
+      service_type: String(body.service_type || body.digital_package || body.lab_track || '').trim(),
+      details: lines.join('\n')
+    };
+    if (ctx && typeof ctx.waitUntil === 'function') {
+      ctx.waitUntil(forwardToOpsSuite(env, opsPayload));
+    } else {
+      await forwardToOpsSuite(env, opsPayload);
     }
 
     console.log(JSON.stringify({ event: 'intake_logged', division, ticketId: parsed.ticketId || null }));

@@ -630,13 +630,73 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const chatHistory = [];
   let chatAlertState = { generalAlertSent: false, contactAlertSent: false };
+  let lastStaffMsgId = 0;
+  let chatPollTimer = null;
+  let lastChatActivityMs = 0;
+  let chatSessionId = '';
+  try {
+    chatSessionId = sessionStorage.getItem('tdt_chat_sid') || '';
+    if (!chatSessionId) {
+      const rnd = Array.from(crypto.getRandomValues(new Uint8Array(10))).map((b) => b.toString(16).padStart(2, '0')).join('');
+      chatSessionId = `chat_${rnd}`;
+      sessionStorage.setItem('tdt_chat_sid', chatSessionId);
+    }
+  } catch {
+    chatSessionId = `chat_${Date.now()}`;
+  }
+
+  function setLiveSpecialistHeader(operatorName, active) {
+    const titleEl = document.getElementById('chatHeaderTitle');
+    const subEl = document.getElementById('chatHeaderSub');
+    if (!titleEl || !subEl) return;
+    if (active) {
+      titleEl.textContent = `LIVE: ${operatorName || '3DT Specialist'}`;
+      subEl.textContent = 'Connected live with our London team';
+    } else {
+      titleEl.textContent = '3DT Service Helper';
+      subEl.textContent = 'Ask if we do it & how it works';
+    }
+  }
+
+  function startLiveChatPolling() {
+    if (window.location.protocol === 'file:' || chatPollTimer) return;
+    chatPollTimer = setInterval(async () => {
+      if (!chatDrawer || chatDrawer.hasAttribute('hidden') || document.hidden) return;
+      if (Date.now() - lastChatActivityMs > 10 * 60 * 1000) return;
+      try {
+        const res = await fetch(`/api/chat/poll?sid=${encodeURIComponent(chatSessionId)}&after=${lastStaffMsgId}`);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) return;
+        if (data.banned) {
+          clearInterval(chatPollTimer);
+          chatPollTimer = null;
+          if (chatInput) chatInput.disabled = true;
+          return;
+        }
+        setLiveSpecialistHeader(data.operator_name, data.mode === 'human');
+        (data.messages || []).forEach((m) => {
+          if (m.id > lastStaffMsgId) lastStaffMsgId = m.id;
+          lastChatActivityMs = Date.now();
+          const safeBody = String(m.body || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br/>');
+          if (m.sender_type === 'system') {
+            appendChatMsg('bot', `<em style="color:#00D4FF;">&#9889; ${safeBody}</em>`);
+          } else {
+            const safeName = String(m.sender_name || '3DT Tech').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            appendChatMsg('bot', `<strong style="color:#34D399;">${safeName} (3DT Live):</strong><br/>${safeBody}`);
+          }
+        });
+      } catch { /* ignore transient network miss */ }
+    }, 4000);
+  }
 
   async function handleUserQuestion(questionText) {
     const clean = questionText.trim();
     if (!clean) return;
+    lastChatActivityMs = Date.now();
     const safeUser = clean.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     appendChatMsg('user', safeUser);
     chatHistory.push({ role: 'user', content: clean });
+    startLiveChatPolling();
 
     if (window.location.protocol !== 'file:') {
       try {
@@ -644,18 +704,26 @@ document.addEventListener('DOMContentLoaded', () => {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            sessionId: chatSessionId,
             messages: chatHistory,
             alertState: chatAlertState,
             pageSource: 'Homepage Chat Widget (/)'
           })
         });
         const data = await res.json().catch(() => ({}));
-        if (res.ok && data.ok && data.reply) {
-          if (data.alertState) chatAlertState = data.alertState;
-          chatHistory.push({ role: 'assistant', content: data.reply });
-          const safeReply = data.reply.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br/>');
-          appendChatMsg('bot', safeReply, { actionLabel: 'Start This Request →', div: data.suggestedDiv || 'div1' });
-          return;
+        if (res.ok && data.ok) {
+          if (data.banned && chatInput) chatInput.disabled = true;
+          if (data.humanTakeover) {
+            setLiveSpecialistHeader(data.operatorName, true);
+            return;
+          }
+          if (data.reply) {
+            if (data.alertState) chatAlertState = data.alertState;
+            chatHistory.push({ role: 'assistant', content: data.reply });
+            const safeReply = data.reply.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br/>');
+            appendChatMsg('bot', safeReply, data.banned ? null : { actionLabel: 'Start This Request →', div: data.suggestedDiv || 'div1' });
+            return;
+          }
         }
       } catch {
         /* fallback to local helper */

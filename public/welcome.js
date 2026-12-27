@@ -223,6 +223,45 @@ document.addEventListener('DOMContentLoaded', () => {
   let lastSuggestedDiv = 'div1';
   let alertState = { generalAlertSent: false, contactAlertSent: false };
   const conversationHistory = [];
+  let welcomeLastStaffId = 0;
+  let welcomePollTimer = null;
+  let welcomeSessionId = '';
+  try {
+    welcomeSessionId = sessionStorage.getItem('tdt_chat_sid') || '';
+    if (!welcomeSessionId) {
+      const rnd = Array.from(crypto.getRandomValues(new Uint8Array(10))).map((b) => b.toString(16).padStart(2, '0')).join('');
+      welcomeSessionId = `chat_${rnd}`;
+      sessionStorage.setItem('tdt_chat_sid', welcomeSessionId);
+    }
+  } catch {
+    welcomeSessionId = `chat_${Date.now()}`;
+  }
+
+  function startWelcomeLivePoll() {
+    if (window.location.protocol === 'file:' || welcomePollTimer) return;
+    welcomePollTimer = setInterval(async () => {
+      if (document.hidden) return;
+      try {
+        const res = await fetch(`/api/chat/poll?sid=${encodeURIComponent(welcomeSessionId)}&after=${welcomeLastStaffId}`);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) return;
+        if (data.banned) {
+          clearInterval(welcomePollTimer);
+          if (botTextInput) botTextInput.disabled = true;
+          return;
+        }
+        if (data.mode === 'human') {
+          setFace('excited', `LIVE: ${(data.operator_name || '3DT TECH').toUpperCase()}`, 0);
+        }
+        (data.messages || []).forEach((m) => {
+          if (m.id > welcomeLastStaffId) welcomeLastStaffId = m.id;
+          playHappyChime();
+          const label = m.sender_type === 'system' ? `[LIVE] ${m.body}` : `${m.sender_name} (3DT Live): ${m.body}`;
+          appendMessage('bot', label, false);
+        });
+      } catch { /* ignore transient poll miss */ }
+    }, 4000);
+  }
 
   if (aiModeNote && window.location.protocol === 'file:') {
     aiModeNote.textContent = 'Local Preview Mode (Smart Local Brain) · Full Cloudflare Workers AI activates automatically once pushed live!';
@@ -348,6 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
     playTone(440, 0.05, 'sine', 0.03);
     appendMessage('user', clean);
     conversationHistory.push({ role: 'user', content: clean });
+    startWelcomeLivePoll();
 
     setFace('thinking', 'THINKING...', 0);
     if (botAskBtn) { botAskBtn.disabled = true; botAskBtn.textContent = '...'; }
@@ -361,20 +401,29 @@ document.addEventListener('DOMContentLoaded', () => {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            sessionId: welcomeSessionId,
             messages: conversationHistory,
             alertState,
             pageSource: 'TEK-BOT Welcome (/welcome)'
           })
         });
         const data = await res.json().catch(() => ({}));
-        if (res.ok && data.ok && data.reply) {
-          if (data.alertState) alertState = data.alertState;
-          result = {
-            reply: data.reply,
-            mood: data.mood || 'excited',
-            suggestedDiv: data.suggestedDiv || 'div1',
-            contactCaptured: Boolean(data.teamNotified && data.hasContact)
-          };
+        if (res.ok && data.ok) {
+          if (data.banned && botTextInput) botTextInput.disabled = true;
+          if (data.humanTakeover) {
+            setFace('excited', `LIVE: ${(data.operatorName || '3DT TECH').toUpperCase()}`, 0);
+            if (botAskBtn) { botAskBtn.disabled = false; botAskBtn.textContent = 'Send'; }
+            return;
+          }
+          if (data.reply) {
+            if (data.alertState) alertState = data.alertState;
+            result = {
+              reply: data.reply,
+              mood: data.mood || 'excited',
+              suggestedDiv: data.suggestedDiv || 'div1',
+              contactCaptured: Boolean(data.teamNotified && data.hasContact)
+            };
+          }
         }
       } catch {
         /* falls back cleanly to local brain */
