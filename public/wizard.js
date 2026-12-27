@@ -981,23 +981,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Reply pills toggle
+  // Reply pills toggle + optional phone when Email is chosen
   const replyPills = document.querySelectorAll('#wizReplyPills .reply-pill');
+  const wizPhoneInput = document.getElementById('wizPhone');
+  function syncWizPhoneReq() {
+    const chosen = wizardIntakeForm.querySelector('input[name="wiz_reply"]:checked')?.value || 'Phone Call';
+    if (wizPhoneInput) {
+      wizPhoneInput.required = chosen !== 'Email';
+      wizPhoneInput.placeholder = chosen === 'Email' ? '(Optional when Email selected)' : '(519) 555-0199';
+    }
+  }
   replyPills.forEach((pill) => {
     pill.addEventListener('click', () => {
       replyPills.forEach((p) => p.classList.remove('active'));
       pill.classList.add('active');
       pill.querySelector('input').checked = true;
+      syncWizPhoneReq();
     });
   });
+  syncWizPhoneReq();
 
-  // Photo picker feedback
+  // Photo picker feedback (validate size & count)
   if (wizPhotos && wizFileFeedback) {
     wizPhotos.addEventListener('change', () => {
       const files = Array.from(wizPhotos.files || []);
       if (!files.length) { wizFileFeedback.textContent = ''; return; }
       if (files.length > 4) { wizFileFeedback.textContent = 'Please select up to 4 photos.'; wizPhotos.value = ''; return; }
-      wizFileFeedback.textContent = `${files.length} photo(s) noted: ${files.map((f) => f.name).join(', ')}`;
+      const oversized = files.find((f) => f.size > 5 * 1024 * 1024);
+      if (oversized) { wizFileFeedback.textContent = `"${oversized.name}" exceeds the 5 MB limit.`; wizPhotos.value = ''; return; }
+      wizFileFeedback.textContent = `${files.length} photo(s) ready to upload: ${files.map((f) => f.name).join(', ')}`;
     });
   }
 
@@ -1017,10 +1029,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const email = document.getElementById('wizEmail').value.trim();
     const replyMethod = wizardIntakeForm.querySelector('input[name="wiz_reply"]:checked')?.value || 'Phone Call';
     const newsletterOptIn = Boolean(document.getElementById('wizNewsletterOptIn')?.checked);
-    const photoNames = wizPhotos && wizPhotos.files ? Array.from(wizPhotos.files).map((f) => f.name) : [];
+    const photoFiles = wizPhotos && wizPhotos.files ? Array.from(wizPhotos.files) : [];
 
-    if (!fullName || !phone || !email) {
-      showWizStatus('error', 'Please fill in your name, phone number, and email address so a specialist can reply.');
+    if (!fullName || !email || (replyMethod !== 'Email' && !phone)) {
+      showWizStatus(
+        'error',
+        replyMethod === 'Email'
+          ? 'Please fill in your name and email address so a specialist can reply.'
+          : 'Please fill in your name, phone number, and email address so a specialist can reply.'
+      );
       return;
     }
 
@@ -1031,26 +1048,25 @@ document.addEventListener('DOMContentLoaded', () => {
       div3: 'DIV.03 Hardware & PCB Lab'
     };
 
-    const payload = {
-      source: 'Smart Issue Wizard',
-      division: divisionMap[divKey] || 'DIV.03 Hardware & PCB Lab',
-      full_name: fullName,
-      city_area: city,
-      phone,
-      email,
-      reply_method: replyMethod,
-      custom_topic: `${state.brand} ${state.deviceName} — ${state.modelCode ? `${state.modelName} (${state.modelCode})` : state.modelName}`,
-      service_type: state.diagnosis?.serviceTag || state.deviceName,
-      digital_package: state.diagnosis?.serviceTag || '',
-      lab_track: state.diagnosis?.serviceTag || state.deviceName,
-      board_model: state.modelCode ? `${state.modelName} (${state.modelCode})` : state.modelName,
-      photo_names: photoNames,
-      newsletter_opt_in: newsletterOptIn,
-      details: buildFullReportText()
-    };
+    const formData = new FormData();
+    formData.append('source', 'Smart Issue Wizard');
+    formData.append('division', divisionMap[divKey] || 'DIV.03 Hardware & PCB Lab');
+    formData.append('full_name', fullName);
+    formData.append('city_area', city);
+    formData.append('phone', phone);
+    formData.append('email', email);
+    formData.append('reply_method', replyMethod);
+    formData.append('custom_topic', `${state.brand} ${state.deviceName} — ${state.modelCode ? `${state.modelName} (${state.modelCode})` : state.modelName}`);
+    formData.append('service_type', state.diagnosis?.serviceTag || state.deviceName);
+    formData.append('digital_package', state.diagnosis?.serviceTag || '');
+    formData.append('lab_track', state.diagnosis?.serviceTag || state.deviceName);
+    formData.append('board_model', state.modelCode ? `${state.modelName} (${state.modelCode})` : state.modelName);
+    formData.append('newsletter_opt_in', newsletterOptIn ? 'true' : 'false');
+    formData.append('details', buildFullReportText());
+    photoFiles.forEach((f) => formData.append('photos', f, f.name));
 
     wizSubmitBtn.disabled = true;
-    wizSubmitBtn.textContent = 'Sending Full Report...';
+    wizSubmitBtn.textContent = photoFiles.length ? 'Uploading Photos & Sending...' : 'Sending Full Report...';
 
     if (window.location.protocol === 'file:') {
       setTimeout(() => {
@@ -1064,18 +1080,19 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const res = await fetch('/api/intake', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: formData
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || 'Could not send right now.');
 
       const ticketNote = data.ticketId ? ` (Ticket <strong>${escHtml(data.ticketId)}</strong>)` : '';
+      const photoNote = data.photosUploaded ? ` &middot; ${Number(data.photosUploaded)} photo(s) uploaded` : '';
       showWizStatus(
         'success',
-        `<strong>Diagnostic Report Sent${ticketNote}!</strong> A Third Dimension Tek specialist will review your exact model &amp; symptoms and reply via <strong>${escHtml(replyMethod)}</strong> as soon as they're available.`
+        `<strong>Diagnostic Report Sent${ticketNote}${photoNote}!</strong> A Third Dimension Tek specialist will review your exact model &amp; symptoms and reply via <strong>${escHtml(replyMethod)}</strong> as soon as they're available.`
       );
       wizardIntakeForm.reset();
+      syncWizPhoneReq();
       if (wizFileFeedback) wizFileFeedback.textContent = '';
     } catch (err) {
       showWizStatus(

@@ -275,7 +275,7 @@ function answerAssistantQuestion(rawText) {
 
   if (/(price|cost|much|rate|quote|free|fee)/.test(q)) {
     return {
-      text: "We keep pricing transparent (typical CAD starting ranges, confirmed upfront before work begins):<br/>• <strong>Home &amp; Office Tech:</strong> Checkups $89–$119 (credited to approved installs), Wi-Fi/leak setups $129–$399, PoE drops from $175.<br/>• <strong>Web &amp; Social:</strong> Launch sites from $950, storefronts from $2,200, month-to-month Reels from $399/mo.<br/>• <strong>Repair Lab:</strong> Free photo pre-check ($0), standard board repairs typically $129–$199.",
+      text: "We keep pricing transparent (typical CAD starting ranges, confirmed upfront before work begins):<br/>• <strong>Home &amp; Office Tech:</strong> Checkups $89–$119 (credited to approved installs), Wi-Fi/leak setups $129–$399, PoE drops from $175.<br/>• <strong>Web &amp; Social:</strong> Launch sites from $950, Online Store &amp; Bold Socials from $2,200, month-to-month Reels from $399/mo, Custom Apps &amp; À La Carte by Custom Quote.<br/>• <strong>Repair Lab:</strong> Free photo pre-check ($0), console HDMI/USB-C ports &amp; standard board repairs typically $95–$199 CAD.",
       actionLabel: 'Request an Upfront Quote',
       div: 'div1'
     };
@@ -591,6 +591,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const chatInput = document.getElementById('chatInput');
   let chatInitialized = false;
 
+  function escHtml(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   function appendChatMsg(role, html, actionObj = null) {
     if (!chatMessages) return;
     const div = document.createElement('div');
@@ -604,8 +612,17 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.textContent = actionObj.actionLabel;
       btn.addEventListener('click', () => {
         if (chatDrawer) chatDrawer.setAttribute('hidden', '');
-        activateServiceTab(actionObj.div);
-        jumpToIntake(actionObj.div, { labTrack: actionObj.labTrack });
+        const userSummary = chatHistory
+          .filter((m) => m.role === 'user')
+          .map((m) => m.content)
+          .join(' | ')
+          .slice(0, 800);
+        if (actionObj.div && actionObj.div !== 'other') activateServiceTab(actionObj.div);
+        jumpToIntake(actionObj.div || 'div1', {
+          labTrack: actionObj.labTrack,
+          prefill: userSummary ? `From website chat: ${userSummary}` : '',
+          forcePrefill: Boolean(userSummary)
+        });
       });
       div.appendChild(document.createElement('br'));
       div.appendChild(btn);
@@ -613,6 +630,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     chatMessages.appendChild(div);
     chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  let typingBubbleEl = null;
+  function showTypingIndicator() {
+    if (!chatMessages || typingBubbleEl) return;
+    const div = document.createElement('div');
+    div.className = 'chat-msg chat-msg-bot chat-typing';
+    div.innerHTML = '<span class="typing-label">Thinking</span><span class="typing-dots"><span></span><span></span><span></span></span>';
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    typingBubbleEl = div;
+  }
+
+  function removeTypingIndicator() {
+    if (typingBubbleEl && typingBubbleEl.parentNode) {
+      typingBubbleEl.parentNode.removeChild(typingBubbleEl);
+    }
+    typingBubbleEl = null;
   }
 
   function openChat() {
@@ -648,6 +683,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function setLiveSpecialistHeader(operatorName, active) {
     const titleEl = document.getElementById('chatHeaderTitle');
     const subEl = document.getElementById('chatHeaderSub');
+    const chipsEl = document.getElementById('chatQuickChips');
+    if (chipsEl) chipsEl.toggleAttribute('hidden', Boolean(active));
     if (!titleEl || !subEl) return;
     if (active) {
       titleEl.textContent = `LIVE: ${operatorName || '3DT Specialist'}`;
@@ -699,6 +736,7 @@ document.addEventListener('DOMContentLoaded', () => {
     startLiveChatPolling();
 
     if (window.location.protocol !== 'file:') {
+      showTypingIndicator();
       try {
         const res = await fetch('/api/chat', {
           method: 'POST',
@@ -711,6 +749,7 @@ document.addEventListener('DOMContentLoaded', () => {
           })
         });
         const data = await res.json().catch(() => ({}));
+        removeTypingIndicator();
         if (res.ok && data.ok) {
           if (data.banned && chatInput) chatInput.disabled = true;
           if (data.humanTakeover) {
@@ -720,12 +759,13 @@ document.addEventListener('DOMContentLoaded', () => {
           if (data.reply) {
             if (data.alertState) chatAlertState = data.alertState;
             chatHistory.push({ role: 'assistant', content: data.reply });
-            const safeReply = data.reply.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br/>');
+            const safeReply = escHtml(data.reply).replace(/\n/g, '<br/>');
             appendChatMsg('bot', safeReply, data.banned ? null : { actionLabel: 'Start This Request →', div: data.suggestedDiv || 'div1' });
             return;
           }
         }
       } catch {
+        removeTypingIndicator();
         /* fallback to local helper */
       }
     }
@@ -770,13 +810,28 @@ document.addEventListener('DOMContentLoaded', () => {
   // PREFERRED REPLY PILLS, PHOTO CHECK & LIVE FORM SUBMISSION
   // ========================================================================
   const replyPills = document.querySelectorAll('.reply-pill');
+  const phoneInputEl = document.getElementById('phone');
+  const phoneLabelEl = document.querySelector('label[for="phone"]');
+  function syncPhoneRequirement() {
+    const chosen = document.querySelector('input[name="reply_method"]:checked')?.value || 'Phone Call';
+    const isEmail = chosen === 'Email';
+    if (phoneInputEl) {
+      phoneInputEl.required = !isEmail;
+      phoneInputEl.placeholder = isEmail ? '(Optional when Email selected)' : '(519) 555-0199';
+    }
+    if (phoneLabelEl) {
+      phoneLabelEl.textContent = isEmail ? 'Phone Number (Optional)' : 'Phone Number *';
+    }
+  }
   replyPills.forEach((pill) => {
     pill.addEventListener('click', () => {
       replyPills.forEach((p) => p.classList.remove('active'));
       pill.classList.add('active');
       pill.querySelector('input').checked = true;
+      syncPhoneRequirement();
     });
   });
+  syncPhoneRequirement();
 
   const photoInput = document.getElementById('pcbPhotos');
   const fileFeedback = document.getElementById('fileFeedback');
@@ -817,17 +872,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const phone = form.phone.value.trim();
       const email = form.email.value.trim();
       const details = form.details.value.trim();
+      const division = form.querySelector('input[name="division"]:checked')?.value || 'DIV.01 Field Systems';
+      const replyMethod = form.querySelector('input[name="reply_method"]:checked')?.value || 'Phone Call';
 
-      if (!fullName || !phone || !email || !details) {
-        showStatus('error', 'Please fill in your name, phone number, email address, and a quick note on what you need.');
+      if (!fullName || !email || !details || (replyMethod !== 'Email' && !phone)) {
+        showStatus(
+          'error',
+          replyMethod === 'Email'
+            ? 'Please fill in your name, email address, and a quick note on what you need.'
+            : 'Please fill in your name, phone number, email address, and a quick note on what you need.'
+        );
         return;
       }
 
-      const division = form.querySelector('input[name="division"]:checked')?.value || 'DIV.01 Field Systems';
-      const replyMethod = form.querySelector('input[name="reply_method"]:checked')?.value || 'Phone Call';
-      const photoNames = photoInput && photoInput.files
-        ? Array.from(photoInput.files).map((f) => f.name)
-        : [];
+      const photoFiles = photoInput && photoInput.files ? Array.from(photoInput.files) : [];
 
       let customTopic = '';
       if (division.includes('DIV.01') && form.service_type?.value === 'Other') {
@@ -840,33 +898,32 @@ document.addEventListener('DOMContentLoaded', () => {
         customTopic = document.getElementById('customTopicGeneral')?.value.trim() || '';
       }
 
-      const payload = {
-        division,
-        full_name: fullName,
-        city_area: form.city_area.value.trim(),
-        phone,
-        email,
-        reply_method: replyMethod,
-        details,
-        custom_topic: customTopic,
-        client_type: form.client_type?.value || '',
-        service_type: form.service_type?.value || '',
-        digital_package: form.digital_package?.value || '',
-        existing_url: form.existing_url?.value.trim() || '',
-        lab_track: form.lab_track?.value || '',
-        board_model: form.board_model?.value.trim() || '',
-        photo_names: photoNames,
-        newsletter_opt_in: Boolean(form.newsletter_opt_in?.checked)
-      };
+      const formData = new FormData();
+      formData.append('division', division);
+      formData.append('full_name', fullName);
+      formData.append('city_area', form.city_area.value.trim());
+      formData.append('phone', phone);
+      formData.append('email', email);
+      formData.append('reply_method', replyMethod);
+      formData.append('details', details);
+      formData.append('custom_topic', customTopic);
+      formData.append('client_type', form.client_type?.value || '');
+      formData.append('service_type', form.service_type?.value || '');
+      formData.append('digital_package', form.digital_package?.value || '');
+      formData.append('existing_url', form.existing_url?.value.trim() || '');
+      formData.append('lab_track', form.lab_track?.value || '');
+      formData.append('board_model', form.board_model?.value.trim() || '');
+      formData.append('newsletter_opt_in', form.newsletter_opt_in?.checked ? 'true' : 'false');
+      photoFiles.forEach((f) => formData.append('photos', f, f.name));
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending Request...';
+      submitBtn.textContent = photoFiles.length ? 'Uploading & Sending...' : 'Sending Request...';
 
       if (window.location.protocol === 'file:') {
         setTimeout(() => {
           showStatus(
             'success',
-            `<strong>Local Preview Mode:</strong> Validated request for <strong>${fullName}</strong> (Reply via: <strong>${replyMethod}</strong>). On your live Cloudflare Worker, this logs straight into Google Sheets &amp; Gmail.`
+            `<strong>Local Preview Mode:</strong> Validated request for <strong>${escHtml(fullName)}</strong> (Reply via: <strong>${escHtml(replyMethod)}</strong>). On your live Cloudflare Worker, this logs straight into Google Sheets &amp; Gmail.`
           );
           submitBtn.disabled = false;
           submitBtn.textContent = 'Send My Request';
@@ -877,8 +934,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const res = await fetch(SITE_CONFIG.apiEndpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: formData
         });
         const data = await res.json().catch(() => ({}));
 
@@ -886,18 +942,20 @@ document.addEventListener('DOMContentLoaded', () => {
           throw new Error(data.error || 'Unable to submit right now.');
         }
 
-        const ticketNote = data.ticketId ? ` (Ticket <strong>${data.ticketId}</strong>)` : '';
+        const ticketNote = data.ticketId ? ` (Ticket <strong>${escHtml(data.ticketId)}</strong>)` : '';
+        const photoNote = data.photosUploaded ? ` &middot; ${Number(data.photosUploaded)} photo(s) uploaded securely` : '';
         showStatus(
           'success',
-          `<strong>Request Logged${ticketNote}!</strong> A Third Dimension Tek specialist will review your note and reach out via <strong>${replyMethod}</strong> as soon as they're available.`
+          `<strong>Request Logged${ticketNote}${photoNote}!</strong> A Third Dimension Tek specialist will review your note and reach out via <strong>${escHtml(replyMethod)}</strong> as soon as they're available.`
         );
         form.reset();
         selectDivisionInForm('div1');
+        syncPhoneRequirement();
         if (fileFeedback) fileFeedback.textContent = '';
       } catch (err) {
         showStatus(
           'error',
-          `We couldn't reach the intake server automatically (${err.message}). Please email <a href="mailto:contact@thirddimensiontek.ca" style="color:#00D4FF;text-decoration:underline;">contact@thirddimensiontek.ca</a> directly.`
+          `We couldn't reach the intake server automatically (${escHtml(err.message)}). Please email <a href="mailto:contact@thirddimensiontek.ca" style="color:#00D4FF;text-decoration:underline;">contact@thirddimensiontek.ca</a> directly.`
         );
       } finally {
         submitBtn.disabled = false;

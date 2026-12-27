@@ -5,6 +5,12 @@
   "ai": {
     "binding": "AI"
   },
+  "r2_buckets": [
+    {
+      "binding": "PHOTOS",
+      "bucket_name": "3dt-intake-photos"
+    }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

@@ -59,7 +59,7 @@ function isAllowedOrigin(request) {
   return false;
 }
 
-const SYSTEM_PROMPT = `You are TEK-BOT, the warm, friendly, witty, plain-English helper for Third Dimension Tek (thirddimensiontek.ca / 3dtek.ca), based in London, Ontario, Canada.
+const SYSTEM_PROMPT = `You are TEK-BOT, the warm, friendly, witty, plain-English helper for Third Dimension Tek (thirddimensiontek.ca), based in London, Ontario, Canada.
 
 YOUR PERSONALITY:
 - Talk like a helpful, calm, cheerful human tech friend — zero intimidating jargon unless the user asks technical questions.
@@ -82,16 +82,17 @@ WHAT THIRD DIMENSION TEK DOES (INDEPENDENT & LOCAL IN LONDON, ON — NEVER A NAT
    - Done-for-you business websites, online storefronts, custom web apps, and full online setup (domain, email, Google Business Profile, booking, payments).
    - Built on blazing-fast Cloudflare Edge (zero WordPress plugin bloat), Ontario AODA-aware, 100% client ownership from Day 1, and month-to-month socials (no 12-month agency lock-in).
    - Bold, confident social media & short-form Reels creative studio designed to make brands stand out.
-   - Typical CAD starting ranges (+ HST): Business Website Launch from $950, Online Stores & Interactive Apps from $2,200, Month-to-Month Reels & Socials from $399/mo, plus custom milestone quotes & split-payment options.
+   - Typical CAD starting ranges (+ HST when applicable): Business Website Launch from $950, Online Store & Bold Socials from $2,200, Month-to-Month Reels & Socials from $399/mo, and Custom Apps & À La Carte priced by Custom Quote (plus milestone split-payment options).
 
 3. Appliance, Console & Board Repair Lab (DIV.03 — Hardware Repair Lab, local London drop-off & Canada-wide mail-in):
    - Primary focus: Practical micro-soldering & electronics repair — including game consoles (PS4, PS5, Xbox, Nintendo Switch HDMI & USB-C charging ports, loose power jacks), household & commercial appliances (washers, dryers, fridges, dishwashers, ovens), HVAC/AC & furnace control boards, pool & hot tub spa control boards, audio/AV amps, power supplies, and specialized circuit boards (blown capacitors, relays, sensors, burnt traces).
-   - Typical CAD ranges: Free Photo Pre-Check ($0 before shipping), console HDMI/USB-C ports & standard control board repairs typically $95-$199 CAD (bench check waived on approved repairs), complex multi-layer/industrial bench repairs $199-$299+ CAD — always quoted clearly before work starts, backed by a 90-Day Workmanship Warranty on soldering and replaced parts.
+   - Typical CAD ranges: Free Photo Pre-Check ($0 before shipping), console HDMI/USB-C ports & standard control board repairs typically $95-$199 CAD (bench check waived on approved repairs), complex multi-layer/industrial bench repairs $199-$299+ CAD — always quoted clearly before work starts, backed by a 90-Day Workmanship Warranty (covers our soldering workmanship and replaced parts; excludes physical/liquid damage or unrelated failures).
    - Canada-wide mail-in process & Pre-Check tips: Step 1 double-check basic outlet/breaker/fuse power (or test a known-good HDMI cable/TV) and submit sharp photos first (free pre-check before shipping), Step 2 receive RMA ticket # & static-safe packing guide (anti-static bag or plain paper, no loose Styrofoam peanuts), Step 3 bench repair, testing & ESD-safe tracked return. (For AC/HVAC/built-in appliances, customer or licensed tech handles safe removal/reinstall of the board.)
    - Background capability (only mention if the visitor specifically asks): We are also available for select custom PCB design consultation upon request, though our main focus is repairing consoles, ports, boards, and appliances.
    - Other everyday electronics (including phones/tablets) are reviewed case-by-case after seeing photos — encourage people to describe whatever broke even if it isn't listed!
 
 CONTACT & FOLLOW-UP:
+- Business hours: By Appointment & Callback-First — Mon–Sat (London, ON · Typical Reply Within 1 Business Day).
 - Direct business phone line (London, ON): (226) 884-8673 (callback-first voice menu by division).
 - Direct email: contact@thirddimensiontek.ca (or field@, studio@, lab@thirddimensiontek.ca).
 - Always frame dollar amounts as typical CAD starting ranges (exact quote confirmed upfront after reviewing details/photos).
@@ -131,7 +132,11 @@ export default {
       }
 
       const contentLength = Number(request.headers.get('Content-Length') || 0);
-      if (contentLength > 12288) {
+      const ct = (request.headers.get('Content-Type') || '').toLowerCase();
+      const maxLen = (url.pathname === '/api/intake' && ct.includes('multipart/form-data'))
+        ? 22 * 1024 * 1024
+        : 12288;
+      if (contentLength > maxLen) {
         return jsonResponse({ ok: false, error: 'Request payload too large.' }, 413);
       }
 
@@ -577,6 +582,29 @@ async function handleChat(request, env, ctx) {
   }
 }
 
+function detectImageSignature(bytes) {
+  if (!bytes || bytes.length < 12) return null;
+  // JPEG: FF D8 FF
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+    return { mime: 'image/jpeg', ext: 'jpg' };
+  }
+  // PNG: 89 50 4E 47 0D 0A 1A 0A
+  if (
+    bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 &&
+    bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a
+  ) {
+    return { mime: 'image/png', ext: 'png' };
+  }
+  // WebP: RIFF....WEBP
+  if (
+    bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+    bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+  ) {
+    return { mime: 'image/webp', ext: 'webp' };
+  }
+  return null;
+}
+
 async function handleIntake(request, env, ctx) {
   try {
     const ip = getClientIp(request);
@@ -590,7 +618,27 @@ async function handleIntake(request, env, ctx) {
       }, 429);
     }
 
-    const body = await request.json();
+    const ct = (request.headers.get('Content-Type') || '').toLowerCase();
+    let body = {};
+    const uploadedFiles = [];
+
+    if (ct.includes('multipart/form-data')) {
+      const fd = await request.formData();
+      for (const [k, v] of fd.entries()) {
+        if (k === 'photos' && typeof v === 'object' && typeof v.arrayBuffer === 'function') {
+          if (v.size > 0) uploadedFiles.push(v);
+        } else if (typeof v === 'string') {
+          body[k] = v;
+        }
+      }
+      body.newsletter_opt_in = body.newsletter_opt_in === 'true' || body.newsletter_opt_in === '1' || body.newsletter_opt_in === 'on';
+    } else {
+      body = await request.json();
+    }
+
+    if (uploadedFiles.length > 4) {
+      return jsonResponse({ ok: false, error: 'Maximum of 4 photos allowed per request.' }, 400);
+    }
 
     const fullName = String(body.full_name || '').trim().slice(0, 120);
     const phone = String(body.phone || '').trim().slice(0, 40);
@@ -600,8 +648,43 @@ async function handleIntake(request, env, ctx) {
     const replyMethod = String(body.reply_method || 'Phone Call').trim();
 
     const isPublicQa = body.source === 'Public Q&A Hub';
-    if (!fullName || !details || (!isPublicQa && (!phone || !email))) {
-      return jsonResponse({ ok: false, error: 'Missing required fields.' }, 400);
+    const phoneRequired = !isPublicQa && replyMethod !== 'Email';
+    if (!fullName || !details || (!isPublicQa && !email) || (phoneRequired && !phone)) {
+      return jsonResponse({
+        ok: false,
+        error: phoneRequired
+          ? 'Please include your name, phone number, email, and request details.'
+          : 'Please include your name, email address, and request details.'
+      }, 400);
+    }
+
+    // Validate & store uploaded photos in Cloudflare R2 (env.PHOTOS)
+    const uploadedPhotoKeys = [];
+    const allowedMimes = new Set(['image/jpeg', 'image/png', 'image/webp']);
+    const todayPrefix = new Date().toISOString().slice(0, 10);
+
+    for (const file of uploadedFiles) {
+      if (file.size > 5 * 1024 * 1024) {
+        return jsonResponse({ ok: false, error: `"${String(file.name || 'Photo').slice(0, 60)}" exceeds the 5 MB limit.` }, 400);
+      }
+      const buf = await file.arrayBuffer();
+      const sig = detectImageSignature(new Uint8Array(buf, 0, Math.min(16, buf.byteLength)));
+      if (!sig || (file.type && !allowedMimes.has(file.type.toLowerCase()) && file.type !== 'application/octet-stream')) {
+        return jsonResponse({ ok: false, error: 'Only valid JPEG, PNG, or WebP image files are accepted.' }, 400);
+      }
+      const safeKey = `intake/${todayPrefix}/${crypto.randomUUID()}.${sig.ext}`;
+      if (env.PHOTOS) {
+        await env.PHOTOS.put(safeKey, buf, {
+          httpMetadata: { contentType: sig.mime },
+          customMetadata: {
+            originalName: String(file.name || 'photo').slice(0, 120),
+            division: division.slice(0, 60)
+          }
+        });
+        uploadedPhotoKeys.push(safeKey);
+      } else {
+        uploadedPhotoKeys.push(`pending-r2:${String(file.name || 'photo').slice(0, 80)}`);
+      }
     }
 
     if (!env.APPS_SCRIPT_URL || !env.WEBHOOK_SECRET) {
@@ -619,13 +702,13 @@ async function handleIntake(request, env, ctx) {
     const lines = [
       `Name: ${fullName}`,
       body.city_area ? `Location: ${body.city_area}` : '',
-      `Phone: ${phone}`,
-      `Email: ${email}`,
+      phone ? `Phone: ${phone}` : 'Phone: (Not provided — Email reply requested)',
+      email ? `Email: ${email}` : '',
       division.includes('DIV.01') && body.client_type ? `Property: ${body.client_type} | Need: ${body.service_type}` : '',
       division.includes('DIV.02') && body.digital_package ? `Package: ${body.digital_package}${body.existing_url ? ' | Site/Social: ' + body.existing_url : ''}` : '',
       division.includes('DIV.03') && body.lab_track ? `Lab Track: ${body.lab_track}${body.board_model ? ' | Device/Model: ' + body.board_model : ''}` : '',
       customTopic ? `Custom / Other Issue: ${customTopic}` : '',
-      Array.isArray(body.photo_names) && body.photo_names.length ? `Photos Noted (follow up by email/SMS): ${body.photo_names.join(', ')}` : '',
+      uploadedPhotoKeys.length ? `Uploaded Photos (R2): ${uploadedPhotoKeys.join(', ')}` : (Array.isArray(body.photo_names) && body.photo_names.length ? `Photos Noted: ${body.photo_names.join(', ')}` : ''),
       body.newsletter_opt_in ? `CASL Newsletter Opt-In: YES (Express consent via thirddimensiontek.ca)` : `CASL Newsletter Opt-In: No`,
       '',
       `Details: ${details}`
@@ -689,8 +772,8 @@ async function handleIntake(request, env, ctx) {
       await forwardToOpsSuite(env, opsPayload);
     }
 
-    console.log(JSON.stringify({ event: 'intake_logged', division, ticketId: parsed.ticketId || null }));
-    return jsonResponse({ ok: true, ticketId: parsed.ticketId || null }, 200);
+    console.log(JSON.stringify({ event: 'intake_logged', division, ticketId: parsed.ticketId || null, photosUploaded: uploadedPhotoKeys.length }));
+    return jsonResponse({ ok: true, ticketId: parsed.ticketId || null, photosUploaded: uploadedPhotoKeys.length }, 200);
   } catch (err) {
     console.error(JSON.stringify({ event: 'intake_exception', message: String(err) }));
     return jsonResponse({ ok: false, error: 'Invalid request payload.' }, 400);
@@ -876,6 +959,12 @@ Return ONLY strict valid JSON (no markdown, no prose outside JSON):
 function jsonResponse(data, status) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { 'Content-Type': 'application/json' }
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Referrer-Policy': 'no-referrer'
+    }
   });
 }

@@ -147,7 +147,7 @@ function offlineSmartReply(rawText) {
     return {
       mood: 'excited',
       suggestedDiv: 'div3',
-      reply: "Yes — we repair appliances, HVAC/AC & pool/spa control boards, and specialized electronics! Tons of dead units just need a bad capacitor, relay, sensor, or board trace replaced (typically $129–$199 CAD) instead of a $500–$1,000 replacement. What's the appliance or board doing right now?"
+      reply: "Yes — we repair appliances, HVAC/AC & pool/spa control boards, and specialized electronics! Tons of dead units just need a bad capacitor, relay, sensor, or board trace replaced (typically $95–$199 CAD) instead of a $500–$1,000 replacement. What's the appliance or board doing right now?"
     };
   }
   if (/(phone|iphone|samsung|ipad|screen|battery)/.test(q)) {
@@ -161,7 +161,7 @@ function offlineSmartReply(rawText) {
     return {
       mood: 'wink',
       suggestedDiv: 'div1',
-      reply: "We keep pricing transparent (typical CAD starting ranges, confirmed upfront): Home & Office checkups $89–$119 (credited to approved installs), Wi-Fi/leak setups $129–$399; Websites from $950 & month-to-month Reels from $399/mo (100% yours Day 1); Board repairs start with a free $0 photo check and standard repairs typically run $129–$199!"
+      reply: "We keep pricing transparent (typical CAD starting ranges, confirmed upfront): Home & Office checkups $89–$119 (credited to approved installs), Wi-Fi/leak setups $129–$399; Websites from $950, Online Store & Bold Socials from $2,200, month-to-month Reels from $399/mo, Custom Apps by Custom Quote; Console & board repairs start with a free $0 photo check and standard repairs typically run $95–$199 CAD!"
     };
   }
   if (/(where|london|ontario|area|far|travel|hours|schedule|book)/.test(q)) {
@@ -561,8 +561,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         setFace('excited', 'SENT TO OUR TEAM!', 4000);
         playHappyChime();
+        const escH = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         hoStatus.className = 'form-status success';
-        hoStatus.innerHTML = `<strong>Ticket Logged${data.ticketId ? ' (' + data.ticketId + ')' : ''}!</strong> Our team now has our chat summary and will follow up via <strong>${reply_method}</strong> as soon as a specialist is available.`;
+        hoStatus.innerHTML = `<strong>Ticket Logged${data.ticketId ? ' (' + escH(data.ticketId) + ')' : ''}!</strong> Our team now has our chat summary and will follow up via <strong>${escH(reply_method)}</strong> as soon as a specialist is available.`;
         hoStatus.removeAttribute('hidden');
         handoffDrawer.reset();
       } catch (err) {
