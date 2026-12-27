@@ -42,23 +42,24 @@
 .pwa-brand-name {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.08rem;
+  font-size: 17px;
   letter-spacing: 0.02em;
 }
 .pwa-brand-sub {
-  font-size: 0.82rem;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
 .pwa-install-btn {
-  padding: 0.55rem 0.9rem;
+  padding: 8px 14px;
   border-radius: 10px;
   border: 2px solid var(--cyan);
   background: rgba(0, 212, 255, 0.14);
   color: #FFFFFF;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 14px;
+  white-space: nowrap;
   cursor: pointer;
 }
 .pwa-install-btn[hidden] { display: none; }
@@ -66,27 +67,28 @@
 .pwa-size-bar {
   max-width: 720px;
   margin: 0 auto;
-  padding: 0.5rem 1rem 0.75rem;
+  padding: 8px 16px 12px;
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 7px;
   flex-wrap: wrap;
 }
 .pwa-size-label {
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 14px;
   color: var(--text);
-  margin-right: 0.15rem;
+  margin-right: 2px;
 }
 .pwa-size-btn {
-  padding: 0.5rem 0.78rem;
+  padding: 7px 12px;
   border-radius: 10px;
   border: 1.5px solid var(--border-strong);
   background: var(--surface);
   color: var(--text);
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 0.86rem;
+  font-size: 13.5px;
+  white-space: nowrap;
   cursor: pointer;
 }
 .pwa-size-btn.active {
@@ -173,6 +175,8 @@
   display: grid;
   gap: 0.2rem;
   flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 .big-copy strong {
   font-family: var(--font-display);
@@ -337,14 +341,14 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.18rem;
-  padding: 0.65rem 0.25rem;
+  gap: 3px;
+  padding: 10px 4px;
   background: transparent;
   border: none;
   color: #CBD5E1;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 13.5px;
   cursor: pointer;
   text-decoration: none;
 }
@@ -356,6 +360,6 @@
   color: #6EE7B7;
 }
 .pwa-nav-ico {
-  font-size: 1.35rem;
+  font-size: 21px;
   line-height: 1;
 }

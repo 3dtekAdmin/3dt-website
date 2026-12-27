@@ -1250,10 +1250,55 @@ strong {
 /* ==========================================================================
    SITE-WIDE ACCESSIBILITY (A+ TEXT SIZE, HIGH CONTRAST & EASY READ BAR)
    ========================================================================== */
-html.tdt-text-lg { font-size: 118%; }
-html.tdt-text-xl { font-size: 136%; }
-html.tdt-text-lg body { font-size: 1.05rem; }
-html.tdt-text-xl body { font-size: 1.12rem; }
+html.tdt-text-lg { font-size: 112%; }
+html.tdt-text-xl { font-size: 124%; }
+html.tdt-text-lg body { font-size: 1.04rem; }
+html.tdt-text-xl body { font-size: 1.1rem; }
+
+/* Keep top navbar & floating controls rock-solid so Extra Large text never blows out the header */
+html.tdt-text-lg .site-header,
+html.tdt-text-xl .site-header {
+  font-size: 16px;
+}
+html.tdt-text-lg .site-header .nav-inner,
+html.tdt-text-xl .site-header .nav-inner {
+  gap: 0.75rem;
+}
+html.tdt-text-lg .site-header .brand-name,
+html.tdt-text-xl .site-header .brand-name {
+  font-size: 17px;
+  white-space: nowrap;
+}
+html.tdt-text-lg .site-header .brand-sub,
+html.tdt-text-xl .site-header .brand-sub {
+  font-size: 11px;
+}
+html.tdt-text-lg .site-header .nav-links,
+html.tdt-text-xl .site-header .nav-links {
+  gap: 14px;
+}
+html.tdt-text-lg .site-header .nav-links a,
+html.tdt-text-xl .site-header .nav-links a {
+  font-size: 14px;
+  white-space: nowrap;
+}
+html.tdt-text-lg .site-header .btn,
+html.tdt-text-xl .site-header .btn {
+  font-size: 13px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+/* Prevent long headings or cards from overflowing horizontally in Large/XL modes */
+html.tdt-text-lg h1, html.tdt-text-xl h1,
+html.tdt-text-lg h2, html.tdt-text-xl h2,
+html.tdt-text-lg h3, html.tdt-text-xl h3,
+html.tdt-text-lg p,  html.tdt-text-xl p {
+  overflow-wrap: break-word;
+}
+html.tdt-text-xl .hero-title {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+}
 
 html.tdt-hc {
   --bg: #000000;
