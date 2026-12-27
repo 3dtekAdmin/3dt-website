@@ -1,0 +1,361 @@
+/* ==========================================================================
+   Third Dimension Tek — Big-Button Accessible Web App (/app)
+   Designed for effortless readability, huge touch targets (64px+), and clarity
+   ========================================================================== */
+
+.app-body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 5.75rem; /* Space for sticky bottom nav */
+}
+
+/* Hide floating bottom-left a11y fab on /app since /app has its own full top bar */
+.app-body .a11y-dock {
+  display: none;
+}
+
+.pwa-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(13, 17, 23, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--border);
+}
+
+.pwa-header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0.85rem 1rem 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pwa-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.pwa-brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: 0.02em;
+}
+.pwa-brand-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.pwa-install-btn {
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  border: 2px solid var(--cyan);
+  background: rgba(0, 212, 255, 0.14);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.pwa-install-btn[hidden] { display: none; }
+
+.pwa-size-bar {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0.5rem 1rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.pwa-size-label {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--text);
+  margin-right: 0.15rem;
+}
+.pwa-size-btn {
+  padding: 0.5rem 0.78rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.pwa-size-btn.active {
+  background: var(--cyan);
+  color: #071018;
+  border-color: var(--cyan);
+}
+
+.pwa-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.15rem 1rem 1.5rem;
+}
+
+.pwa-view[hidden] { display: none; }
+
+.pwa-welcome-card {
+  margin-bottom: 1.15rem;
+}
+.pwa-welcome-card h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.35rem;
+}
+.pwa-welcome-card p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Giant Touch-Friendly Action Cards */
+.big-btn-stack {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.big-action-card {
+  width: 100%;
+  min-height: 82px;
+  padding: 1rem 1.15rem;
+  border-radius: 16px;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+.big-action-card:hover,
+.big-action-card:focus-visible {
+  transform: translateY(-2px);
+  outline: 3px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+.big-action-card.card-call {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(0, 212, 255, 0.16));
+  border-color: #10B981;
+}
+.big-action-card.card-chat {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.18), rgba(37, 99, 235, 0.15));
+  border-color: var(--cyan);
+}
+.big-action-card.card-wizard {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(0, 212, 255, 0.1));
+  border-color: #818CF8;
+}
+.big-action-card.card-request {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.1));
+  border-color: var(--amber);
+}
+.big-action-card.card-guides {
+  border-color: var(--border-strong);
+}
+
+.big-icon {
+  font-size: 2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.big-copy {
+  display: grid;
+  gap: 0.2rem;
+  flex: 1;
+}
+.big-copy strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: #FFFFFF;
+}
+.big-copy span {
+  font-size: 0.95rem;
+  color: #CBD5E1;
+}
+.big-arrow {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.pwa-info-box {
+  margin-top: 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+/* Chat & Request Views */
+.pwa-section-head {
+  margin-bottom: 1rem;
+}
+.pwa-section-head h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+.pwa-section-head p {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.pwa-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+.pwa-quick-chips[hidden] { display: none; }
+.pwa-chip {
+  padding: 0.65rem 0.95rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--cyan);
+  background: rgba(0, 212, 255, 0.1);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.pwa-chat-box {
+  min-height: 260px;
+  max-height: 48vh;
+  overflow-y: auto;
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  margin-bottom: 0.85rem;
+}
+
+.pwa-msg {
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.pwa-msg-bot {
+  background: #1C232E;
+  border: 1px solid var(--border-strong);
+  color: #F8FAFC;
+}
+.pwa-msg-user {
+  background: rgba(0, 212, 255, 0.16);
+  border: 1px solid var(--cyan);
+  color: #FFFFFF;
+}
+
+.pwa-chat-form {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.pwa-form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.15rem;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+}
+
+.pwa-field {
+  display: grid;
+  gap: 0.4rem;
+}
+.pwa-field label {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #FFFFFF;
+}
+
+.pwa-big-input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg);
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+}
+.pwa-big-input:focus {
+  outline: none;
+  border-color: var(--cyan);
+}
+
+.pwa-big-submit {
+  padding: 0.95rem 1.35rem;
+  border-radius: 12px;
+  border: none;
+  background: var(--cyan);
+  color: #071018;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.12rem;
+  cursor: pointer;
+}
+.pwa-big-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* Sticky Bottom Navigation Bar */
+.pwa-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  background: #0B0F17;
+  border-top: 2px solid var(--border-strong);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pwa-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  padding: 0.65rem 0.25rem;
+  background: transparent;
+  border: none;
+  color: #CBD5E1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+.pwa-nav-item.active {
+  color: var(--cyan);
+  background: rgba(0, 212, 255, 0.1);
+}
+.pwa-nav-call {
+  color: #6EE7B7;
+}
+.pwa-nav-ico {
+  font-size: 1.35rem;
+  line-height: 1;
+}

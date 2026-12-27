@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Quick Help App — Third Dimension Tek (London, ON)</title>
+  <meta name="description" content="Easy-to-use, large-button Quick Help web app for Third Dimension Tek in London, Ontario. Call, chat with TEK-BOT, run the Device Wizard, or send a quick request." />
+  <meta name="theme-color" content="#0D1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="3DT Help" />
+  <link rel="canonical" href="https://thirddimensiontek.ca/app" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./webapp.css" />
+  <script src="./a11y.js" defer></script>
+</head>
+<body class="app-body">
+
+  <!-- TOP APP HEADER -->
+  <header class="pwa-header">
+    <div class="pwa-header-inner">
+      <div class="pwa-brand">
+        <svg width="38" height="38" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M60 8 L105 34 L94 40.3 L60 20.7 L26 40.3 L15 34 Z" fill="#F8FAFC"/>
+          <path d="M60 27.5 L87.5 43.4 L78 48.9 L60 38.5 L42 48.9 L32.5 43.4 Z" fill="#F8FAFC"/>
+          <path d="M15 41.5 L26 47.8 L26 87 L56 104.3 L56 116 L15 92.3 Z" fill="#F8FAFC"/>
+          <path d="M32.5 51.6 L42 57.1 L42 78.2 L56 86.3 L56 97.3 L32.5 83.7 Z" fill="#F8FAFC"/>
+          <path d="M105 41.5 L105 92.3 L64 116 L64 104.3 L94 87 L94 47.8 Z" fill="#F8FAFC"/>
+          <path d="M87.5 51.6 L87.5 83.7 L64 97.3 L64 86.3 L78 78.2 L78 57.1 Z" fill="#F8FAFC"/>
+          <polygon points="60,46.5 71.7,53.25 71.7,66.75 60,73.5 48.3,66.75 48.3,53.25" fill="#00D4FF"/>
+        </svg>
+        <div>
+          <div class="pwa-brand-name">THIRD DIMENSION <span class="accent-cyan">TEK</span></div>
+          <div class="pwa-brand-sub">Quick Help App &middot; London, ON</div>
+        </div>
+      </div>
+
+      <button type="button" class="pwa-install-btn" id="pwaInstallBtn" hidden>+ Install App</button>
+    </div>
+
+    <!-- ALWAYS-VISIBLE EASY READ / TEXT SIZE BAR -->
+    <div class="pwa-size-bar" role="region" aria-label="Text size controls">
+      <span class="pwa-size-label">Text Size:</span>
+      <button type="button" class="pwa-size-btn" data-pwa-size="normal">Normal</button>
+      <button type="button" class="pwa-size-btn" data-pwa-size="lg">Large A+</button>
+      <button type="button" class="pwa-size-btn" data-pwa-size="xl">Extra Big A++</button>
+      <button type="button" class="pwa-size-btn" id="pwaHcToggle">High Contrast</button>
+    </div>
+  </header>
+
+  <main class="pwa-main">
+
+    <!-- ====================================================================
+         VIEW 1: HOME — GIANT, UNMISTAKABLE BIG-BUTTON MENU
+         ==================================================================== -->
+    <section class="pwa-view active" id="viewHome" aria-label="Quick Help Menu">
+      <div class="pwa-welcome-card">
+        <h1>How can we help you today?</h1>
+        <p>Tap any big button below — plain English, no tech jargon, local London, Ontario team.</p>
+      </div>
+
+      <div class="big-btn-stack">
+        <a href="tel:+12268848673" class="big-action-card card-call">
+          <span class="big-icon" aria-hidden="true">📞</span>
+          <span class="big-copy">
+            <strong>Call Us Now</strong>
+            <span>(226) 884-8673 &middot; Tap to call our London line</span>
+          </span>
+          <span class="big-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <button type="button" class="big-action-card card-chat" data-go-tab="chat">
+          <span class="big-icon" aria-hidden="true">💬</span>
+          <span class="big-copy">
+            <strong>Chat With TEK-BOT</strong>
+            <span>Ask a question in plain English &amp; get instant help</span>
+          </span>
+          <span class="big-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <a href="/wizard" class="big-action-card card-wizard">
+          <span class="big-icon" aria-hidden="true">🛠️</span>
+          <span class="big-copy">
+            <strong>Quick Device Wizard</strong>
+            <span>Tap what broke (Wi-Fi, PS5, Washer, Furnace &amp; more)</span>
+          </span>
+          <span class="big-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <button type="button" class="big-action-card card-request" data-go-tab="request">
+          <span class="big-icon" aria-hidden="true">📝</span>
+          <span class="big-copy">
+            <strong>Send a Quick Help Request</strong>
+            <span>3 easy boxes + optional photo &middot; We reply fast</span>
+          </span>
+          <span class="big-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <a href="/guides" class="big-action-card card-guides">
+          <span class="big-icon" aria-hidden="true">📖</span>
+          <span class="big-copy">
+            <strong>Simple Guides &amp; Public Q&amp;A</strong>
+            <span>Easy how-to tips &amp; what NOT to do</span>
+          </span>
+          <span class="big-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="pwa-info-box">
+        <strong>Hours:</strong> By Appointment &amp; Callback-First (Mon–Sat · Typical reply within 1 business day)<br />
+        <strong>Email:</strong> <a href="mailto:contact@thirddimensiontek.ca" style="color:var(--cyan);text-decoration:underline;">contact@thirddimensiontek.ca</a><br />
+        <div style="margin-top:0.65rem;display:flex;gap:0.85rem;flex-wrap:wrap;">
+          <a href="/" style="color:var(--cyan);text-decoration:underline;font-weight:600;">Open Full Website</a>
+          <a href="/privacy" style="color:var(--cyan);text-decoration:underline;">Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: LARGE-PRINT LIVE TEK-BOT CHAT
+         ==================================================================== -->
+    <section class="pwa-view" id="viewChat" aria-label="Chat with TEK-BOT" hidden>
+      <div class="pwa-section-head">
+        <h2>💬 Chat With TEK-BOT</h2>
+        <p>Type whatever is going wrong in plain English — or tap a quick topic below.</p>
+      </div>
+
+      <div class="pwa-quick-chips" id="pwaQuickChips">
+        <button type="button" class="pwa-chip" data-pwa-prompt="My home Wi-Fi keeps cutting out or is super slow.">Slow / Dead Wi-Fi</button>
+        <button type="button" class="pwa-chip" data-pwa-prompt="My PS4 or PS5 HDMI port is loose or has no picture.">PS4 / PS5 HDMI</button>
+        <button type="button" class="pwa-chip" data-pwa-prompt="My appliance or furnace control board stopped working.">Appliance / Board</button>
+        <button type="button" class="pwa-chip" data-pwa-prompt="I need a simple website for my business.">Business Website</button>
+      </div>
+
+      <div class="pwa-chat-box" id="pwaChatBox" aria-live="polite">
+        <div class="pwa-msg pwa-msg-bot">
+          <strong>TEK-BOT:</strong> Hi there! Tell me what's giving you trouble today — Wi-Fi, cameras, a game console, an appliance board, or a website — and I'll help point you in the right direction!
+        </div>
+      </div>
+
+      <form class="pwa-chat-form" id="pwaChatForm">
+        <input type="text" id="pwaChatInput" class="pwa-big-input" placeholder="Type your question here..." autocomplete="off" required />
+        <button type="submit" class="pwa-big-submit" id="pwaChatSendBtn">Send</button>
+      </form>
+
+      <div style="margin-top:0.75rem;text-align:center;">
+        <button type="button" class="btn btn-ghost btn-lg" id="pwaChatToReqBtn" style="width:100%;">
+          📝 Send This Chat to a Real 3DT Specialist &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: ULTRA-SIMPLE 3-FIELD HELP REQUEST FORM
+         ==================================================================== -->
+    <section class="pwa-view" id="viewRequest" aria-label="Send a Quick Help Request" hidden>
+      <div class="pwa-section-head">
+        <h2>📝 Send a Quick Help Request</h2>
+        <p>Just 3 simple boxes — a real person in London, Ontario will review it and follow up.</p>
+      </div>
+
+      <form class="pwa-form" id="pwaReqForm" novalidate>
+        <div class="hp-field" aria-hidden="true">
+          <label for="pwaHp">Leave blank</label>
+          <input type="text" id="pwaHp" name="website_hp" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="pwa-field">
+          <label for="pwaName">1. Your Name *</label>
+          <input type="text" id="pwaName" class="pwa-big-input" placeholder="e.g., Mary Smith" required />
+        </div>
+
+        <div class="pwa-field">
+          <label for="pwaContact">2. Your Phone Number or Email *</label>
+          <input type="text" id="pwaContact" class="pwa-big-input" placeholder="e.g., (519) 555-0199 or mary@example.ca" required />
+        </div>
+
+        <div class="pwa-field">
+          <label for="pwaDetails">3. What do you need help with? *</label>
+          <textarea id="pwaDetails" rows="4" class="pwa-big-input" placeholder="Plain English is great! Example: My living room Wi-Fi stopped working, or my washer won't start." required></textarea>
+        </div>
+
+        <div class="pwa-field">
+          <label for="pwaPhotos">Optional: Add a Photo (up to 4 photos)</label>
+          <input type="file" id="pwaPhotos" class="pwa-big-input" accept="image/jpeg,image/png,image/webp" multiple />
+          <div id="pwaPhotoFeedback" style="font-size:0.9rem;color:var(--cyan);"></div>
+        </div>
+
+        <div id="appTurnstile" data-tdt-turnstile="intake_home" style="margin:0.25rem 0;"></div>
+
+        <button type="submit" class="pwa-big-submit" id="pwaReqSubmitBtn" style="width:100%;">
+          Send My Request Now &rarr;
+        </button>
+
+        <div class="form-status" id="pwaReqStatus" role="status" aria-live="polite" hidden></div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- STICKY BOTTOM APP NAVIGATION BAR -->
+  <nav class="pwa-bottom-nav" aria-label="App Navigation">
+    <button type="button" class="pwa-nav-item active" data-go-tab="home">
+      <span class="pwa-nav-ico" aria-hidden="true">🏠</span>
+      <span>Home</span>
+    </button>
+    <button type="button" class="pwa-nav-item" data-go-tab="chat">
+      <span class="pwa-nav-ico" aria-hidden="true">💬</span>
+      <span>Chat</span>
+    </button>
+    <button type="button" class="pwa-nav-item" data-go-tab="request">
+      <span class="pwa-nav-ico" aria-hidden="true">📝</span>
+      <span>Request</span>
+    </button>
+    <a href="tel:+12268848673" class="pwa-nav-item pwa-nav-call">
+      <span class="pwa-nav-ico" aria-hidden="true">📞</span>
+      <span>Call</span>
+    </a>
+  </nav>
+
+  <script src="./turnstile-init.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTdtTurnstileLoad&render=explicit" async defer></script>
+  <script src="./webapp.js"></script>
+</body>
+</html>

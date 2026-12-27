@@ -1,0 +1,288 @@
+/**
+ * Third Dimension Tek — Big-Button Accessible Web App (/app) Controller
+ */
+document.addEventListener('DOMContentLoaded', () => {
+  const views = {
+    home: document.getElementById('viewHome'),
+    chat: document.getElementById('viewChat'),
+    request: document.getElementById('viewRequest')
+  };
+
+  function escHtml(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // ------------------------------------------------------------------------
+  // 1. TAB NAVIGATION
+  // ------------------------------------------------------------------------
+  function showTab(name) {
+    Object.entries(views).forEach(([k, el]) => {
+      if (!el) return;
+      el.toggleAttribute('hidden', k !== name);
+      el.classList.toggle('active', k === name);
+    });
+    document.querySelectorAll('.pwa-nav-item[data-go-tab]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.goTab === name);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('[data-go-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => showTab(btn.dataset.goTab));
+  });
+
+  // ------------------------------------------------------------------------
+  // 2. TOP BAR TEXT SIZE & HIGH CONTRAST SYNC
+  // ------------------------------------------------------------------------
+  function syncSizeButtons() {
+    const prefs = window.TDT_A11Y ? window.TDT_A11Y.get() : { size: 'normal', hc: false };
+    document.querySelectorAll('[data-pwa-size]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.pwaSize === prefs.size);
+    });
+    const hcBtn = document.getElementById('pwaHcToggle');
+    if (hcBtn) {
+      hcBtn.classList.toggle('active', prefs.hc);
+      hcBtn.textContent = prefs.hc ? 'High Contrast: ON' : 'High Contrast';
+    }
+  }
+
+  document.querySelectorAll('[data-pwa-size]').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (window.TDT_A11Y) window.TDT_A11Y.setSize(b.dataset.pwaSize);
+      syncSizeButtons();
+    });
+  });
+
+  const hcToggle = document.getElementById('pwaHcToggle');
+  if (hcToggle) {
+    hcToggle.addEventListener('click', () => {
+      if (!window.TDT_A11Y) return;
+      const cur = window.TDT_A11Y.get();
+      window.TDT_A11Y.setHighContrast(!cur.hc);
+      syncSizeButtons();
+    });
+  }
+  syncSizeButtons();
+
+  // ------------------------------------------------------------------------
+  // 3. INSTALL APP (PWA beforeinstallprompt)
+  // ------------------------------------------------------------------------
+  let deferredInstall = null;
+  const installBtn = document.getElementById('pwaInstallBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    if (installBtn) installBtn.removeAttribute('hidden');
+  });
+  if (installBtn) {
+    installBtn.addEventListener('click', async () => {
+      if (!deferredInstall) return;
+      deferredInstall.prompt();
+      await deferredInstall.userChoice.catch(() => {});
+      deferredInstall = null;
+      installBtn.setAttribute('hidden', '');
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 4. LARGE-PRINT LIVE TEK-BOT CHAT
+  // ------------------------------------------------------------------------
+  const chatBox = document.getElementById('pwaChatBox');
+  const chatForm = document.getElementById('pwaChatForm');
+  const chatInput = document.getElementById('pwaChatInput');
+  const chatSendBtn = document.getElementById('pwaChatSendBtn');
+  const quickChips = document.getElementById('pwaQuickChips');
+
+  const chatHistory = [];
+  let chatSessionId = `app_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  let lastStaffMsgId = 0;
+  let humanLive = false;
+
+  function appendChatMsg(role, sender, text) {
+    const div = document.createElement('div');
+    div.className = `pwa-msg ${role === 'user' ? 'pwa-msg-user' : 'pwa-msg-bot'}`;
+    const strong = document.createElement('strong');
+    strong.textContent = `${sender}: `;
+    div.appendChild(strong);
+    div.appendChild(document.createTextNode(text));
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+    return div;
+  }
+
+  async function sendChat(text) {
+    const clean = String(text || '').trim();
+    if (!clean) return;
+    appendChatMsg('user', 'You', clean);
+    chatHistory.push({ role: 'user', content: clean });
+
+    const typing = appendChatMsg('bot', 'TEK-BOT', 'Thinking...');
+    chatSendBtn.disabled = true;
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: chatHistory.slice(-8),
+          pageSource: 'Quick Help Web App (/app)',
+          sessionId: chatSessionId
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      typing.remove();
+
+      if (data.humanTakeover) {
+        humanLive = true;
+        if (quickChips) quickChips.setAttribute('hidden', '');
+        return;
+      }
+
+      const reply = data.reply || 'Thanks for your note! Tap "Send This Chat to a Real 3DT Specialist" below or call (226) 884-8673.';
+      appendChatMsg('bot', 'TEK-BOT', reply);
+      chatHistory.push({ role: 'assistant', content: reply });
+    } catch {
+      typing.remove();
+      appendChatMsg('bot', 'TEK-BOT', 'I had trouble connecting right now — please tap Call (226) 884-8673 or use the Quick Request tab!');
+    } finally {
+      chatSendBtn.disabled = false;
+    }
+  }
+
+  if (chatForm) {
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = chatInput.value.trim();
+      if (!val) return;
+      chatInput.value = '';
+      sendChat(val);
+    });
+  }
+
+  document.querySelectorAll('[data-pwa-prompt]').forEach((b) => {
+    b.addEventListener('click', () => sendChat(b.dataset.pwaPrompt));
+  });
+
+  // Poll for live human takeover messages
+  setInterval(async () => {
+    if (!chatHistory.length || views.chat.hasAttribute('hidden')) return;
+    try {
+      const res = await fetch(`/api/chat/poll?sid=${encodeURIComponent(chatSessionId)}&after=${lastStaffMsgId}`);
+      const data = await res.json().catch(() => ({}));
+      if (data.mode === 'human') {
+        humanLive = true;
+        if (quickChips) quickChips.setAttribute('hidden', '');
+      }
+      if (Array.isArray(data.messages)) {
+        data.messages.forEach((m) => {
+          if (m.id > lastStaffMsgId) {
+            lastStaffMsgId = m.id;
+            appendChatMsg('bot', m.sender_name || '3DT Specialist', m.body);
+          }
+        });
+      }
+    } catch { /* ignore poll errors */ }
+  }, 4000);
+
+  document.getElementById('pwaChatToReqBtn')?.addEventListener('click', () => {
+    const detailsEl = document.getElementById('pwaDetails');
+    if (detailsEl && chatHistory.length) {
+      detailsEl.value = chatHistory
+        .map((m) => `${m.role === 'user' ? 'Me' : 'TEK-BOT'}: ${m.content}`)
+        .join('\n');
+    }
+    showTab('request');
+  });
+
+  // ------------------------------------------------------------------------
+  // 5. ULTRA-SIMPLE 3-FIELD HELP REQUEST FORM
+  // ------------------------------------------------------------------------
+  const reqForm = document.getElementById('pwaReqForm');
+  const reqStatus = document.getElementById('pwaReqStatus');
+  const reqSubmitBtn = document.getElementById('pwaReqSubmitBtn');
+  const photoInput = document.getElementById('pwaPhotos');
+  const photoFeedback = document.getElementById('pwaPhotoFeedback');
+
+  if (photoInput && photoFeedback) {
+    photoInput.addEventListener('change', () => {
+      const files = Array.from(photoInput.files || []);
+      if (!files.length) { photoFeedback.textContent = ''; return; }
+      if (files.length > 4) { photoFeedback.textContent = 'Please select up to 4 photos.'; photoInput.value = ''; return; }
+      const big = files.find((f) => f.size > 5 * 1024 * 1024);
+      if (big) { photoFeedback.textContent = `"${big.name}" is larger than 5 MB.`; photoInput.value = ''; return; }
+      photoFeedback.textContent = `${files.length} photo(s) attached and ready!`;
+    });
+  }
+
+  function showReqStatus(type, html) {
+    reqStatus.className = `form-status ${type}`;
+    reqStatus.innerHTML = html;
+    reqStatus.removeAttribute('hidden');
+  }
+
+  if (reqForm) {
+    reqForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      reqStatus.setAttribute('hidden', '');
+
+      const hpVal = document.getElementById('pwaHp')?.value.trim() || '';
+      if (hpVal !== '') {
+        showReqStatus('success', 'Thank you — your request has been received.');
+        reqForm.reset();
+        return;
+      }
+
+      const fullName = document.getElementById('pwaName').value.trim();
+      const contact = document.getElementById('pwaContact').value.trim();
+      const details = document.getElementById('pwaDetails').value.trim();
+
+      if (!fullName || !contact || !details) {
+        showReqStatus('error', 'Please fill in your name, phone number or email, and what you need help with.');
+        return;
+      }
+
+      const looksEmail = contact.includes('@');
+      const formData = new FormData();
+      formData.append('source', 'Quick Help Web App');
+      formData.append('division', 'General / Other');
+      formData.append('full_name', fullName);
+      formData.append('phone', looksEmail ? '' : contact);
+      formData.append('email', looksEmail ? contact : 'callback-only@thirddimensiontek.ca');
+      formData.append('reply_method', looksEmail ? 'Email' : 'Phone Call');
+      formData.append('details', details);
+      formData.append('website_hp', hpVal);
+      const tsToken = window.TDT_TURNSTILE ? window.TDT_TURNSTILE.getToken('appTurnstile') : '';
+      if (tsToken) formData.append('cf-turnstile-response', tsToken);
+
+      const files = photoInput && photoInput.files ? Array.from(photoInput.files) : [];
+      files.forEach((f) => formData.append('photos', f, f.name));
+
+      reqSubmitBtn.disabled = true;
+      reqSubmitBtn.textContent = 'Sending Request...';
+
+      try {
+        const res = await fetch('/api/intake', { method: 'POST', body: formData });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Could not send right now.');
+
+        const ticketNote = data.ticketId ? ` (Ticket <strong>${escHtml(data.ticketId)}</strong>)` : '';
+        showReqStatus(
+          'success',
+          `<strong>Request Sent${ticketNote}!</strong> A real Third Dimension Tek specialist will follow up with you soon. Need urgent help? Call <strong>(226) 884-8673</strong>.`
+        );
+        reqForm.reset();
+        if (photoFeedback) photoFeedback.textContent = '';
+      } catch (err) {
+        showReqStatus('error', `Could not send automatically (${escHtml(err.message)}). Please call <strong>(226) 884-8673</strong> directly.`);
+      } finally {
+        if (window.TDT_TURNSTILE) window.TDT_TURNSTILE.reset('appTurnstile');
+        reqSubmitBtn.disabled = false;
+        reqSubmitBtn.textContent = 'Send My Request Now →';
+      }
+    });
+  }
+});

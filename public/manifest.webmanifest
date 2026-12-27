@@ -1,0 +1,19 @@
+{
+  "name": "Third Dimension Tek — Quick Help",
+  "short_name": "3DT Help",
+  "description": "Big-button, easy-to-use tech help app for London, Ontario: Wi-Fi, cameras, websites, and console/appliance/board repair.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0D1117",
+  "theme_color": "#0D1117",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
