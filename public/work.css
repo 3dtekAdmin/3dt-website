@@ -112,6 +112,23 @@
   white-space: nowrap;
 }
 
+.work-shot-link {
+  display: block;
+  overflow: hidden;
+  background: #0A0E14;
+}
+.work-shot-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  transition: transform 220ms ease;
+}
+.work-card:hover .work-shot-img {
+  transform: scale(1.03);
+}
+
 .work-preview-body {
   padding: 1.5rem 1.3rem 1.35rem;
   display: grid;
