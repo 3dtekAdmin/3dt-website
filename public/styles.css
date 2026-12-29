@@ -804,7 +804,7 @@ strong {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--text-muted);
-  margin: -0.5rem 0 1.25rem 0;
+  margin: 1rem 0 1.25rem 0;
 }
 
 .precheck-box {
