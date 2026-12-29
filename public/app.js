@@ -412,6 +412,11 @@ document.addEventListener('DOMContentLoaded', () => {
       block.toggleAttribute('hidden', key !== divKey);
     });
 
+    const studioSubmitBtn = document.getElementById('submitAndStudioBtn');
+    if (studioSubmitBtn) {
+      studioSubmitBtn.toggleAttribute('hidden', divKey !== 'div2');
+    }
+
     if (opts.pkg && divKey === 'div2') {
       const pkgSelect = document.getElementById('digitalPackage');
       if (pkgSelect) pkgSelect.value = opts.pkg;
@@ -849,6 +854,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('intakeForm');
   const statusBox = document.getElementById('formStatus');
   const submitBtn = document.getElementById('submitBtn');
+  const submitAndStudioBtn = document.getElementById('submitAndStudioBtn');
+  let goToStudioAfterSubmit = false;
+
+  if (submitAndStudioBtn && form) {
+    submitBtn.addEventListener('click', () => {
+      goToStudioAfterSubmit = false;
+    });
+    submitAndStudioBtn.addEventListener('click', () => {
+      goToStudioAfterSubmit = true;
+      if (typeof form.requestSubmit === 'function') {
+        form.requestSubmit();
+      } else {
+        submitBtn.click();
+      }
+    });
+  }
 
   function showStatus(type, htmlMessage) {
     statusBox.className = `form-status ${type}`;
@@ -920,6 +941,7 @@ document.addEventListener('DOMContentLoaded', () => {
       photoFiles.forEach((f) => formData.append('photos', f, f.name));
 
       submitBtn.disabled = true;
+      if (submitAndStudioBtn) submitAndStudioBtn.disabled = true;
       submitBtn.textContent = photoFiles.length ? 'Uploading & Sending...' : 'Sending Request...';
 
       if (window.location.protocol === 'file:') {
@@ -928,8 +950,14 @@ document.addEventListener('DOMContentLoaded', () => {
             'success',
             `<strong>Local Preview Mode:</strong> Validated request for <strong>${escHtml(fullName)}</strong> (Reply via: <strong>${escHtml(replyMethod)}</strong>). On your live Cloudflare Worker, this logs straight into Google Sheets &amp; Gmail.`
           );
+          const shouldRedirect = goToStudioAfterSubmit;
+          goToStudioAfterSubmit = false;
           submitBtn.disabled = false;
+          if (submitAndStudioBtn) submitAndStudioBtn.disabled = false;
           submitBtn.textContent = 'Send My Request';
+          if (shouldRedirect) {
+            window.location.href = 'https://studio.thirddimensiontek.ca';
+          }
         }, 300);
         return;
       }
@@ -945,17 +973,25 @@ document.addEventListener('DOMContentLoaded', () => {
           throw new Error(data.error || 'Unable to submit right now.');
         }
 
+        const shouldRedirect = goToStudioAfterSubmit;
+        goToStudioAfterSubmit = false;
         const ticketNote = data.ticketId ? ` (Ticket <strong>${escHtml(data.ticketId)}</strong>)` : '';
         const photoNote = data.photosUploaded ? ` &middot; ${Number(data.photosUploaded)} photo(s) uploaded securely` : '';
         showStatus(
           'success',
-          `<strong>Request Logged${ticketNote}${photoNote}!</strong> A Third Dimension Tek specialist will review your note and reach out via <strong>${escHtml(replyMethod)}</strong> as soon as they're available.`
+          `<strong>Request Logged${ticketNote}${photoNote}!</strong> ${shouldRedirect ? 'Opening Website Studio Preview...' : `A Third Dimension Tek specialist will review your note and reach out via <strong>${escHtml(replyMethod)}</strong> as soon as they're available.`}`
         );
         form.reset();
         selectDivisionInForm('div1');
         syncPhoneRequirement();
         if (fileFeedback) fileFeedback.textContent = '';
+        if (shouldRedirect) {
+          setTimeout(() => {
+            window.location.href = 'https://studio.thirddimensiontek.ca';
+          }, 400);
+        }
       } catch (err) {
+        goToStudioAfterSubmit = false;
         showStatus(
           'error',
           `We couldn't reach the intake server automatically (${escHtml(err.message)}). Please email <a href="mailto:contact@thirddimensiontek.ca" style="color:#00D4FF;text-decoration:underline;">contact@thirddimensiontek.ca</a> directly.`
@@ -963,6 +999,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } finally {
         if (window.TDT_TURNSTILE) window.TDT_TURNSTILE.reset('homeTurnstile');
         submitBtn.disabled = false;
+        if (submitAndStudioBtn) submitAndStudioBtn.disabled = false;
         submitBtn.textContent = 'Send My Request';
       }
     });
