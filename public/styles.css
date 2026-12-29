@@ -1239,9 +1239,12 @@ strong {
   .div-cta-stack { align-items: flex-start; }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 1080px) {
   .nav-links { display: none; }
   .mobile-menu-btn { display: flex; }
+}
+
+@media (max-width: 680px) {
   .trust-strip, .fix-columns, .form-row, .div-selector, .footer-grid { grid-template-columns: 1fr; }
   .hero-banner { padding: 2.5rem 0 3rem; }
   .guide-shell, .tab-panel, .intake-form { padding: 1.25rem; }
