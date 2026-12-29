@@ -222,6 +222,80 @@
   color: var(--text-muted);
 }
 
+/* Recent Work Photo Placeholder Gallery */
+.work-photos {
+  margin-bottom: 3rem;
+}
+.work-photos[hidden] { display: none; }
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.photo-slot-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 0.9rem;
+  display: grid;
+  gap: 0.48rem;
+  align-content: start;
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+.photo-slot-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--amber);
+}
+
+.photo-placeholder-frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  border: 1.5px dashed rgba(148, 163, 184, 0.42);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.015),
+      rgba(255, 255, 255, 0.015) 10px,
+      transparent 10px,
+      transparent 20px
+    ),
+    radial-gradient(circle at 30% 30%, rgba(245, 158, 11, 0.14), #0A0E14 72%);
+  display: grid;
+  place-items: center;
+}
+
+.photo-placeholder-ico {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(13, 17, 23, 0.88);
+  border: 1.5px solid rgba(245, 158, 11, 0.55);
+  color: var(--amber);
+  display: grid;
+  place-items: center;
+}
+
+.photo-div-tag {
+  justify-self: start;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+}
+.photo-div-tag.tag-cyan { color: var(--cyan); border-color: rgba(0, 212, 255, 0.45); background: rgba(0, 212, 255, 0.1); }
+.photo-div-tag.tag-indigo { color: #A5B4FC; border-color: rgba(99, 102, 241, 0.45); background: rgba(99, 102, 241, 0.12); }
+.photo-div-tag.tag-amber { color: #FDE68A; border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.1); }
+
+.photo-slot-card h4 { margin: 0; font-size: 1rem; }
+.photo-slot-card p { margin: 0; }
+
 /* YouTube-Ready Walkthrough Slots */
 .work-videos {
   margin-bottom: 2.75rem;
@@ -311,9 +385,11 @@
 
 @media (max-width: 900px) {
   .work-grid { grid-template-columns: 1fr; }
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .video-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
   .work-main { padding: 1.75rem 0 3rem; }
+  .photo-grid { grid-template-columns: 1fr; }
   .work-cta-banner { padding: 1.25rem; }
 }

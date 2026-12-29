@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Category filter pills
   const filterBtns = Array.from(document.querySelectorAll('[data-work-filter]'));
   const cards = Array.from(document.querySelectorAll('.work-card[data-work-cat]'));
+  const photosSection = document.getElementById('workPhotos');
   const videosSection = document.getElementById('videos');
   const workGrid = document.getElementById('workGrid');
 
@@ -37,13 +38,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (f === 'videos') {
         if (workGrid) workGrid.setAttribute('hidden', '');
+        if (photosSection) photosSection.setAttribute('hidden', '');
         if (videosSection) videosSection.removeAttribute('hidden');
+      } else if (f === 'photos') {
+        if (workGrid) workGrid.setAttribute('hidden', '');
+        if (videosSection) videosSection.setAttribute('hidden', '');
+        if (photosSection) photosSection.removeAttribute('hidden');
       } else {
         if (workGrid) workGrid.removeAttribute('hidden');
         cards.forEach((c) => {
           const show = f === 'all' || c.dataset.workCat === f;
           c.toggleAttribute('hidden', !show);
         });
+        if (photosSection) photosSection.toggleAttribute('hidden', f !== 'all');
         if (videosSection) videosSection.toggleAttribute('hidden', f !== 'all');
       }
     });
