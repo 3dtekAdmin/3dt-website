@@ -24,6 +24,7 @@
   <script src="./a11y.js" defer></script>
 </head>
 <body class="app-body">
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
   <!-- TOP APP HEADER -->
   <header class="pwa-header">
@@ -62,7 +63,7 @@
     <button type="button" class="pwa-ios-close" id="pwaIosClose" aria-label="Dismiss tip">&times;</button>
   </div>
 
-  <main class="pwa-main">
+  <main id="main-content" class="pwa-main">
 
     <!-- ====================================================================
          VIEW 1: HOME — GIANT, UNMISTAKABLE BIG-BUTTON MENU
@@ -153,6 +154,7 @@
         <div style="margin-top:0.65rem;display:flex;gap:0.85rem;flex-wrap:wrap;">
           <a href="/" style="color:var(--cyan);text-decoration:underline;font-weight:600;">Open Full Website</a>
           <a href="/privacy" style="color:var(--cyan);text-decoration:underline;">Privacy Policy</a>
+          <a href="/terms" style="color:var(--cyan);text-decoration:underline;">Terms of Service</a>
         </div>
       </div>
     </section>

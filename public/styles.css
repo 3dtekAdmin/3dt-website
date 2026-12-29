@@ -1035,7 +1035,7 @@ strong {
 .form-status.error { background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.45); color: #FECACA; }
 
 /* Footer */
-.site-footer { padding: 3rem 0 2rem; background: #080B10; }
+.site-footer { padding: 3rem 0 5.5rem; background: #080B10; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
 .footer-col { display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.88rem; color: var(--text-muted); }
 .footer-col a:hover { color: var(--cyan); }
@@ -1426,3 +1426,61 @@ html.tdt-hc {
   font-size: 0.92rem;
 }
 .a11y-app-link:hover { background: rgba(99, 102, 241, 0.38); }
+
+/* Keyboard-accessible Skip to Main Content Link */
+.skip-to-content {
+  position: fixed;
+  top: -100px;
+  left: 0.75rem;
+  z-index: 9999;
+  padding: 0.7rem 1.1rem;
+  border-radius: 10px;
+  background: var(--cyan);
+  color: #071018;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+  transition: top 140ms ease;
+}
+.skip-to-content:focus {
+  top: 0.75rem;
+  outline: 3px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+/* Mobile floating button compaction so Easy Read & Chat never cover card text */
+@media (max-width: 768px) {
+  .a11y-dock {
+    left: 0.65rem;
+    bottom: 0.65rem;
+  }
+  .a11y-fab {
+    padding: 0.42rem;
+    border-radius: 50%;
+    gap: 0;
+  }
+  .a11y-fab span:not(.a11y-fab-icon) {
+    display: none;
+  }
+  .a11y-fab-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 0.85rem;
+  }
+  .chat-launcher-wrap {
+    right: 0.65rem;
+    bottom: 0.65rem;
+  }
+  .chat-launcher {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.82rem;
+    gap: 0.45rem;
+  }
+  .chat-drawer {
+    right: 0.65rem;
+    bottom: 3.75rem;
+    width: calc(100vw - 1.3rem);
+  }
+}

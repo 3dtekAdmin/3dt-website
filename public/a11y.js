@@ -130,6 +130,10 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    const curYear = String(new Date().getFullYear());
+    document.querySelectorAll('#year, #wizYear, #guidesYear, .js-year').forEach((el) => {
+      el.textContent = curYear;
+    });
     mountToolbar();
     if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
