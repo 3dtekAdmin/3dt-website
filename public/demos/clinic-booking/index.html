@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Thames Valley Wellness Clinic — Massage, Physiotherapy &amp; Chiropractic in London, ON (Example Concept)</title>
+  <meta name="description" content="Example concept website for Thames Valley Wellness Clinic, a fictional wellness clinic in London, Ontario offering massage therapy, physiotherapy and chiropractic visits with easy online booking.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23E3EFEA'/%3E%3Cpath d='M24 38c0-12 4-20 14-24-1 12-6 20-14 24Z' fill='%230F766E'/%3E%3Cpath d='M24 38c0-9-3-15-11-18 1 9 4 15 11 18Z' fill='%237FB3A3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <div class="demo-banner">
+    <div class="wrap demo-banner-inner">
+      <p class="demo-banner-text"><span class="demo-dot" aria-hidden="true"></span>Example Concept by Third Dimension Tek — Want a site like this for your business?</p>
+      <p class="demo-banner-links">
+        <a href="/work">← Back to Showcase</a>
+        <a href="/#intake" class="demo-build">Build One Like This →</a>
+      </p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#main-content" class="brand" aria-label="Thames Valley Wellness Clinic, home">
+        <svg class="brand-mark" viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="22" fill="#E3EFEA"/>
+          <path d="M24 38c0-12 4-20 14-24-1 12-6 20-14 24Z" fill="#0F766E"/>
+          <path d="M24 38c0-9-3-15-11-18 1 9 4 15 11 18Z" fill="#7FB3A3"/>
+          <path d="M24 39V24" stroke="#0B4F4A" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M9 33c5-2 9-2 15 0s10 2 15 0" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Thames Valley</span>
+          <span class="brand-sub">Wellness Clinic</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#clinic">Our Clinic</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+15195550186" class="header-phone">(519) 555-0186</a>
+        <a href="#book" class="btn btn-primary header-cta">Book Appointment</a>
+        <button type="button" class="menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span class="menu-bar" aria-hidden="true"></span>
+          <span class="menu-bar" aria-hidden="true"></span>
+          <span class="menu-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" hidden>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#clinic">Our Clinic</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#book" class="mobile-cta">Book Appointment</a></li>
+        <li><a href="tel:+15195550186" class="mobile-phone">Call (519) 555-0186</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Massage · Physiotherapy · Chiropractic</p>
+          <h1 id="hero-title">Feel better, move easier, and make time for yourself.</h1>
+          <p class="hero-sub">A calm, welcoming clinic in Old South London with registered practitioners and easy online booking.</p>
+          <div class="hero-ctas">
+            <a href="#book" class="btn btn-primary btn-lg">Book an Appointment</a>
+            <a href="tel:+15195550186" class="btn btn-soft btn-lg">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1Z" fill="currentColor"/></svg>
+              Call (519) 555-0186
+            </a>
+          </div>
+          <ul class="trust-chips" aria-label="Clinic highlights">
+            <li>Local Ontario</li>
+            <li>Upfront CAD Pricing</li>
+            <li>Fast Reply</li>
+            <li>Direct Billing Available</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-arch" aria-hidden="true">
+            <svg viewBox="0 0 420 460" focusable="false">
+              <defs>
+                <linearGradient id="archBg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#D5E8E0"/>
+                  <stop offset="1" stop-color="#B7D6CA"/>
+                </linearGradient>
+                <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#3F9A8C"/>
+                  <stop offset="1" stop-color="#0F766E"/>
+                </linearGradient>
+              </defs>
+              <rect width="420" height="460" fill="url(#archBg)"/>
+              <circle cx="300" cy="110" r="64" fill="#F6E7C8" opacity=".9"/>
+              <!-- hills -->
+              <path d="M0 330c70-50 130-40 200-10s140 20 220-30v170H0Z" fill="#9CC6B7"/>
+              <path d="M0 380c90-40 170-20 240 0s120 10 180-20v100H0Z" fill="#7FB3A3"/>
+              <!-- river -->
+              <path d="M150 460c20-40 10-60 40-90s10-40 30-60" fill="none" stroke="#E8F3EF" stroke-width="18" stroke-linecap="round" opacity=".8"/>
+              <!-- plant left -->
+              <path d="M70 360c0-70 10-120 40-170" fill="none" stroke="#0B4F4A" stroke-width="5" stroke-linecap="round"/>
+              <path d="M104 206c-30-6-50-30-52-62 32 2 54 24 52 62Z" fill="url(#leafA)"/>
+              <path d="M96 250c30-10 46-36 44-68-30 6-48 32-44 68Z" fill="#5AA898"/>
+              <path d="M84 300c-28-2-48-22-52-52 30-2 52 18 52 52Z" fill="#2F8578"/>
+              <!-- stones -->
+              <ellipse cx="300" cy="372" rx="70" ry="26" fill="#6E8F86"/>
+              <ellipse cx="300" cy="330" rx="54" ry="22" fill="#8AA9A0"/>
+              <ellipse cx="300" cy="294" rx="38" ry="17" fill="#A9C4BB"/>
+              <ellipse cx="300" cy="266" rx="24" ry="12" fill="#DCEAE5"/>
+              <!-- small leaves -->
+              <path d="M330 200c20-30 50-36 70-30-6 30-34 46-70 30Z" fill="#0F766E" opacity=".8"/>
+            </svg>
+          </div>
+          <div class="hero-float hero-float-top">
+            <span class="float-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="#0F766E" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#0F766E" stroke-width="2" stroke-linecap="round"/><path d="M8 15l2.5 2.5L16 12" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span><strong>Evening appointments</strong><small>Until 8 PM on weekdays</small></span>
+          </div>
+          <div class="hero-float hero-float-bottom">
+            <span class="float-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z" fill="none" stroke="#0F766E" stroke-width="2" stroke-linejoin="round"/></svg>
+            </span>
+            <span><strong>New clients welcome</strong><small>Most weeks have openings</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head section-head-center">
+          <p class="eyebrow">Services &amp; Pricing</p>
+          <h2 id="services-title">Care that fits your routine</h2>
+          <p class="section-lead">Typical prices in CAD. We'll confirm the cost of your visit when you book, and provide receipts for insurance claims.</p>
+        </div>
+
+        <div class="svc-grid">
+          <article class="svc-card">
+            <div class="svc-top">
+              <span class="svc-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="34" height="34" focusable="false"><path d="M8 32c6-10 14-14 24-14 4 0 8 2 8 6s-4 6-8 6H8Z" fill="none" stroke="#0F766E" stroke-width="3" stroke-linejoin="round"/><path d="M14 24c2-6 6-10 12-12" stroke="#7FB3A3" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="33" cy="12" r="4" fill="#0F766E"/></svg>
+              </span>
+              <span class="svc-duration">60 min</span>
+            </div>
+            <h3>Massage Therapy</h3>
+            <p class="price">$115 <span>CAD</span></p>
+            <p class="svc-desc">Relaxing or focused massage with a Registered Massage Therapist.</p>
+            <ul class="ticks">
+              <li>Swedish, deep tissue or relaxation</li>
+              <li>Pressure tailored to your comfort</li>
+              <li>30, 60 and 90 minute visits</li>
+            </ul>
+            <a href="#book" class="btn btn-soft btn-block" data-service="Massage Therapy">Book Massage</a>
+          </article>
+
+          <article class="svc-card svc-card-featured">
+            <div class="svc-top">
+              <span class="svc-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="34" height="34" focusable="false"><circle cx="27" cy="9" r="4.5" fill="#0F766E"/><path d="M25 16l-5 10 8 5 2 11M20 26l-8 4M28 31l8-3" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 40h26" stroke="#7FB3A3" stroke-width="3" stroke-linecap="round"/></svg>
+              </span>
+              <span class="svc-duration">45–60 min</span>
+            </div>
+            <h3>Physiotherapy</h3>
+            <p class="price">From $95 <span>CAD</span></p>
+            <p class="svc-desc">Movement assessments and exercise plans with a registered physiotherapist.</p>
+            <ul class="ticks">
+              <li>Initial assessment from $120 CAD</li>
+              <li>Follow-up visits from $95 CAD</li>
+              <li>Personal home exercise program</li>
+            </ul>
+            <a href="#book" class="btn btn-primary btn-block" data-service="Physiotherapy">Book Physiotherapy</a>
+          </article>
+
+          <article class="svc-card">
+            <div class="svc-top">
+              <span class="svc-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="34" height="34" focusable="false"><path d="M24 6v36" stroke="#7FB3A3" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="#0F766E" stroke-width="3"><rect x="15" y="9" width="18" height="7" rx="3"/><rect x="13" y="20" width="22" height="7" rx="3"/><rect x="15" y="31" width="18" height="7" rx="3"/></g></svg>
+              </span>
+              <span class="svc-duration">30 min</span>
+            </div>
+            <h3>Chiropractic Care</h3>
+            <p class="price">From $75 <span>CAD</span></p>
+            <p class="svc-desc">Gentle hands-on care and mobility guidance from a registered chiropractor.</p>
+            <ul class="ticks">
+              <li>Initial visit from $110 CAD</li>
+              <li>Follow-up visits from $75 CAD</li>
+              <li>Posture and mobility tips</li>
+            </ul>
+            <a href="#book" class="btn btn-soft btn-block" data-service="Chiropractic Care">Book Chiropractic</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="wrap how-inner">
+        <div class="section-head">
+          <p class="eyebrow">How It Works</p>
+          <h2 id="how-title">Booking your visit is simple</h2>
+          <p class="section-lead">From your first request to your appointment, we keep things clear and easy.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <h3>Request a Time</h3>
+              <p>Choose your service and preferred day using the booking form, or give us a call.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <h3>Confirm Upfront</h3>
+              <p>We confirm your appointment time, practitioner and CAD price before your visit.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <h3>Visit &amp; Feel Your Best</h3>
+              <p>Arrive a few minutes early, settle in, and leave with a receipt for your records.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CLINIC HIGHLIGHTS -->
+    <section class="section clinic" id="clinic" aria-labelledby="clinic-title">
+      <div class="wrap">
+        <div class="section-head section-head-center">
+          <p class="eyebrow">Our Clinic</p>
+          <h2 id="clinic-title">A calm space designed around you</h2>
+          <p class="section-lead">A look at what makes a visit to Thames Valley feel easy.</p>
+        </div>
+        <div class="clinic-grid">
+          <article class="clinic-card clinic-card-wide">
+            <div class="clinic-art art-room" aria-hidden="true">
+              <svg viewBox="0 0 520 240" focusable="false">
+                <rect width="520" height="240" fill="#E6F0EC"/>
+                <rect x="0" y="190" width="520" height="50" fill="#D3C3AE"/>
+                <rect x="330" y="30" width="130" height="110" rx="8" fill="#FDFBF6" stroke="#C9D9D2" stroke-width="3"/>
+                <path d="M395 30v110M330 85h130" stroke="#C9D9D2" stroke-width="3"/>
+                <circle cx="425" cy="58" r="14" fill="#F6E7C8"/>
+                <!-- table -->
+                <rect x="90" y="128" width="230" height="26" rx="13" fill="#0F766E"/>
+                <rect x="80" y="120" width="40" height="22" rx="11" fill="#3F9A8C"/>
+                <path d="M120 154v36M290 154v36" stroke="#8A7560" stroke-width="8" stroke-linecap="round"/>
+                <rect x="150" y="112" width="70" height="18" rx="9" fill="#FDFBF6"/>
+                <!-- plant -->
+                <rect x="40" y="160" width="34" height="32" rx="5" fill="#C98B62"/>
+                <path d="M57 160c0-30 4-46 16-62M57 160c-2-24-10-36-24-46M57 160c6-18 18-26 32-30" stroke="#0B4F4A" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <ellipse cx="76" cy="94" rx="10" ry="18" transform="rotate(25 76 94)" fill="#3F9A8C"/>
+                <ellipse cx="30" cy="110" rx="10" ry="18" transform="rotate(-30 30 110)" fill="#7FB3A3"/>
+                <!-- candle shelf -->
+                <rect x="360" y="160" width="110" height="8" rx="4" fill="#8A7560"/>
+                <rect x="376" y="136" width="16" height="24" rx="3" fill="#F6E7C8"/>
+                <rect x="404" y="128" width="16" height="32" rx="3" fill="#EAD9BC"/>
+                <path d="M384 128c-3-5 3-7 0-12M412 120c-3-5 3-7 0-12" stroke="#C98B62" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="clinic-body">
+              <h3>Private, peaceful treatment rooms</h3>
+              <p>Soft lighting, warm blankets and quiet rooms so you can fully relax during your visit.</p>
+            </div>
+          </article>
+
+          <article class="clinic-card">
+            <div class="clinic-art art-team" aria-hidden="true">
+              <svg viewBox="0 0 260 200" focusable="false">
+                <rect width="260" height="200" fill="#F3EDE3"/>
+                <circle cx="130" cy="100" r="70" fill="#DCEAE5"/>
+                <circle cx="80" cy="86" r="22" fill="#C98B62"/>
+                <path d="M44 170c2-34 18-52 36-52s34 18 36 52Z" fill="#0F766E"/>
+                <circle cx="180" cy="86" r="22" fill="#8A5A3C"/>
+                <path d="M144 170c2-34 18-52 36-52s34 18 36 52Z" fill="#3F9A8C"/>
+                <circle cx="130" cy="76" r="24" fill="#E0B08A"/>
+                <path d="M90 172c2-38 20-58 40-58s38 20 40 58Z" fill="#0B4F4A"/>
+              </svg>
+            </div>
+            <div class="clinic-body">
+              <h3>Registered practitioners</h3>
+              <p>Our team is registered with their Ontario colleges and happy to answer questions.</p>
+            </div>
+          </article>
+
+          <article class="clinic-card">
+            <div class="clinic-art art-access" aria-hidden="true">
+              <svg viewBox="0 0 260 200" focusable="false">
+                <rect width="260" height="200" fill="#E3EFEA"/>
+                <rect x="40" y="120" width="180" height="14" rx="4" fill="#9CB5AC"/>
+                <path d="M40 134v40M220 134v40" stroke="#9CB5AC" stroke-width="8"/>
+                <circle cx="130" cy="62" r="18" fill="#0F766E"/>
+                <path d="M130 82v30h34" stroke="#0F766E" stroke-width="8" stroke-linecap="round" fill="none"/>
+                <circle cx="128" cy="104" r="26" fill="none" stroke="#3F9A8C" stroke-width="6"/>
+                <path d="M164 112l14 8" stroke="#0F766E" stroke-width="6" stroke-linecap="round"/>
+                <rect x="196" y="40" width="34" height="44" rx="4" fill="#FDFBF6" stroke="#9CB5AC" stroke-width="3"/>
+                <path d="M213 74V52m0 0-7 7m7-7 7 7" stroke="#0F766E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="clinic-body">
+              <h3>Easy to get to</h3>
+              <p>Step-free entrance, accessible washroom and free parking behind the building.</p>
+            </div>
+          </article>
+
+          <article class="clinic-card clinic-card-wide clinic-card-row">
+            <div class="clinic-art art-billing" aria-hidden="true">
+              <svg viewBox="0 0 520 240" focusable="false">
+                <rect width="520" height="240" fill="#F3EDE3"/>
+                <rect x="150" y="36" width="150" height="180" rx="10" fill="#FDFBF6" stroke="#D8CBB8" stroke-width="3"/>
+                <path d="M176 76h98M176 100h98M176 124h70M176 148h84" stroke="#B7C9C2" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="262" cy="180" r="18" fill="#DCEAE5"/>
+                <path d="M254 180l6 6 11-12" stroke="#0F766E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="320" y="80" width="80" height="120" rx="12" fill="#0F766E"/>
+                <rect x="330" y="96" width="60" height="70" rx="4" fill="#DCEAE5"/>
+                <circle cx="360" cy="184" r="6" fill="#DCEAE5"/>
+              </svg>
+            </div>
+            <div class="clinic-body">
+              <h3>Direct billing &amp; easy receipts</h3>
+              <p>We can bill many extended health plans directly, and every visit comes with a detailed receipt for your claim.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-inner">
+        <div class="faq-intro">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Questions before your visit</h2>
+          <p class="section-lead">Here are answers to the questions new clients ask most.</p>
+          <div class="faq-hours">
+            <h3>Clinic hours</h3>
+            <dl>
+              <div><dt>Mon – Thu</dt><dd>8 AM – 8 PM</dd></div>
+              <div><dt>Friday</dt><dd>8 AM – 6 PM</dd></div>
+              <div><dt>Saturday</dt><dd>9 AM – 3 PM</dd></div>
+              <div><dt>Sunday</dt><dd>Closed</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do I need a doctor's referral?</summary>
+            <p>No referral is needed to book massage therapy, physiotherapy or chiropractic visits. If you have paperwork from another provider, feel free to bring it along.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you bill insurance directly?</summary>
+            <p>We offer direct billing for many extended health benefit plans. If your plan isn't set up for direct billing, we'll give you a detailed receipt to submit yourself.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What should I bring to my first visit?</summary>
+            <p>Bring your health card, insurance details and a list of any questions. Comfortable clothing is helpful for physiotherapy and chiropractic visits.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is your cancellation policy?</summary>
+            <p>Please give us at least 24 hours' notice if you need to cancel or reschedule, so we can offer the time to another client.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING FORM -->
+    <section class="section book" id="book" aria-labelledby="book-title">
+      <div class="wrap">
+        <div class="book-panel">
+          <div class="book-copy">
+            <p class="eyebrow">Book Online</p>
+            <h2 id="book-title">Request an appointment</h2>
+            <p>Share a few details and we'll reply to confirm your time, practitioner and price in CAD.</p>
+            <ul class="book-points">
+              <li>Replies within one business day</li>
+              <li>Upfront CAD pricing before your visit</li>
+              <li>Evening and Saturday appointments</li>
+            </ul>
+            <div class="book-contact">
+              <p><strong>Thames Valley Wellness Clinic</strong></p>
+              <p>540 Wortley Road, London, ON</p>
+              <p><a href="tel:+15195550186">(519) 555-0186</a></p>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <form id="bookForm" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="cName">Full name <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="cName" name="name" autocomplete="name" required aria-describedby="cNameErr">
+                  <p class="field-error" id="cNameErr"></p>
+                </div>
+                <div class="field">
+                  <label for="cEmail">Email <span class="req" aria-hidden="true">*</span></label>
+                  <input type="email" id="cEmail" name="email" autocomplete="email" required aria-describedby="cEmailErr">
+                  <p class="field-error" id="cEmailErr"></p>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="cPhone">Phone <span class="optional">(optional)</span></label>
+                  <input type="tel" id="cPhone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="cPhoneErr">
+                  <p class="field-error" id="cPhoneErr"></p>
+                </div>
+                <div class="field">
+                  <label for="cService">Service <span class="req" aria-hidden="true">*</span></label>
+                  <select id="cService" name="service" required aria-describedby="cServiceErr">
+                    <option value="">Choose a service…</option>
+                    <option>Massage Therapy</option>
+                    <option>Physiotherapy</option>
+                    <option>Chiropractic Care</option>
+                    <option>Not sure yet</option>
+                  </select>
+                  <p class="field-error" id="cServiceErr"></p>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="cDate">Preferred date <span class="req" aria-hidden="true">*</span></label>
+                  <input type="date" id="cDate" name="date" required aria-describedby="cDateErr">
+                  <p class="field-error" id="cDateErr"></p>
+                </div>
+                <div class="field">
+                  <label for="cTime">Preferred time</label>
+                  <select id="cTime" name="time">
+                    <option>Any time</option>
+                    <option>Morning</option>
+                    <option>Afternoon</option>
+                    <option>Evening</option>
+                  </select>
+                </div>
+              </div>
+              <fieldset class="field field-radio">
+                <legend>Have you visited us before?</legend>
+                <div class="radio-row">
+                  <label class="radio-pill"><input type="radio" name="client" value="New client" checked> New client</label>
+                  <label class="radio-pill"><input type="radio" name="client" value="Returning client"> Returning client</label>
+                </div>
+              </fieldset>
+              <div class="field">
+                <label for="cNotes">Anything you'd like us to know? <span class="optional">(optional)</span></label>
+                <textarea id="cNotes" name="notes" rows="3" placeholder="e.g. I prefer morning appointments."></textarea>
+              </div>
+              <p class="form-status" id="formStatus" role="alert"></p>
+              <button type="submit" class="btn btn-primary btn-lg btn-block">Request Appointment</button>
+              <p class="form-note">Demo form: nothing is sent or stored.</p>
+            </form>
+
+            <div class="form-success" id="formSuccess" role="status" tabindex="-1" hidden>
+              <div class="success-icon" aria-hidden="true">
+                <svg viewBox="0 0 56 56" width="56" height="56" focusable="false"><circle cx="28" cy="28" r="26" fill="#DCEAE5"/><path d="M17 29l8 8 15-17" fill="none" stroke="#0F766E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3>Thanks, <span id="successName"></span>! Your appointment request is ready.</h3>
+              <p>This is a live interactive concept demo, so your request was <strong>not</strong> sent anywhere. On a real site, this form would deliver the details straight to the clinic.</p>
+              <dl class="success-summary">
+                <div><dt>Service</dt><dd id="successService"></dd></div>
+                <div><dt>Preferred</dt><dd id="successWhen"></dd></div>
+              </dl>
+              <p class="success-cta">Want a site like this for your business? <a href="/#intake">Build One Like This →</a></p>
+              <button type="button" class="btn btn-soft" id="formReset">Send another demo request</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">Thames Valley Wellness Clinic</p>
+        <p>540 Wortley Road, London, ON · <a href="tel:+15195550186">(519) 555-0186</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/work">Showcase</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+    <div class="wrap footer-note">
+      <p>Fictional example concept built by Third Dimension Tek (thirddimensiontek.ca) · London, ON</p>
+    </div>
+  </footer>
+</body>
+</html>

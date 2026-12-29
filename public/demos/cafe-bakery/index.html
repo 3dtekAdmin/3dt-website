@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Forest City Roasters &amp; Bakery — Coffee, Fresh Baking &amp; Catering in London, ON (Example Concept)</title>
+  <meta name="description" content="Example concept website for Forest City Roasters &amp; Bakery, a fictional neighbourhood cafe and bakery in London, Ontario. Pre-order pastries, book catering and plan your visit.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%233B2417'/%3E%3Cpath d='M14 20h17v8a8 8 0 0 1-8 8h-1a8 8 0 0 1-8-8Z' fill='%23FBF3E7'/%3E%3Cpath d='M31 22h3a4 4 0 0 1 0 8h-3' fill='none' stroke='%23FBF3E7' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <div class="demo-banner">
+    <div class="wrap demo-banner-inner">
+      <p class="demo-banner-text"><span class="demo-dot" aria-hidden="true"></span>Example Concept by Third Dimension Tek — Want a site like this for your business?</p>
+      <p class="demo-banner-links">
+        <a href="/work">← Back to Showcase</a>
+        <a href="/#intake" class="demo-build">Build One Like This →</a>
+      </p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#main-content" class="brand" aria-label="Forest City Roasters &amp; Bakery, home">
+        <svg class="brand-mark" viewBox="0 0 56 56" width="50" height="50" aria-hidden="true" focusable="false">
+          <circle cx="28" cy="28" r="26" fill="#3B2417"/>
+          <circle cx="28" cy="28" r="22" fill="none" stroke="#E8A33D" stroke-width="1.5" stroke-dasharray="2 3"/>
+          <path d="M15 24h21v9a10 10 0 0 1-10 10h-1A10 10 0 0 1 15 33Z" fill="#FBF3E7"/>
+          <path d="M36 27h3.5a4.5 4.5 0 0 1 0 9H36" fill="none" stroke="#FBF3E7" stroke-width="2.5"/>
+          <path d="M21 19c-2-3 2-4 0-7M27 19c-2-3 2-4 0-7" fill="none" stroke="#E8A33D" stroke-width="2" stroke-linecap="round"/>
+          <path d="M17 46h22" stroke="#C2541E" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Forest City</span>
+          <span class="brand-sub">Roasters &amp; Bakery</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#menu">Menu &amp; Orders</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#favourites">Favourites</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#order" class="btn btn-primary header-cta">Pre-Order Now</a>
+        <button type="button" class="menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span class="menu-bar" aria-hidden="true"></span>
+          <span class="menu-bar" aria-hidden="true"></span>
+          <span class="menu-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" hidden>
+      <ul>
+        <li><a href="#menu">Menu &amp; Orders</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#favourites">Favourites</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#order" class="mobile-cta">Pre-Order Now</a></li>
+        <li><a href="tel:+15195550168" class="mobile-phone">Call (519) 555-0168</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-bean" aria-hidden="true"></span>Neighbourhood cafe &amp; bakery · Wortley Village, London</p>
+          <h1 id="hero-title">Fresh-baked mornings and small-batch coffee, ready when you are.</h1>
+          <p class="hero-sub">Pre-order pastries and celebration cakes, book catering for your office or event, or just drop in for a warm cinnamon bun.</p>
+          <div class="hero-ctas">
+            <a href="#order" class="btn btn-primary btn-lg">Start a Pre-Order</a>
+            <a href="tel:+15195550168" class="btn btn-ghost btn-lg">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1Z" fill="currentColor"/></svg>
+              Call (519) 555-0168
+            </a>
+          </div>
+          <ul class="trust-chips" aria-label="What to expect">
+            <li>Local Ontario</li>
+            <li>Upfront CAD Pricing</li>
+            <li>Fast Reply</li>
+            <li>Baked Fresh Daily</li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-blob"></div>
+          <svg class="hero-svg" viewBox="0 0 440 420" focusable="false">
+            <defs>
+              <linearGradient id="cupGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#FFFDF8"/>
+                <stop offset="1" stop-color="#F1DFC6"/>
+              </linearGradient>
+              <linearGradient id="coffeeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8A5432"/>
+                <stop offset="1" stop-color="#4A2A18"/>
+              </linearGradient>
+              <linearGradient id="crustGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#E9A94F"/>
+                <stop offset="1" stop-color="#B86A22"/>
+              </linearGradient>
+            </defs>
+            <!-- steam -->
+            <g fill="none" stroke="#C2541E" stroke-width="5" stroke-linecap="round" opacity=".55">
+              <path d="M196 92c-14-18 14-28 0-48"/>
+              <path d="M236 92c-14-18 14-28 0-48"/>
+            </g>
+            <!-- saucer -->
+            <ellipse cx="216" cy="318" rx="150" ry="26" fill="#E7CBA6"/>
+            <ellipse cx="216" cy="312" rx="150" ry="26" fill="#F6E6CF"/>
+            <!-- cup -->
+            <path d="M112 170h208v70a104 70 0 0 1-208 0Z" fill="url(#cupGrad)" stroke="#3B2417" stroke-width="4"/>
+            <path d="M320 190h22a34 34 0 0 1 0 68h-26" fill="none" stroke="#3B2417" stroke-width="10"/>
+            <ellipse cx="216" cy="170" rx="104" ry="26" fill="#3B2417"/>
+            <ellipse cx="216" cy="170" rx="92" ry="20" fill="url(#coffeeGrad)"/>
+            <!-- latte art -->
+            <path d="M216 182c-22-10-30-22-14-26 8-2 12 4 14 8 2-4 6-10 14-8 16 4 8 16-14 26Z" fill="#F3DFC4"/>
+            <!-- croissant -->
+            <g transform="translate(300 262) rotate(-12)">
+              <path d="M-70 30C-60-20 60-20 70 30c-10 14-26 8-34 0-12 12-60 12-72 0-8 8-24 14-34 0Z" fill="url(#crustGrad)" stroke="#7A4314" stroke-width="3"/>
+              <path d="M-30 4c-4 12-4 22 0 32M0-2c-2 14-2 24 0 36M30 4c4 12 4 22 0 32" stroke="#7A4314" stroke-width="3" fill="none" opacity=".6"/>
+            </g>
+            <!-- beans -->
+            <g fill="#5A3420">
+              <ellipse cx="70" cy="350" rx="13" ry="9" transform="rotate(-25 70 350)"/>
+              <ellipse cx="98" cy="366" rx="13" ry="9" transform="rotate(15 98 366)"/>
+              <ellipse cx="372" cy="120" rx="12" ry="8" transform="rotate(30 372 120)"/>
+            </g>
+            <g stroke="#E8A33D" stroke-width="1.6" fill="none">
+              <path d="M62 352c6-4 10-4 16 0"/>
+              <path d="M90 364c6 4 10 4 16 0"/>
+            </g>
+          </svg>
+          <div class="hero-badge">
+            <span class="hero-badge-top">Open today</span>
+            <span class="hero-badge-main">7 AM – 5 PM</span>
+          </div>
+        </div>
+      </div>
+      <svg class="hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 40c180-40 360 20 540 0s360-50 540-20 240 30 360 10v40H0Z" fill="#FFFDF8"/></svg>
+    </section>
+
+    <!-- MENU / PACKAGES -->
+    <section class="section menu" id="menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <div class="section-head section-head-center">
+          <p class="eyebrow">Menu &amp; Orders</p>
+          <h2 id="menu-title">Order ahead, celebrate, or feed the whole team</h2>
+          <p class="section-lead">Typical prices in CAD. We'll confirm your total before anything is baked or packed.</p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-card-art art-pastry" aria-hidden="true">
+              <svg viewBox="0 0 120 90" focusable="false"><path d="M18 62C26 22 94 22 102 62c-8 10-20 6-26 0-10 9-42 9-52 0-6 6-18 10-26 0Z" fill="#D98A36" stroke="#7A4314" stroke-width="3"/><path d="M46 38c-3 9-3 16 0 24M60 34c-2 10-2 18 0 28M74 38c3 9 3 16 0 24" stroke="#7A4314" stroke-width="2.5" fill="none" opacity=".6"/></svg>
+            </div>
+            <h3>Morning Pre-Order Box</h3>
+            <p class="price">From <strong>$24</strong> <span>CAD</span></p>
+            <p class="menu-desc">Skip the line. Pick up a box of fresh pastries on your way to work.</p>
+            <ul class="ticks">
+              <li>6 assorted pastries, baked that morning</li>
+              <li>Add drip coffee or lattes for the group</li>
+              <li>Ready for pickup from 7:30 AM</li>
+            </ul>
+            <a href="#order" class="btn btn-outline btn-block" data-order="Morning Pre-Order Box">Pre-Order a Box</a>
+          </article>
+
+          <article class="menu-card menu-card-featured">
+            <p class="menu-badge">Crowd Favourite</p>
+            <div class="menu-card-art art-cake" aria-hidden="true">
+              <svg viewBox="0 0 120 90" focusable="false"><rect x="26" y="40" width="68" height="38" rx="6" fill="#F4D7B0" stroke="#7A4314" stroke-width="3"/><path d="M26 50c8 8 14-4 22 2s14-4 22 2 14-6 24-2v-6a6 6 0 0 0-6-6H32a6 6 0 0 0-6 6Z" fill="#C2541E"/><rect x="57" y="18" width="6" height="20" rx="2" fill="#E8A33D"/><path d="M60 8c-5 6-2 10 0 11 2-1 5-5 0-11Z" fill="#C2541E"/><path d="M18 80h84" stroke="#7A4314" stroke-width="3" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Celebration Cakes</h3>
+            <p class="price">From <strong>$48</strong> <span>CAD</span></p>
+            <p class="menu-desc">Custom cakes for birthdays, showers and office milestones.</p>
+            <ul class="ticks">
+              <li>6", 8" and sheet cake sizes</li>
+              <li>Custom message and colour requests</li>
+              <li>Gluten-free and vegan options available</li>
+            </ul>
+            <a href="#order" class="btn btn-primary btn-block" data-order="Celebration Cake">Order a Cake</a>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-art art-catering" aria-hidden="true">
+              <svg viewBox="0 0 120 90" focusable="false"><rect x="16" y="30" width="88" height="46" rx="6" fill="#F6E6CF" stroke="#7A4314" stroke-width="3"/><path d="M16 44h88" stroke="#7A4314" stroke-width="3"/><circle cx="36" cy="60" r="8" fill="#D98A36"/><circle cx="60" cy="60" r="8" fill="#C2541E"/><circle cx="84" cy="60" r="8" fill="#E8A33D"/><path d="M44 22h32" stroke="#7A4314" stroke-width="3" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Office &amp; Event Catering</h3>
+            <p class="price">From <strong>$14</strong> <span>CAD / person</span></p>
+            <p class="menu-desc">Coffee carafes, pastry platters and lunch boxes for meetings and events.</p>
+            <ul class="ticks">
+              <li>Minimum 10 guests</li>
+              <li>Delivery across London available</li>
+              <li>Dietary labels on every item</li>
+            </ul>
+            <a href="#order" class="btn btn-outline btn-block" data-order="Office &amp; Event Catering">Ask About Catering</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head section-head-center">
+          <p class="eyebrow">How It Works</p>
+          <h2 id="how-title">Ordering is as easy as your morning coffee</h2>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Pick Your Treats</h3>
+            <p>Choose a pre-order box, cake or catering, then send the form with your pickup date.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Confirm Upfront</h3>
+            <p>We reply with your total in CAD and confirm the pickup or delivery time before we bake.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Pick Up &amp; Enjoy</h3>
+            <p>Grab your order fresh from the counter, or we'll deliver catering right to your door.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAVOURITES GALLERY -->
+    <section class="section favourites" id="favourites" aria-labelledby="fav-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">From Our Counter</p>
+          <h2 id="fav-title">House favourites, baked and roasted here</h2>
+          <p class="section-lead">A few things regulars come back for every week.</p>
+        </div>
+        <div class="fav-grid">
+          <figure class="fav-card fav-tall">
+            <div class="fav-art fav-art-bun" aria-hidden="true">
+              <svg viewBox="0 0 300 300" focusable="false">
+                <ellipse cx="150" cy="262" rx="104" ry="12" fill="#D9A866" opacity=".55"/>
+                <circle cx="150" cy="152" r="100" fill="#B8702A"/>
+                <circle cx="150" cy="148" r="96" fill="#D08A3A"/>
+                <path d="M150.0 146.0 L150.7 145.6 L151.4 145.2 L152.2 145.0 L153.1 144.8 L154.0 144.8 L155.0 144.9 L156.0 145.1 L157.0 145.4 L158.0 145.9 L159.0 146.5 L159.9 147.3 L160.7 148.1 L161.5 149.1 L162.2 150.3 L162.7 151.5 L163.2 152.8 L163.5 154.2 L163.6 155.7 L163.6 157.2 L163.4 158.8 L163.0 160.4 L162.4 161.9 L161.7 163.5 L160.7 164.9 L159.6 166.3 L158.3 167.6 L156.8 168.8 L155.2 169.9 L153.4 170.7 L151.5 171.4 L149.5 171.9 L147.4 172.2 L145.3 172.3 L143.1 172.2 L140.9 171.8 L138.7 171.1 L136.5 170.2 L134.5 169.1 L132.5 167.7 L130.6 166.1 L128.9 164.3 L127.3 162.2 L126.0 160.0 L124.8 157.6 L123.9 155.1 L123.3 152.4 L123.0 149.7 L122.9 146.8 L123.1 144.0 L123.7 141.1 L124.5 138.3 L125.7 135.5 L127.2 132.8 L128.9 130.2 L131.0 127.9 L133.3 125.7 L135.9 123.7 L138.7 122.0 L141.7 120.5 L144.8 119.4 L148.2 118.6 L151.6 118.1 L155.1 118.0 L158.7 118.3 L162.2 118.9 L165.7 119.9 L169.1 121.3 L172.4 123.1 L175.6 125.2 L178.5 127.6 L181.2 130.4 L183.7 133.5 L185.8 136.9 L187.6 140.4 L189.0 144.2 L190.0 148.2 L190.6 152.3 L190.9 156.5 L190.6 160.7 L189.9 165.0 L188.8 169.2 L187.3 173.3 L185.3 177.2 L182.9 181.0 L180.0 184.5 L176.8 187.7 L173.3 190.7 L169.4 193.3 L165.3 195.4 L160.9 197.2 L156.3 198.5 L151.5 199.4 L146.6 199.7 L141.7 199.6 L136.8 198.9 L131.9 197.7 L127.1 196.1 L122.5 193.9 L118.1 191.2 L113.9 188.1 L110.1 184.5 L106.6 180.5 L103.5 176.1 L100.9 171.4 L98.7 166.5 L97.1 161.2 L96.0 155.8 L95.4 150.3 L95.4 144.7 L96.0 139.0 L97.2 133.5 L99.0 128.0 L101.3 122.7 L104.2 117.6 L107.6 112.8 L111.5 108.3 L115.9 104.3 L120.7 100.7 L125.9 97.5 L131.5 94.9 L137.3 92.9 L143.3 91.5 L149.5 90.7 L155.8 90.5 L162.1 90.9 L168.4 92.1 L174.6 93.8 L180.6 96.3 L186.4 99.3 L191.9 103.0 L197.0 107.2 L201.7 111.9 L205.9 117.2 L209.5 122.8 L212.6 128.9 L215.1 135.3 L216.9 141.9 L218.0 148.8 L218.4 155.8 L218.2 162.8 L217.1 169.8 L215.4 176.7 L212.9 183.4 L209.8 189.9 L206.0 196.1 L201.5 201.9 L196.4 207.2 L190.8 212.0 L184.7 216.3 L178.1 219.9 L171.2 222.8 L163.9 225.1 L156.5 226.6 L148.8 227.3 L141.1 227.2 L133.4 226.4 L125.7 224.7 L118.3 222.3 L111.0 219.1 L104.2 215.1" fill="none" stroke="#7A4314" stroke-width="11" stroke-linecap="round"/>
+                <path d="M150.0 146.0 L150.7 145.6 L151.4 145.2 L152.2 145.0 L153.1 144.8 L154.0 144.8 L155.0 144.9 L156.0 145.1 L157.0 145.4 L158.0 145.9 L159.0 146.5 L159.9 147.3 L160.7 148.1 L161.5 149.1 L162.2 150.3 L162.7 151.5 L163.2 152.8 L163.5 154.2 L163.6 155.7 L163.6 157.2 L163.4 158.8 L163.0 160.4 L162.4 161.9 L161.7 163.5 L160.7 164.9 L159.6 166.3 L158.3 167.6 L156.8 168.8 L155.2 169.9 L153.4 170.7 L151.5 171.4 L149.5 171.9 L147.4 172.2 L145.3 172.3 L143.1 172.2 L140.9 171.8 L138.7 171.1 L136.5 170.2 L134.5 169.1 L132.5 167.7 L130.6 166.1 L128.9 164.3 L127.3 162.2 L126.0 160.0 L124.8 157.6 L123.9 155.1 L123.3 152.4 L123.0 149.7 L122.9 146.8 L123.1 144.0 L123.7 141.1 L124.5 138.3 L125.7 135.5 L127.2 132.8 L128.9 130.2 L131.0 127.9 L133.3 125.7 L135.9 123.7 L138.7 122.0 L141.7 120.5 L144.8 119.4 L148.2 118.6 L151.6 118.1 L155.1 118.0 L158.7 118.3 L162.2 118.9 L165.7 119.9 L169.1 121.3 L172.4 123.1 L175.6 125.2 L178.5 127.6 L181.2 130.4 L183.7 133.5 L185.8 136.9 L187.6 140.4 L189.0 144.2 L190.0 148.2 L190.6 152.3 L190.9 156.5 L190.6 160.7 L189.9 165.0 L188.8 169.2 L187.3 173.3 L185.3 177.2 L182.9 181.0 L180.0 184.5 L176.8 187.7 L173.3 190.7 L169.4 193.3 L165.3 195.4 L160.9 197.2 L156.3 198.5 L151.5 199.4 L146.6 199.7 L141.7 199.6 L136.8 198.9 L131.9 197.7 L127.1 196.1 L122.5 193.9 L118.1 191.2 L113.9 188.1 L110.1 184.5 L106.6 180.5 L103.5 176.1 L100.9 171.4 L98.7 166.5 L97.1 161.2 L96.0 155.8 L95.4 150.3 L95.4 144.7 L96.0 139.0 L97.2 133.5 L99.0 128.0 L101.3 122.7 L104.2 117.6 L107.6 112.8 L111.5 108.3 L115.9 104.3 L120.7 100.7 L125.9 97.5 L131.5 94.9 L137.3 92.9 L143.3 91.5 L149.5 90.7 L155.8 90.5 L162.1 90.9 L168.4 92.1 L174.6 93.8 L180.6 96.3 L186.4 99.3 L191.9 103.0 L197.0 107.2 L201.7 111.9 L205.9 117.2 L209.5 122.8 L212.6 128.9 L215.1 135.3 L216.9 141.9 L218.0 148.8 L218.4 155.8 L218.2 162.8 L217.1 169.8 L215.4 176.7 L212.9 183.4 L209.8 189.9 L206.0 196.1 L201.5 201.9 L196.4 207.2 L190.8 212.0 L184.7 216.3 L178.1 219.9 L171.2 222.8 L163.9 225.1 L156.5 226.6 L148.8 227.3 L141.1 227.2 L133.4 226.4 L125.7 224.7 L118.3 222.3 L111.0 219.1 L104.2 215.1" fill="none" stroke="#8E5220" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+                <path d="M92 104c14-22 44-36 74-34" stroke="#FFF4DF" stroke-width="9" stroke-linecap="round" fill="none" opacity=".8"/>
+                <path d="M120 128c10-10 24-16 38-16" stroke="#FFF4DF" stroke-width="6" stroke-linecap="round" fill="none" opacity=".6"/>
+                <g fill="#6B3A12">
+                  <ellipse cx="118" cy="176" rx="6" ry="4" transform="rotate(-20 118 176)"/>
+                  <ellipse cx="186" cy="120" rx="6" ry="4" transform="rotate(25 186 120)"/>
+                  <ellipse cx="176" cy="196" rx="6" ry="4"/>
+                  <ellipse cx="104" cy="130" rx="5" ry="3.5" transform="rotate(15 104 130)"/>
+                </g>
+              </svg>
+            </div>
+            <figcaption><span class="fav-tag">Bakery</span><strong>Maple Pecan Cinnamon Bun</strong><span>$5.25 CAD · warm from 7 AM</span></figcaption>
+          </figure>
+
+          <figure class="fav-card">
+            <div class="fav-art fav-art-latte" aria-hidden="true">
+              <svg viewBox="0 0 300 200" focusable="false">
+                <ellipse cx="150" cy="160" rx="100" ry="16" fill="#E7CBA6"/>
+                <path d="M80 70h140v40a70 50 0 0 1-140 0Z" fill="#FFFDF8" stroke="#3B2417" stroke-width="4"/>
+                <path d="M220 82h14a20 20 0 0 1 0 40h-16" fill="none" stroke="#3B2417" stroke-width="6"/>
+                <ellipse cx="150" cy="70" rx="70" ry="16" fill="#6B3E24"/>
+                <path d="M150 80c-16-6-20-14-8-17 5-1 7 3 8 5 1-2 3-6 8-5 12 3 8 11-8 17Z" fill="#F3DFC4"/>
+              </svg>
+            </div>
+            <figcaption><span class="fav-tag">Coffee</span><strong>Forest City Latte</strong><span>$5.75 CAD · our house espresso blend</span></figcaption>
+          </figure>
+
+          <figure class="fav-card">
+            <div class="fav-art fav-art-sourdough" aria-hidden="true">
+              <svg viewBox="0 0 300 200" focusable="false">
+                <ellipse cx="150" cy="160" rx="110" ry="14" fill="#E7CBA6"/>
+                <path d="M50 140c0-60 40-90 100-90s100 30 100 90c-30 14-170 14-200 0Z" fill="#C98A45" stroke="#7A4314" stroke-width="4"/>
+                <path d="M90 80c20 20 20 40 10 62M130 64c14 26 14 52 6 80M170 64c-6 28-4 54 6 80M210 80c-16 20-16 40-8 62" stroke="#F6E2BE" stroke-width="6" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <figcaption><span class="fav-tag">Bread</span><strong>Country Sourdough Loaf</strong><span>$8.50 CAD · baked every morning</span></figcaption>
+          </figure>
+
+          <figure class="fav-card fav-wide">
+            <div class="fav-art fav-art-beans" aria-hidden="true">
+              <svg viewBox="0 0 600 200" focusable="false">
+                <rect x="230" y="30" width="140" height="150" rx="12" fill="#3B2417"/>
+                <rect x="246" y="70" width="108" height="70" rx="6" fill="#FBF3E7"/>
+                <circle cx="300" cy="105" r="22" fill="none" stroke="#C2541E" stroke-width="4"/>
+                <path d="M300 90c-8 8-8 22 0 30 8-8 8-22 0-30Z" fill="#C2541E"/>
+                <rect x="230" y="30" width="140" height="22" rx="8" fill="#C2541E"/>
+                <g fill="#6B3E24">
+                  <ellipse cx="120" cy="140" rx="26" ry="17" transform="rotate(-20 120 140)"/>
+                  <ellipse cx="170" cy="160" rx="26" ry="17" transform="rotate(15 170 160)"/>
+                  <ellipse cx="80" cy="165" rx="26" ry="17" transform="rotate(10 80 165)"/>
+                  <ellipse cx="470" cy="140" rx="26" ry="17" transform="rotate(20 470 140)"/>
+                  <ellipse cx="520" cy="162" rx="26" ry="17" transform="rotate(-15 520 162)"/>
+                  <ellipse cx="430" cy="166" rx="26" ry="17" transform="rotate(-8 430 166)"/>
+                </g>
+                <g stroke="#E8A33D" stroke-width="2.5" fill="none">
+                  <path d="M104 142c10-8 20-8 32-2"/>
+                  <path d="M454 142c10 8 20 8 32 2"/>
+                </g>
+              </svg>
+            </div>
+            <figcaption><span class="fav-tag">Take Home</span><strong>Small-Batch Whole Bean Coffee</strong><span>$19 CAD / 340 g bag · roasted in London every Tuesday</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-inner">
+        <div>
+          <div class="section-head">
+            <p class="eyebrow">FAQ</p>
+            <h2 id="faq-title">Good questions, quick answers</h2>
+            <p class="section-lead">Everything you need to know before you order.</p>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>How far ahead should I pre-order?</summary>
+              <p>Pastry boxes can be ordered the day before, up to 3 PM. Celebration cakes need at least 3 days' notice, and catering orders are best placed 5 days ahead.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Do you have gluten-free or vegan options?</summary>
+              <p>Yes. We bake gluten-free muffins and squares daily, and several vegan pastries. Let us know about allergies in your order and we'll label everything clearly.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Do you deliver catering?</summary>
+              <p>Yes, we deliver catering across London for a flat $12 CAD fee. Orders over $150 CAD are delivered free. Pickup is always free.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do I pay?</summary>
+              <p>Pay when you pick up, by debit, credit or cash. For large catering orders we send an invoice in CAD after your order is confirmed.</p>
+            </details>
+          </div>
+        </div>
+        <aside class="visit-card" id="visit" aria-labelledby="visit-title">
+          <h3 id="visit-title">Visit the cafe</h3>
+          <p class="visit-address">86 Wortley Road<br>London, ON</p>
+          <dl class="visit-hours">
+            <div><dt>Mon – Fri</dt><dd>7 AM – 5 PM</dd></div>
+            <div><dt>Saturday</dt><dd>8 AM – 5 PM</dd></div>
+            <div><dt>Sunday</dt><dd>8 AM – 3 PM</dd></div>
+          </dl>
+          <a href="tel:+15195550168" class="btn btn-light btn-block">Call (519) 555-0168</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ORDER FORM -->
+    <section class="section order" id="order" aria-labelledby="order-title">
+      <div class="wrap order-inner">
+        <div class="order-copy">
+          <p class="eyebrow eyebrow-light">Pre-Order &amp; Catering</p>
+          <h2 id="order-title">Tell us what you're craving</h2>
+          <p>Send your order request and we'll reply to confirm availability, your total in CAD, and your pickup time.</p>
+          <ul class="order-points">
+            <li>Replies within a few hours during opening times</li>
+            <li>Upfront CAD total before we bake</li>
+            <li>Pickup in Wortley Village or catering delivery</li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <form id="orderForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="oName">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="oName" name="name" autocomplete="name" required aria-describedby="oNameErr">
+                <p class="field-error" id="oNameErr"></p>
+              </div>
+              <div class="field">
+                <label for="oEmail">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="oEmail" name="email" autocomplete="email" required aria-describedby="oEmailErr">
+                <p class="field-error" id="oEmailErr"></p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="oPhone">Phone <span class="optional">(optional)</span></label>
+                <input type="tel" id="oPhone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="oPhoneErr">
+                <p class="field-error" id="oPhoneErr"></p>
+              </div>
+              <div class="field">
+                <label for="oType">What would you like? <span class="req" aria-hidden="true">*</span></label>
+                <select id="oType" name="orderType" required aria-describedby="oTypeErr">
+                  <option value="">Choose an option…</option>
+                  <option>Morning Pre-Order Box</option>
+                  <option>Celebration Cake</option>
+                  <option>Office &amp; Event Catering</option>
+                  <option>Whole Bean Coffee</option>
+                  <option>Something else</option>
+                </select>
+                <p class="field-error" id="oTypeErr"></p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="oDate">Pickup or delivery date <span class="req" aria-hidden="true">*</span></label>
+                <input type="date" id="oDate" name="date" required aria-describedby="oDateErr">
+                <p class="field-error" id="oDateErr"></p>
+              </div>
+              <div class="field">
+                <label for="oGuests">Guests / quantity <span class="optional">(optional)</span></label>
+                <input type="number" id="oGuests" name="guests" min="1" max="500" inputmode="numeric" aria-describedby="oGuestsErr">
+                <p class="field-error" id="oGuestsErr"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="oDetails">Order details <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="oDetails" name="details" rows="4" required aria-describedby="oDetailsErr" placeholder="e.g. Two pastry boxes for Friday morning, one gluten-free."></textarea>
+              <p class="field-error" id="oDetailsErr"></p>
+            </div>
+            <p class="form-status" id="formStatus" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Send Order Request</button>
+            <p class="form-note">Demo form: nothing is sent or stored.</p>
+          </form>
+
+          <div class="form-success" id="formSuccess" role="status" tabindex="-1" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 56 56" width="56" height="56" focusable="false"><circle cx="28" cy="28" r="26" fill="#FBE3CC"/><path d="M17 29l8 8 15-17" fill="none" stroke="#9A3F12" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Thanks, <span id="successName"></span>! Your order request is ready.</h3>
+            <p>This is a live interactive concept demo, so your request was <strong>not</strong> sent anywhere. On a real site, this form would deliver the details straight to the bakery.</p>
+            <dl class="success-summary">
+              <div><dt>Order</dt><dd id="successType"></dd></div>
+              <div><dt>Date</dt><dd id="successDate"></dd></div>
+            </dl>
+            <p class="success-cta">Want a site like this for your business? <a href="/#intake">Build One Like This →</a></p>
+            <button type="button" class="btn btn-outline" id="formReset">Send another demo request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">Forest City Roasters &amp; Bakery</p>
+        <p>86 Wortley Road, London, ON · <a href="tel:+15195550168">(519) 555-0168</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/work">Showcase</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+    <div class="wrap footer-note">
+      <p>Fictional example concept built by Third Dimension Tek (thirddimensiontek.ca) · London, ON</p>
+    </div>
+  </footer>
+</body>
+</html>

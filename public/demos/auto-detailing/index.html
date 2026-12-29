@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Apex Auto Detailing Studio — Interior, Exterior &amp; Ceramic Detailing in London, ON (Example Concept)</title>
+  <meta name="description" content="Example concept website for Apex Auto Detailing Studio, a fictional car detailing studio in London, Ontario. Detailing packages with upfront CAD pricing and online booking.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%230B0D10'/%3E%3Cpath d='M8 34 24 10l16 24h-9l-7-11-7 11Z' fill='%23C6F432'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <div class="demo-banner">
+    <div class="shell demo-banner-inner">
+      <p class="demo-banner-text"><span class="demo-dot" aria-hidden="true"></span>Example Concept by Third Dimension Tek — Want a site like this for your business?</p>
+      <p class="demo-banner-links">
+        <a href="/work">← Back to Showcase</a>
+        <a href="/#intake" class="demo-build">Build One Like This →</a>
+      </p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="#main-content" class="brand" aria-label="Apex Auto Detailing Studio, home">
+        <svg class="brand-mark" viewBox="0 0 48 48" width="42" height="42" aria-hidden="true" focusable="false">
+          <path d="M4 40 24 6l20 34h-10l-10-17-10 17Z" fill="#C6F432"/>
+          <path d="M17 40 24 28l7 12Z" fill="#F4F6F8"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">APEX</span>
+          <span class="brand-sub">Auto Detailing Studio</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#book" class="btn btn-lime header-cta">Book a Detail</a>
+        <button type="button" class="menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span class="menu-bar" aria-hidden="true"></span>
+          <span class="menu-bar" aria-hidden="true"></span>
+          <span class="menu-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" hidden>
+      <ul>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#book" class="mobile-cta">Book a Detail</a></li>
+        <li><a href="tel:+15195550173" class="mobile-phone">Call (519) 555-0173</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-streaks" aria-hidden="true"></div>
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Detailing studio · London, Ontario</p>
+          <h1 id="hero-title">Showroom shine for your car, <span class="hl">inside and out.</span></h1>
+          <p class="hero-sub">Interior deep cleans, paint correction and ceramic protection, booked online with a clear CAD price before we touch your vehicle.</p>
+          <div class="hero-ctas">
+            <a href="#book" class="btn btn-lime btn-lg">Book Your Detail</a>
+            <a href="tel:+15195550173" class="btn btn-ghost btn-lg">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1Z" fill="currentColor"/></svg>
+              (519) 555-0173
+            </a>
+          </div>
+          <ul class="trust-chips" aria-label="Why drivers choose Apex">
+            <li>Local Ontario</li>
+            <li>Upfront CAD Pricing</li>
+            <li>Fast Reply</li>
+            <li>Satisfaction Guaranteed</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <svg class="car-svg" viewBox="0 0 560 320" focusable="false">
+            <defs>
+              <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4B5563"/>
+                <stop offset=".45" stop-color="#1F242B"/>
+                <stop offset="1" stop-color="#0E1115"/>
+              </linearGradient>
+              <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#9BE7FF" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#1E293B" stop-opacity=".9"/>
+              </linearGradient>
+              <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#C6F432" stop-opacity=".25"/>
+                <stop offset="1" stop-color="#C6F432" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#C6F432" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#C6F432" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="280" cy="170" rx="270" ry="140" fill="url(#glow)"/>
+            <!-- reflection -->
+            <path d="M40 262h480v50H40Z" fill="url(#floorGrad)" opacity=".6"/>
+            <!-- body -->
+            <path d="M38 214c0-26 10-40 34-48l62-16c30-30 66-50 118-54 62-4 112 10 150 44l70 14c34 6 52 22 52 48v14c0 10-8 16-20 16H58c-12 0-20-6-20-16Z" fill="url(#bodyGrad)" stroke="#6B7280" stroke-width="2"/>
+            <!-- windows -->
+            <path d="M156 146c26-26 56-40 98-44v52H140c4-4 10-6 16-8Z" fill="url(#glassGrad)"/>
+            <path d="M266 101c48-2 86 12 116 42l4 11H266Z" fill="url(#glassGrad)"/>
+            <!-- shine streaks -->
+            <path d="M176 140c18-18 38-28 62-34" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+            <path d="M300 112c22 4 40 14 54 28" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+            <path d="M70 196c60-10 150-14 250-12" stroke="#C6F432" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+            <!-- door line & handle -->
+            <path d="M262 156v62" stroke="#0B0D10" stroke-width="2" opacity=".8"/>
+            <rect x="226" y="170" width="26" height="6" rx="3" fill="#9CA3AF"/>
+            <!-- lights -->
+            <path d="M470 172c18 2 34 6 44 12l-2 10h-44Z" fill="#E5F9FF"/>
+            <path d="M44 176c10-4 20-6 30-8l-2 14H44Z" fill="#F87171"/>
+            <!-- wheels -->
+            <g>
+              <circle cx="146" cy="228" r="44" fill="#07080A" stroke="#374151" stroke-width="3"/>
+              <circle cx="146" cy="228" r="26" fill="#1F242B" stroke="#9CA3AF" stroke-width="3"/>
+              <path d="M146 204v48M122 228h48M129 211l34 34M163 211l-34 34" stroke="#9CA3AF" stroke-width="3"/>
+              <circle cx="146" cy="228" r="6" fill="#C6F432"/>
+            </g>
+            <g>
+              <circle cx="414" cy="228" r="44" fill="#07080A" stroke="#374151" stroke-width="3"/>
+              <circle cx="414" cy="228" r="26" fill="#1F242B" stroke="#9CA3AF" stroke-width="3"/>
+              <path d="M414 204v48M390 228h48M397 211l34 34M431 211l-34 34" stroke="#9CA3AF" stroke-width="3"/>
+              <circle cx="414" cy="228" r="6" fill="#C6F432"/>
+            </g>
+            <!-- sparkles -->
+            <g fill="#C6F432">
+              <path d="M470 70l5 14 14 5-14 5-5 14-5-14-14-5 14-5Z"/>
+              <path d="M92 92l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" opacity=".8"/>
+              <path d="M520 130l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5Z" opacity=".7"/>
+            </g>
+          </svg>
+          <div class="hero-stat">
+            <span class="hero-stat-num">4.9★</span>
+            <span class="hero-stat-label">Average rating from local drivers</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="shell spec-strip" aria-label="Studio highlights">
+        <div><span class="spec-num">2–6 hrs</span><span class="spec-label">Typical detail time</span></div>
+        <div><span class="spec-num">Indoor</span><span class="spec-label">Heated studio bays</span></div>
+        <div><span class="spec-num">Same week</span><span class="spec-label">Booking availability</span></div>
+        <div><span class="spec-num">Drop-off</span><span class="spec-label">Or wait in our lounge</span></div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="section packages" id="packages" aria-labelledby="packages-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Packages &amp; Pricing</p>
+          <h2 id="packages-title">Pick the detail that fits your ride</h2>
+          <p class="section-lead">Starting prices in CAD for sedans. SUVs and trucks are quoted upfront before booking.</p>
+        </div>
+
+        <div class="pkg-grid">
+          <article class="pkg-card">
+            <p class="pkg-tier">01 / Refresh</p>
+            <h3>Express Detail</h3>
+            <p class="price"><span class="price-from">From</span> $129 <span class="price-unit">CAD</span></p>
+            <p class="pkg-time">About 2 hours</p>
+            <ul class="ticks">
+              <li>Hand wash, wheels and tire shine</li>
+              <li>Interior vacuum and wipe-down</li>
+              <li>Windows cleaned inside and out</li>
+              <li>Spray wax finish</li>
+            </ul>
+            <a href="#book" class="btn btn-outline btn-block" data-package="Express Detail">Book Express</a>
+          </article>
+
+          <article class="pkg-card pkg-card-featured">
+            <p class="pkg-flag">Most Popular</p>
+            <p class="pkg-tier">02 / Restore</p>
+            <h3>Full Interior &amp; Exterior</h3>
+            <p class="price"><span class="price-from">From</span> $279 <span class="price-unit">CAD</span></p>
+            <p class="pkg-time">About 4 hours</p>
+            <ul class="ticks">
+              <li>Everything in Express Detail</li>
+              <li>Clay bar and paint decontamination</li>
+              <li>Shampoo carpets, seats and mats</li>
+              <li>Leather clean and condition</li>
+              <li>6-month sealant protection</li>
+            </ul>
+            <a href="#book" class="btn btn-lime btn-block" data-package="Full Interior &amp; Exterior">Book Full Detail</a>
+          </article>
+
+          <article class="pkg-card">
+            <p class="pkg-tier">03 / Protect</p>
+            <h3>Ceramic Coating</h3>
+            <p class="price"><span class="price-from">From</span> $899 <span class="price-unit">CAD</span></p>
+            <p class="pkg-time">1–2 days</p>
+            <ul class="ticks">
+              <li>Single-stage paint correction</li>
+              <li>Professional ceramic coating</li>
+              <li>Wheels and glass coated</li>
+              <li>Up to 3 years of protection</li>
+            </ul>
+            <a href="#book" class="btn btn-outline btn-block" data-package="Ceramic Coating">Book Ceramic</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>How It Works</p>
+          <h2 id="how-title">From booking to gleaming in three steps</h2>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">01</span>
+            <div>
+              <h3>Pick a Package</h3>
+              <p>Choose your detail and send the booking form with your vehicle and preferred date.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">02</span>
+            <div>
+              <h3>Confirm Upfront</h3>
+              <p>We confirm your time slot and exact CAD price by text or email. No hidden add-ons.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">03</span>
+            <div>
+              <h3>Drive Away Detailed</h3>
+              <p>Drop off your vehicle, relax, and pick it up spotless with a walk-around inspection.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="section results" id="results" aria-labelledby="results-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Results</p>
+          <h2 id="results-title">Before &amp; after, side by side</h2>
+          <p class="section-lead">Illustrated examples of common transformations from our studio bays.</p>
+        </div>
+
+        <div class="results-grid">
+          <figure class="result-card">
+            <div class="split" aria-hidden="true">
+              <svg viewBox="0 0 400 220" focusable="false">
+                <defs>
+                  <linearGradient id="hoodDull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4258"/><stop offset="1" stop-color="#232838"/></linearGradient>
+                  <linearGradient id="hoodGloss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset=".45" stop-color="#3B82F6"/><stop offset="1" stop-color="#0B1E4D"/></linearGradient>
+                  <linearGradient id="glassSplit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1220"/><stop offset="1" stop-color="#1E293B"/></linearGradient>
+                </defs>
+                <rect width="200" height="220" fill="#15171B"/>
+                <rect x="200" width="200" height="220" fill="#0B0E13"/>
+                <!-- windshield -->
+                <path d="M70 14h260l30 58H40Z" fill="url(#glassSplit)"/>
+                <path d="M200 14h130l30 58H200Z" fill="#16243D"/>
+                <path d="M236 22 206 64" stroke="#93C5FD" stroke-width="5" opacity=".45" stroke-linecap="round"/>
+                <!-- hood dull -->
+                <path d="M40 72h160v118H22c-6 0-9-5-7-11Z" fill="url(#hoodDull)"/>
+                <g stroke="#8B93A8" stroke-width="1.4" fill="none" opacity=".55">
+                  <path d="M50 96a22 22 0 1 1 14 20"/>
+                  <path d="M120 110a18 18 0 1 0 -10 22"/>
+                  <path d="M70 160a20 20 0 1 1 26 -8"/>
+                  <path d="M150 150a16 16 0 1 0 12 18"/>
+                  <path d="M96 124a12 12 0 1 1 10 14"/>
+                  <path d="M160 90a14 14 0 1 0 -8 16"/>
+                </g>
+                <path d="M30 180h170" stroke="#4B5468" stroke-width="2" opacity=".6"/>
+                <!-- hood gloss -->
+                <path d="M200 72h160l18 107c2 6-1 11-7 11H200Z" fill="url(#hoodGloss)"/>
+                <path d="M214 176 300 84h34l-86 92Z" fill="#FFFFFF" opacity=".22"/>
+                <path d="M330 176 372 128v22l-30 26Z" fill="#FFFFFF" opacity=".12"/>
+                <path d="M200 180h176" stroke="#BFDBFE" stroke-width="2" opacity=".5"/>
+                <path d="M352 96l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#C6F432"/>
+                <rect x="198" y="0" width="4" height="220" fill="#C6F432"/>
+              </svg>
+              <span class="split-label split-before">Before</span>
+              <span class="split-label split-after">After</span>
+            </div>
+            <figcaption><strong>Paint correction</strong><span>Swirl marks and dull clear coat polished to a deep gloss · sedan</span></figcaption>
+          </figure>
+
+          <figure class="result-card">
+            <div class="split" aria-hidden="true">
+              <svg viewBox="0 0 400 220" focusable="false">
+                <rect width="200" height="220" fill="#26221E"/>
+                <rect x="200" width="200" height="220" fill="#12151A"/>
+                <!-- dirty seat -->
+                <path d="M62 18h76c10 0 16 8 15 18l-7 84H54l-7-84c-1-10 5-18 15-18Z" fill="#5A4B3E"/>
+                <rect x="40" y="124" width="120" height="62" rx="14" fill="#655444"/>
+                <path d="M36 186h12v22H36ZM152 186h12v22h-12Z" fill="#3A322B"/>
+                <path d="M100 30v84M78 136h44" stroke="#4A3D32" stroke-width="3"/>
+                <g fill="#8A7355" opacity=".85"><circle cx="80" cy="60" r="5"/><circle cx="122" cy="84" r="6"/><circle cx="70" cy="150" r="6"/><circle cx="128" cy="160" r="5"/><circle cx="100" cy="104" r="4"/><circle cx="112" cy="44" r="3"/></g>
+                <path d="M60 170c14-8 24 6 40-2s26 4 40-4" stroke="#3E332A" stroke-width="5" fill="none"/>
+                <g fill="#C9B38A" opacity=".7"><ellipse cx="90" cy="128" rx="7" ry="3" transform="rotate(-20 90 128)"/><ellipse cx="118" cy="140" rx="7" ry="3" transform="rotate(15 118 140)"/></g>
+                <!-- clean seat -->
+                <path d="M262 18h76c10 0 16 8 15 18l-7 84H254l-7-84c-1-10 5-18 15-18Z" fill="#232830" stroke="#3B4451" stroke-width="2"/>
+                <rect x="240" y="124" width="120" height="62" rx="14" fill="#272D36" stroke="#3B4451" stroke-width="2"/>
+                <path d="M236 186h12v22h-12ZM352 186h12v22h-12Z" fill="#1A1F26"/>
+                <path d="M300 30v84" stroke="#3B4451" stroke-width="2"/>
+                <path d="M262 136h76" stroke="#3B4451" stroke-width="2"/>
+                <path d="M270 40c-4 24-5 50-3 70" stroke="#6B7280" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+                <path d="M256 146c-2 10-2 20 0 28" stroke="#6B7280" stroke-width="3" opacity=".45" stroke-linecap="round"/>
+                <path d="M334 52l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z" fill="#C6F432"/>
+                <rect x="198" y="0" width="4" height="220" fill="#C6F432"/>
+              </svg>
+              <span class="split-label split-before">Before</span>
+              <span class="split-label split-after">After</span>
+            </div>
+            <figcaption><strong>Interior deep clean</strong><span>Salt stains and crumbs shampooed out of carpets and seats · SUV</span></figcaption>
+          </figure>
+
+          <figure class="result-card">
+            <div class="split" aria-hidden="true">
+              <svg viewBox="0 0 400 220" focusable="false">
+                <rect width="200" height="220" fill="#1A1C20"/>
+                <rect x="200" width="200" height="220" fill="#0E1116"/>
+                <circle cx="100" cy="110" r="78" fill="#111214"/>
+                <circle cx="100" cy="110" r="52" fill="#4B4540"/>
+                <g fill="#6B5E50" opacity=".85"><circle cx="80" cy="90" r="8"/><circle cx="120" cy="100" r="10"/><circle cx="96" cy="134" r="9"/><circle cx="124" cy="130" r="6"/></g>
+                <circle cx="300" cy="110" r="78" fill="#07080A" stroke="#374151" stroke-width="3"/>
+                <circle cx="300" cy="110" r="52" fill="#20252C" stroke="#C6F432" stroke-width="2"/>
+                <path d="M300 62v96M252 110h96M266 76l68 68M334 76l-68 68" stroke="#9CA3AF" stroke-width="5"/>
+                <circle cx="300" cy="110" r="12" fill="#C6F432"/>
+                <rect x="198" y="0" width="4" height="220" fill="#C6F432"/>
+              </svg>
+              <span class="split-label split-before">Before</span>
+              <span class="split-label split-after">After</span>
+            </div>
+            <figcaption><strong>Wheel decontamination</strong><span>Baked-on brake dust removed and rims sealed · performance wheels</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="shell faq-inner">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>FAQ</p>
+          <h2 id="faq-title">Detailing questions, answered</h2>
+          <p class="section-lead">Not sure which package you need? Send the booking form and we'll recommend one.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How long does a detail take?</summary>
+            <p>An Express Detail takes about 2 hours, a Full Interior &amp; Exterior about 4 hours, and ceramic coating usually 1 to 2 days so the coating can cure properly.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do SUVs and trucks cost more?</summary>
+            <p>Yes, larger vehicles take more time and product. The prices shown are starting prices for sedans, and we confirm the exact CAD price for your vehicle before booking.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I wait while you detail my car?</summary>
+            <p>Yes. Our lounge has Wi-Fi, coffee and seating. You're also welcome to drop off and pick up later the same day.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How long does ceramic coating last?</summary>
+            <p>With normal washing, our ceramic coating protects for up to 3 years. We'll give you simple care tips when you pick up your vehicle.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING FORM -->
+    <section class="section book" id="book" aria-labelledby="book-title">
+      <div class="shell book-inner">
+        <div class="book-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Book Online</p>
+          <h2 id="book-title">Reserve your detailing slot</h2>
+          <p>Tell us about your vehicle and preferred date. We'll reply to confirm your time and exact CAD price.</p>
+          <ul class="book-points">
+            <li>Reply within a few hours, 7 days a week</li>
+            <li>Upfront CAD pricing before drop-off</li>
+            <li>Free rescheduling up to 24 hours before</li>
+          </ul>
+          <div class="book-contact">
+            <p><strong>Apex Auto Detailing Studio</strong></p>
+            <p>455 Sovereign Road, Unit 6, London, ON</p>
+            <p><a href="tel:+15195550173">(519) 555-0173</a></p>
+            <p>Mon–Sat 8 AM – 6 PM · Sun 10 AM – 4 PM</p>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="bookForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="bName">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="bName" name="name" autocomplete="name" required aria-describedby="bNameErr">
+                <p class="field-error" id="bNameErr"></p>
+              </div>
+              <div class="field">
+                <label for="bPhone">Phone <span class="req" aria-hidden="true">*</span></label>
+                <input type="tel" id="bPhone" name="phone" autocomplete="tel" inputmode="tel" required aria-describedby="bPhoneErr">
+                <p class="field-error" id="bPhoneErr"></p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="bEmail">Email <span class="optional">(optional)</span></label>
+                <input type="email" id="bEmail" name="email" autocomplete="email" aria-describedby="bEmailErr">
+                <p class="field-error" id="bEmailErr"></p>
+              </div>
+              <div class="field">
+                <label for="bVehicle">Vehicle (year, make, model) <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="bVehicle" name="vehicle" required aria-describedby="bVehicleErr" placeholder="e.g. 2021 Honda CR-V">
+                <p class="field-error" id="bVehicleErr"></p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="bPackage">Package <span class="req" aria-hidden="true">*</span></label>
+                <select id="bPackage" name="package" required aria-describedby="bPackageErr">
+                  <option value="">Choose a package…</option>
+                  <option>Express Detail</option>
+                  <option>Full Interior &amp; Exterior</option>
+                  <option>Ceramic Coating</option>
+                  <option>Not sure yet</option>
+                </select>
+                <p class="field-error" id="bPackageErr"></p>
+              </div>
+              <div class="field">
+                <label for="bDate">Preferred date <span class="req" aria-hidden="true">*</span></label>
+                <input type="date" id="bDate" name="date" required aria-describedby="bDateErr">
+                <p class="field-error" id="bDateErr"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bNotes">Anything we should know? <span class="optional">(optional)</span></label>
+              <textarea id="bNotes" name="notes" rows="3" placeholder="e.g. Pet hair in the back seat, or a preferred drop-off time."></textarea>
+            </div>
+            <p class="form-status" id="formStatus" role="alert"></p>
+            <button type="submit" class="btn btn-lime btn-lg btn-block">Request Booking</button>
+            <p class="form-note">Demo form: nothing is sent or stored.</p>
+          </form>
+
+          <div class="form-success" id="formSuccess" role="status" tabindex="-1" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 56 56" width="56" height="56" focusable="false"><circle cx="28" cy="28" r="26" fill="#C6F432"/><path d="M17 29l8 8 15-17" fill="none" stroke="#0B0D10" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Thanks, <span id="successName"></span>! Your booking request is ready.</h3>
+            <p>This is a live interactive concept demo, so your request was <strong>not</strong> sent anywhere. On a real site, this form would deliver the details straight to the studio.</p>
+            <dl class="success-summary">
+              <div><dt>Package</dt><dd id="successPackage"></dd></div>
+              <div><dt>Vehicle</dt><dd id="successVehicle"></dd></div>
+            </dl>
+            <p class="success-cta">Want a site like this for your business? <a href="/#intake">Build One Like This →</a></p>
+            <button type="button" class="btn btn-outline" id="formReset">Send another demo request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">APEX Auto Detailing Studio</p>
+        <p>455 Sovereign Road, Unit 6, London, ON · <a href="tel:+15195550173">(519) 555-0173</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/work">Showcase</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+    <div class="shell footer-note">
+      <p>Fictional example concept built by Third Dimension Tek (thirddimensiontek.ca) · London, ON</p>
+    </div>
+  </footer>
+</body>
+</html>
