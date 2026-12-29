@@ -4,6 +4,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const views = {
     home: document.getElementById('viewHome'),
+    status: document.getElementById('viewStatus'),
     chat: document.getElementById('viewChat'),
     request: document.getElementById('viewRequest')
   };
@@ -405,6 +406,197 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.TDT_TURNSTILE) window.TDT_TURNSTILE.reset('appTurnstile');
         reqSubmitBtn.disabled = false;
         reqSubmitBtn.textContent = 'Send My Request Now →';
+      }
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 6. REPAIR / TICKET STATUS TRACKER + 1-TAP PAY LINK
+  // ------------------------------------------------------------------------
+  const statusForm = document.getElementById('pwaStatusForm');
+  const stTicketNum = document.getElementById('stTicketNum');
+  const stVerify = document.getElementById('stVerify');
+  const stSubmitBtn = document.getElementById('stSubmitBtn');
+  const stError = document.getElementById('stError');
+  const stResultHost = document.getElementById('stResultHost');
+
+  function formatMoneyCad(val, currency = 'CAD') {
+    const n = Number(val) || 0;
+    return `$${n.toFixed(2)} ${escHtml(currency || 'CAD')}`;
+  }
+
+  function formatLocalTime(raw) {
+    if (!raw) return '';
+    const iso = String(raw).includes('T') ? String(raw) : `${String(raw).replace(' ', 'T')}Z`;
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(raw);
+    return d.toLocaleString('en-CA', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit'
+    });
+  }
+
+  function statusStepIndex(status) {
+    const s = String(status || '').toLowerCase();
+    if (s === 'completed' || s === 'closed') return 3;
+    if (s === 'ready') return 2;
+    if (s === 'in progress' || s === 'waiting on parts' || s === 'waiting on customer') return 1;
+    return 0;
+  }
+
+  function statusToneClass(status) {
+    const s = String(status || '').toLowerCase();
+    if (s === 'ready' || s === 'completed' || s === 'closed') return 'tone-green';
+    if (s === 'waiting on parts' || s === 'waiting on customer') return 'tone-amber';
+    return '';
+  }
+
+  function safeOpsPayUrl(raw) {
+    try {
+      const u = new URL(String(raw || ''));
+      if (u.protocol === 'https:' && u.hostname === 'ops.thirddimensiontek.ca' && u.pathname === '/pay.html') {
+        return u.href;
+      }
+      return '';
+    } catch {
+      return '';
+    }
+  }
+
+  function renderStatusResult(ticket, invoice) {
+    const steps = ['Received', 'In Review / Bench', 'Ready', 'Completed'];
+    const activeIdx = statusStepIndex(ticket.status);
+    const toneClass = statusToneClass(ticket.status);
+
+    const stepperHtml = steps.map((label, idx) => {
+      const cls = idx < activeIdx ? 'done' : (idx === activeIdx ? 'current' : '');
+      const marker = idx < activeIdx ? '✓' : String(idx + 1);
+      return `<div class="pwa-step ${cls}"><div class="pwa-step-dot" aria-hidden="true">${marker}</div><div class="pwa-step-label">${escHtml(label)}</div></div>`;
+    }).join('');
+
+    let invoiceHtml = '';
+    if (invoice) {
+      const cur = invoice.currency || 'CAD';
+      const safeUrl = safeOpsPayUrl(invoice.pay_url);
+      const balanceDue = Number(invoice.balance_due || 0);
+      const depositAmt = Number(invoice.deposit_amount || 0);
+      const depositRem = Number(invoice.deposit_remaining || 0);
+      const dueNow = Number(invoice.due_now || 0);
+      const isDepositDue = Boolean(invoice.is_deposit_due);
+      const depositPaid = depositAmt > 0 && depositRem === 0;
+
+      let badgeHtml = `<span class="pwa-status-badge">${escHtml(invoice.status || 'Open')}</span>`;
+      if (balanceDue <= 0) {
+        badgeHtml = '<span class="pwa-status-badge tone-green">Paid in Full ✓</span>';
+      } else if (depositPaid) {
+        badgeHtml = '<span class="pwa-status-badge tone-green">Deposit Paid ✓</span>';
+      } else if (isDepositDue) {
+        badgeHtml = '<span class="pwa-status-badge tone-amber">Deposit Due</span>';
+      }
+
+      let ctaHtml = '';
+      if (safeUrl) {
+        if (balanceDue > 0) {
+          const btnLabel = isDepositDue
+            ? `💳 Pay Deposit (${formatMoneyCad(dueNow, cur)}) →`
+            : `💳 Pay Balance (${formatMoneyCad(balanceDue, cur)}) →`;
+          ctaHtml = `<a class="pwa-pay-cta" href="${escHtml(safeUrl)}" target="_blank" rel="noopener">${btnLabel}</a>`;
+        } else {
+          ctaHtml = `<a class="pwa-pay-cta cta-view" href="${escHtml(safeUrl)}" target="_blank" rel="noopener">View Paid Invoice &rarr;</a>`;
+        }
+      }
+
+      invoiceHtml = `
+        <div class="pwa-invoice-box">
+          <div class="pwa-invoice-head">
+            <strong style="font-size:1.05rem;">Invoice ${escHtml(invoice.invoice_number)}</strong>
+            ${badgeHtml}
+          </div>
+          <div class="pwa-invoice-rows">
+            <div class="pwa-invoice-row"><span>Total</span><strong>${formatMoneyCad(invoice.total_amount, cur)}</strong></div>
+            <div class="pwa-invoice-row"><span>Paid So Far</span><strong>${formatMoneyCad(invoice.amount_paid, cur)}</strong></div>
+            ${depositAmt > 0 ? `<div class="pwa-invoice-row"><span>Deposit Amount</span><strong>${formatMoneyCad(depositAmt, cur)}</strong></div>` : ''}
+            <div class="pwa-invoice-row"><span>Balance Remaining</span><strong>${formatMoneyCad(balanceDue, cur)}</strong></div>
+          </div>
+          ${ctaHtml}
+        </div>
+      `;
+    }
+
+    stResultHost.innerHTML = `
+      <div class="pwa-status-card">
+        <div class="pwa-status-top">
+          <div>
+            <div class="pwa-ticket-num">TICKET #${escHtml(ticket.ticket_number)}</div>
+            <div class="pwa-status-subject">${escHtml(ticket.subject || 'Service Request')}</div>
+          </div>
+          <span class="pwa-status-badge ${toneClass}">${escHtml(ticket.status || 'New')}</span>
+        </div>
+
+        <div class="pwa-stepper" role="list" aria-label="Ticket progress">
+          ${stepperHtml}
+        </div>
+
+        <div class="pwa-status-meta">
+          <div><strong>Hi ${escHtml(ticket.first_name || 'there')}!</strong> Here is the latest update on your request.</div>
+          <div><strong>Division:</strong> ${escHtml(ticket.division || 'Third Dimension Tek')}</div>
+          ${ticket.device_info ? `<div><strong>Device / Item:</strong> ${escHtml(ticket.device_info)}</div>` : ''}
+          <div><strong>Last Updated:</strong> ${escHtml(formatLocalTime(ticket.updated_at || ticket.created_at))}</div>
+        </div>
+
+        ${invoiceHtml}
+
+        <div style="font-size:0.9rem;color:var(--text-muted);text-align:center;">
+          Questions about your ticket? Call <a href="tel:+12268848673" style="color:var(--cyan);font-weight:700;text-decoration:underline;">(226) 884-8673</a>.
+        </div>
+      </div>
+    `;
+  }
+
+  if (statusForm) {
+    statusForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (stError) stError.setAttribute('hidden', '');
+      if (stResultHost) stResultHost.innerHTML = '';
+
+      const ticketNumber = stTicketNum ? stTicketNum.value.trim().toUpperCase() : '';
+      const verify = stVerify ? stVerify.value.trim() : '';
+
+      if (!ticketNumber || !verify) {
+        if (stError) {
+          stError.className = 'form-status error';
+          stError.textContent = 'Please enter both your ticket # (e.g., 3DT-0012) and the last 4 digits of your phone number or email.';
+          stError.removeAttribute('hidden');
+        }
+        return;
+      }
+
+      stSubmitBtn.disabled = true;
+      stSubmitBtn.textContent = 'Checking Status...';
+
+      try {
+        const res = await fetch('/api/ticket-status', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ticket_number: ticketNumber, verify })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok || !data.ticket) {
+          throw new Error(data.error || 'No matching ticket found. Double-check your ticket # and last 4 phone digits (or email).');
+        }
+        renderStatusResult(data.ticket, data.invoice || null);
+      } catch (err) {
+        if (stError) {
+          stError.className = 'form-status error';
+          stError.textContent = err.message || 'Could not look up ticket status right now.';
+          stError.removeAttribute('hidden');
+        }
+      } finally {
+        stSubmitBtn.disabled = false;
+        stSubmitBtn.textContent = 'Check Status →';
       }
     });
   }

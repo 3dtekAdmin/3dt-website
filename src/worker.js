@@ -278,7 +278,7 @@ export default {
       }
     }
 
-    if (url.pathname === '/api/intake' || url.pathname === '/api/chat' || url.pathname === '/api/wizard') {
+    if (url.pathname === '/api/intake' || url.pathname === '/api/chat' || url.pathname === '/api/wizard' || url.pathname === '/api/ticket-status') {
       if (request.method !== 'POST') {
         return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
       }
@@ -299,6 +299,7 @@ export default {
       if (url.pathname === '/api/intake') return handleIntake(request, env, ctx);
       if (url.pathname === '/api/chat') return handleChat(request, env, ctx);
       if (url.pathname === '/api/wizard') return handleWizard(request, env);
+      if (url.pathname === '/api/ticket-status') return handleTicketStatus(request, env);
     }
 
     return env.ASSETS.fetch(request);
@@ -1153,6 +1154,48 @@ Return ONLY strict valid JSON (no markdown, no prose outside JSON):
   } catch (err) {
     console.error(JSON.stringify({ event: 'wizard_exception', message: String(err) }));
     return jsonResponse({ ok: false, error: 'Wizard temporarily unavailable.' }, 500);
+  }
+}
+
+async function handleTicketStatus(request, env) {
+  const ip = getClientIp(request);
+  if (!checkRateLimit(`status:${ip}`, 15, 10 * 60 * 1000)) {
+    return jsonResponse({ ok: false, error: 'Too many status checks. Please wait a few minutes and try again.' }, 429);
+  }
+
+  let body;
+  try {
+    body = await readBoundedJson(request, 2048);
+  } catch (err) {
+    const status = err?.status === 413 ? 413 : 400;
+    return jsonResponse({ ok: false, error: status === 413 ? 'Request payload too large.' : 'Invalid request format.' }, status);
+  }
+
+  const ticketNumber = String(body?.ticket_number || '').trim().toUpperCase().slice(0, 32);
+  const verify = String(body?.verify || '').trim().slice(0, 140);
+  if (!ticketNumber || !verify) {
+    return jsonResponse({ ok: false, error: 'Please enter both your ticket # and the last 4 digits of your phone number (or email).' }, 400);
+  }
+
+  const opsOrigin = resolveOpsOrigin(env);
+  if (!opsOrigin || !env.OPS_INGEST_SECRET) {
+    return jsonResponse({ ok: false, error: 'Ticket lookup is temporarily unavailable. Please call (226) 884-8673.' }, 503);
+  }
+
+  try {
+    const res = await fetch(`${opsOrigin}/api/bridge/ticket-status`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-3DT-Ingest-Secret': env.OPS_INGEST_SECRET
+      },
+      body: JSON.stringify({ ticket_number: ticketNumber, verify }),
+      signal: AbortSignal.timeout(8000)
+    });
+    const data = await res.json().catch(() => ({ ok: false, error: 'Could not read ticket status.' }));
+    return jsonResponse(data, res.status);
+  } catch {
+    return jsonResponse({ ok: false, error: 'Could not reach ticket status right now. Please try again or call (226) 884-8673.' }, 502);
   }
 }
 

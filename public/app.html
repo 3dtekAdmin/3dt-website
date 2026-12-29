@@ -92,6 +92,15 @@
           <span class="big-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
+        <button type="button" class="big-action-card card-status" data-go-tab="status">
+          <span class="big-icon" aria-hidden="true">🔍</span>
+          <span class="big-copy">
+            <strong>Check Repair / Ticket Status</strong>
+            <span>Track your ticket progress &amp; pay a deposit or invoice</span>
+          </span>
+          <span class="big-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
         <button type="button" class="big-action-card card-chat" data-go-tab="chat">
           <span class="big-icon" aria-hidden="true">💬</span>
           <span class="big-copy">
@@ -231,6 +240,36 @@
       </form>
     </section>
 
+    <!-- ====================================================================
+         VIEW 4: CHECK REPAIR / TICKET STATUS & 1-TAP PAY LINK
+         ==================================================================== -->
+    <section class="pwa-view" id="viewStatus" aria-label="Check Repair or Ticket Status" hidden>
+      <div class="pwa-section-head">
+        <h2>🔍 Check Repair / Ticket Status</h2>
+        <p>Enter your ticket # and the last 4 digits of your phone number (or the email you gave us) — no account needed.</p>
+      </div>
+
+      <form class="pwa-form" id="pwaStatusForm" novalidate>
+        <div class="pwa-field">
+          <label for="stTicketNum">1. Ticket Number *</label>
+          <input type="text" id="stTicketNum" class="pwa-big-input" placeholder="e.g., 3DT-0012" autocomplete="off" autocapitalize="characters" required />
+        </div>
+
+        <div class="pwa-field">
+          <label for="stVerify">2. Last 4 Phone Digits or Email *</label>
+          <input type="text" id="stVerify" class="pwa-big-input" placeholder="e.g., 8673 or mary@example.ca" autocomplete="off" required />
+        </div>
+
+        <button type="submit" class="pwa-big-submit" id="stSubmitBtn" style="width:100%;">
+          Check Status &rarr;
+        </button>
+
+        <div class="form-status" id="stError" role="status" aria-live="polite" hidden></div>
+      </form>
+
+      <div id="stResultHost" aria-live="polite"></div>
+    </section>
+
   </main>
 
   <!-- STICKY BOTTOM APP NAVIGATION BAR -->
@@ -238,6 +277,10 @@
     <button type="button" class="pwa-nav-item active" data-go-tab="home">
       <span class="pwa-nav-ico" aria-hidden="true">🏠</span>
       <span>Home</span>
+    </button>
+    <button type="button" class="pwa-nav-item" data-go-tab="status">
+      <span class="pwa-nav-ico" aria-hidden="true">🔍</span>
+      <span>Status</span>
     </button>
     <button type="button" class="pwa-nav-item" data-go-tab="chat">
       <span class="pwa-nav-ico" aria-hidden="true">💬</span>
