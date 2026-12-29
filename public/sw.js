@@ -2,7 +2,7 @@
  * Third Dimension Tek — Lightweight PWA Service Worker
  * Never caches /api/* requests. Provides instant offline fallback with direct phone number.
  */
-const CACHE_NAME = 'tdt-pwa-v3';
+const CACHE_NAME = 'tdt-pwa-v4';
 const PRECACHE_URLS = [
   '/app',
   '/offline.html',

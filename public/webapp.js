@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const views = {
     home: document.getElementById('viewHome'),
     status: document.getElementById('viewStatus'),
+    info: document.getElementById('viewInfo'),
     chat: document.getElementById('viewChat'),
     request: document.getElementById('viewRequest')
   };
@@ -598,6 +599,69 @@ document.addEventListener('DOMContentLoaded', () => {
         stSubmitBtn.disabled = false;
         stSubmitBtn.textContent = 'Check Status →';
       }
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 7. SIMPLE PRICES (CAD) + STATIC-SAFE PACKING CHECKLIST
+  // ------------------------------------------------------------------------
+  const infoPricesPanel = document.getElementById('infoPricesPanel');
+  const infoPackPanel = document.getElementById('infoPackPanel');
+  document.querySelectorAll('[data-info-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.infoTab;
+      document.querySelectorAll('[data-info-tab]').forEach((b) => {
+        const active = b.dataset.infoTab === target;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      if (infoPricesPanel) infoPricesPanel.toggleAttribute('hidden', target !== 'prices');
+      if (infoPackPanel) infoPackPanel.toggleAttribute('hidden', target !== 'packing');
+    });
+  });
+
+  const LS_PACK_CHECKS = 'tdt_app_pack_checks';
+  const packBoxes = Array.from(document.querySelectorAll('[data-pack-step]'));
+  const packProgressBadge = document.getElementById('packProgressBadge');
+  const packResetBtn = document.getElementById('packResetBtn');
+
+  function updatePackProgress() {
+    let done = 0;
+    const saved = {};
+    packBoxes.forEach((cb) => {
+      const isChecked = Boolean(cb.checked);
+      if (isChecked) {
+        done++;
+        saved[cb.dataset.packStep] = true;
+      }
+      cb.closest('.pwa-check-item')?.classList.toggle('checked', isChecked);
+    });
+    if (packProgressBadge) {
+      const allDone = packBoxes.length > 0 && done === packBoxes.length;
+      packProgressBadge.textContent = allDone
+        ? `${done} / ${packBoxes.length} — Ready to Ship! ✓`
+        : `${done} / ${packBoxes.length} steps ready`;
+      packProgressBadge.classList.toggle('tone-green', allDone);
+    }
+    try { localStorage.setItem(LS_PACK_CHECKS, JSON.stringify(saved)); } catch {}
+  }
+
+  if (packBoxes.length) {
+    try {
+      const raw = localStorage.getItem(LS_PACK_CHECKS);
+      const saved = raw ? JSON.parse(raw) : {};
+      packBoxes.forEach((cb) => {
+        if (saved && saved[cb.dataset.packStep]) cb.checked = true;
+      });
+    } catch { /* ignore invalid storage */ }
+    updatePackProgress();
+    packBoxes.forEach((cb) => cb.addEventListener('change', updatePackProgress));
+  }
+
+  if (packResetBtn) {
+    packResetBtn.addEventListener('click', () => {
+      packBoxes.forEach((cb) => { cb.checked = false; });
+      updatePackProgress();
     });
   }
 });

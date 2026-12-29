@@ -128,6 +128,15 @@
           <span class="big-arrow" aria-hidden="true">&rarr;</span>
         </button>
 
+        <button type="button" class="big-action-card card-info" data-go-tab="info">
+          <span class="big-icon" aria-hidden="true">💵</span>
+          <span class="big-copy">
+            <strong>Simple Prices &amp; Packing Guide</strong>
+            <span>Typical CAD ballpark prices &amp; static-safe mail-in checklist</span>
+          </span>
+          <span class="big-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
         <a href="/guides" class="big-action-card card-guides">
           <span class="big-icon" aria-hidden="true">📖</span>
           <span class="big-copy">
@@ -268,6 +277,135 @@
       </form>
 
       <div id="stResultHost" aria-live="polite"></div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 5: SIMPLE PRICES (CAD) + STATIC-SAFE PACKING CHECKLIST
+         ==================================================================== -->
+    <section class="pwa-view" id="viewInfo" aria-label="Simple Prices and Packing Checklist" hidden>
+      <div class="pwa-section-head">
+        <h2>💵 Prices &amp; Packing Guide</h2>
+        <p>Exact quote always confirmed upfront — zero surprise bills.</p>
+      </div>
+
+      <div class="pwa-subtabs" role="tablist" aria-label="Pricing and Packing tabs">
+        <button type="button" class="pwa-subtab-btn active" role="tab" aria-selected="true" data-info-tab="prices">💵 Typical Prices (CAD)</button>
+        <button type="button" class="pwa-subtab-btn" role="tab" aria-selected="false" data-info-tab="packing">📦 Mail-In Packing Checklist</button>
+      </div>
+
+      <div id="infoPricesPanel" role="tabpanel">
+        <div class="pwa-price-card">
+          <h3>🔧 Console, Appliance &amp; Board Repair Lab (DIV.03)</h3>
+          <div class="pwa-price-row">
+            <span>Photo Pre-Check (before shipping)</span>
+            <strong>$0 (Free)</strong>
+          </div>
+          <div class="pwa-price-row">
+            <span>Console HDMI / USB-C Ports &amp; Standard Control Boards</span>
+            <strong>$95 – $199 CAD</strong>
+          </div>
+          <div class="pwa-price-row">
+            <span>Complex Multi-Layer / Industrial Boards</span>
+            <strong>$199 – $299+ CAD</strong>
+          </div>
+          <p class="pwa-price-note">Backed by a <strong>90-Day Workmanship Warranty</strong> (covers our soldering workmanship and replaced parts; excludes physical/liquid damage or unrelated failures).</p>
+        </div>
+
+        <div class="pwa-price-card">
+          <h3>🏠 Home &amp; Office Tech — London, ON (DIV.01)</h3>
+          <div class="pwa-price-row">
+            <span>On-Site Tech &amp; Network Checkup</span>
+            <strong>$89 – $119 CAD</strong>
+          </div>
+          <div class="pwa-price-row">
+            <span>Wi-Fi Mesh &amp; Dead-Zone Tuning</span>
+            <strong>From $129 CAD</strong>
+          </div>
+          <div class="pwa-price-row">
+            <span>Smart Water Leak Sensor Setup</span>
+            <strong>From $149 CAD</strong>
+          </div>
+          <div class="pwa-price-row">
+            <span>New Home Move-In Tech Bundle</span>
+            <strong>From $329 CAD</strong>
+          </div>
+          <div class="pwa-price-row">
+            <span>Low-Voltage PoE Camera / Cat6 Drop</span>
+            <strong>From $175 / drop</strong>
+          </div>
+          <div class="pwa-price-row">
+            <span>Turnkey 4-Camera Local NVR Kit ($0/mo fees)</span>
+            <strong>From $1,699 CAD</strong>
+          </div>
+          <p class="pwa-price-note">Checkup fee is credited toward approved installs. We handle 12–24V low-voltage &amp; non-invasive leak monitoring only — we are not licensed electricians or plumbers.</p>
+        </div>
+
+        <div class="pwa-price-card">
+          <h3>🌐 Websites &amp; Social Media — Remote Anywhere (DIV.02)</h3>
+          <div class="pwa-price-row">
+            <span>Business Website Launch (Cloudflare Edge)</span>
+            <strong>From $950 CAD</strong>
+          </div>
+          <div class="pwa-price-row">
+            <span>Online Store &amp; Bold Socials</span>
+            <strong>From $2,200 CAD</strong>
+          </div>
+          <div class="pwa-price-row">
+            <span>Month-to-Month Reels &amp; Socials (no lock-in)</span>
+            <strong>From $399 / mo</strong>
+          </div>
+          <div class="pwa-price-row">
+            <span>Custom Apps &amp; &Agrave; La Carte</span>
+            <strong>Custom Quote</strong>
+          </div>
+        </div>
+
+        <button type="button" class="pwa-big-submit" data-go-tab="request" style="width:100%;">
+          📝 Get an Exact Upfront Quote &rarr;
+        </button>
+      </div>
+
+      <div id="infoPackPanel" role="tabpanel" hidden>
+        <div class="pwa-pack-head">
+          <span class="pwa-status-badge" id="packProgressBadge">0 / 6 steps ready</span>
+          <button type="button" class="pwa-size-btn" id="packResetBtn">Reset</button>
+        </div>
+
+        <div class="pwa-checklist" id="pwaPackChecklist">
+          <label class="pwa-check-item">
+            <input type="checkbox" data-pack-step="1" />
+            <span><strong>1. Snap 2–3 clear photos first</strong> (front &amp; back of board, or close-up of HDMI/USB-C port) for a Free Photo Pre-Check before packing.</span>
+          </label>
+          <label class="pwa-check-item">
+            <input type="checkbox" data-pack-step="2" />
+            <span><strong>2. Put your Ticket # (RMA) inside the box</strong> on a slip of paper with your name and callback number.</span>
+          </label>
+          <label class="pwa-check-item">
+            <input type="checkbox" data-pack-step="3" />
+            <span><strong>3. Wrap in an anti-static (ESD) bag or plain dry paper</strong> (kraft or printer paper) — protects sensitive chips from static.</span>
+          </label>
+          <label class="pwa-check-item">
+            <input type="checkbox" data-pack-step="4" />
+            <span><strong>4. Pad all sides with 2+ inches of bubble wrap or crumpled paper</strong> in a sturdy cardboard box so nothing shifts or rattles.</span>
+          </label>
+          <label class="pwa-check-item">
+            <input type="checkbox" data-pack-step="5" />
+            <span><strong>5. Safe removal only:</strong> For built-in appliances or furnace/HVAC boards, have a licensed tech or qualified person handle removal/reinstall — never touch live 120V/240V wiring.</span>
+          </label>
+          <label class="pwa-check-item">
+            <input type="checkbox" data-pack-step="6" />
+            <span><strong>6. Ship with tracking &amp; save your receipt</strong> (Canada Post, UPS, or Purolator) — or request local London drop-off.</span>
+          </label>
+        </div>
+
+        <div class="pwa-dont-box">
+          <strong>⚠️ What NOT to Use:</strong> No loose Styrofoam packing peanuts, no regular plastic grocery bags directly on a bare circuit board, and no unpadded envelopes.
+        </div>
+
+        <button type="button" class="pwa-big-submit" data-go-tab="request" style="width:100%;">
+          📝 Send Photos for Free Pre-Check &rarr;
+        </button>
+      </div>
     </section>
 
   </main>
