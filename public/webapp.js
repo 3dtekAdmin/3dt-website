@@ -88,6 +88,98 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Dismissible iOS Safari "Add to Home Screen" tip
+  const iosTip = document.getElementById('pwaIosTip');
+  const iosClose = document.getElementById('pwaIosClose');
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  let iosDismissed = false;
+  try { iosDismissed = localStorage.getItem('tdt_ios_tip_dismissed') === '1'; } catch {}
+  if (iosTip && isIos && !isStandalone && !iosDismissed) {
+    iosTip.removeAttribute('hidden');
+  }
+  if (iosClose && iosTip) {
+    iosClose.addEventListener('click', () => {
+      iosTip.setAttribute('hidden', '');
+      try { localStorage.setItem('tdt_ios_tip_dismissed', '1'); } catch {}
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 3B. READ ALOUD (SPEECH SYNTHESIS) & VOICE-TO-TEXT (SPEECH RECOGNITION)
+  // ------------------------------------------------------------------------
+  const canSpeak = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  function speakText(text) {
+    if (!canSpeak || !text) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(String(text));
+      utter.lang = 'en-CA';
+      utter.rate = 0.96;
+      window.speechSynthesis.speak(utter);
+    } catch { /* ignore speech synthesis errors */ }
+  }
+
+  const initSpeakBtn = document.getElementById('pwaInitialSpeakBtn');
+  if (initSpeakBtn) {
+    if (!canSpeak) {
+      initSpeakBtn.setAttribute('hidden', '');
+    } else {
+      initSpeakBtn.addEventListener('click', () => {
+        speakText("Hi there! Tell me what's giving you trouble today — Wi-Fi, cameras, a game console, an appliance board, or a website — and I'll help point you in the right direction!");
+      });
+    }
+  }
+
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function wireMicButton(btnId, targetInputId, appendMode = false) {
+    const btn = document.getElementById(btnId);
+    const inp = document.getElementById(targetInputId);
+    if (!btn || !inp || !SpeechRec) return;
+
+    btn.removeAttribute('hidden');
+    let rec = null;
+    let listening = false;
+    const idleHtml = btn.innerHTML;
+
+    btn.addEventListener('click', () => {
+      if (listening && rec) {
+        try { rec.stop(); } catch {}
+        return;
+      }
+      rec = new SpeechRec();
+      rec.lang = 'en-CA';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      rec.onstart = () => {
+        listening = true;
+        btn.classList.add('listening');
+        btn.textContent = appendMode ? 'Listening...' : '●';
+      };
+      rec.onresult = (event) => {
+        const transcript = event.results?.[0]?.[0]?.transcript || '';
+        if (!transcript) return;
+        if (appendMode && inp.value.trim()) {
+          inp.value = `${inp.value.trim()} ${transcript}`;
+        } else {
+          inp.value = transcript;
+        }
+        inp.focus();
+      };
+      rec.onerror = () => {};
+      rec.onend = () => {
+        listening = false;
+        btn.classList.remove('listening');
+        btn.innerHTML = idleHtml;
+      };
+      try { rec.start(); } catch {}
+    });
+  }
+
+  wireMicButton('pwaChatMicBtn', 'pwaChatInput', false);
+  wireMicButton('pwaReqMicBtn', 'pwaDetails', true);
+
   // ------------------------------------------------------------------------
   // 4. LARGE-PRINT LIVE TEK-BOT CHAT
   // ------------------------------------------------------------------------
@@ -102,13 +194,24 @@ document.addEventListener('DOMContentLoaded', () => {
   let lastStaffMsgId = 0;
   let humanLive = false;
 
-  function appendChatMsg(role, sender, text) {
+  function appendChatMsg(role, sender, text, allowSpeak = false) {
     const div = document.createElement('div');
     div.className = `pwa-msg ${role === 'user' ? 'pwa-msg-user' : 'pwa-msg-bot'}`;
     const strong = document.createElement('strong');
     strong.textContent = `${sender}: `;
     div.appendChild(strong);
     div.appendChild(document.createTextNode(text));
+    if (allowSpeak && canSpeak && text && text !== 'Thinking...') {
+      const actions = document.createElement('div');
+      actions.className = 'pwa-msg-actions';
+      const sBtn = document.createElement('button');
+      sBtn.type = 'button';
+      sBtn.className = 'pwa-speak-btn';
+      sBtn.textContent = '🔊 Read Aloud';
+      sBtn.addEventListener('click', () => speakText(text));
+      actions.appendChild(sBtn);
+      div.appendChild(actions);
+    }
     chatBox.appendChild(div);
     chatBox.scrollTop = chatBox.scrollHeight;
     return div;
@@ -143,11 +246,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const reply = data.reply || 'Thanks for your note! Tap "Send This Chat to a Real 3DT Specialist" below or call (226) 884-8673.';
-      appendChatMsg('bot', 'TEK-BOT', reply);
+      appendChatMsg('bot', 'TEK-BOT', reply, true);
       chatHistory.push({ role: 'assistant', content: reply });
     } catch {
       typing.remove();
-      appendChatMsg('bot', 'TEK-BOT', 'I had trouble connecting right now — please tap Call (226) 884-8673 or use the Quick Request tab!');
+      appendChatMsg('bot', 'TEK-BOT', 'I had trouble connecting right now — please tap Call (226) 884-8673 or use the Quick Request tab!', true);
     } finally {
       chatSendBtn.disabled = false;
     }
@@ -181,7 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
         data.messages.forEach((m) => {
           if (m.id > lastStaffMsgId) {
             lastStaffMsgId = m.id;
-            appendChatMsg('bot', m.sender_name || '3DT Specialist', m.body);
+            appendChatMsg('bot', m.sender_name || '3DT Specialist', m.body, true);
           }
         });
       }
@@ -206,6 +309,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const reqSubmitBtn = document.getElementById('pwaReqSubmitBtn');
   const photoInput = document.getElementById('pwaPhotos');
   const photoFeedback = document.getElementById('pwaPhotoFeedback');
+  const rememberBox = document.getElementById('pwaRememberContact');
+  const LS_SAVED_CONTACT = 'tdt_app_saved_contact';
+
+  function loadSavedContact() {
+    try {
+      const raw = localStorage.getItem(LS_SAVED_CONTACT);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (saved?.name) document.getElementById('pwaName').value = saved.name;
+      if (saved?.contact) document.getElementById('pwaContact').value = saved.contact;
+      if (rememberBox && (saved?.name || saved?.contact)) rememberBox.checked = true;
+    } catch { /* ignore invalid storage */ }
+  }
+  loadSavedContact();
 
   if (photoInput && photoFeedback) {
     photoInput.addEventListener('change', () => {
@@ -274,7 +391,13 @@ document.addEventListener('DOMContentLoaded', () => {
           'success',
           `<strong>Request Sent${ticketNote}!</strong> A real Third Dimension Tek specialist will follow up with you soon. Need urgent help? Call <strong>(226) 884-8673</strong>.`
         );
+        if (rememberBox?.checked) {
+          try { localStorage.setItem(LS_SAVED_CONTACT, JSON.stringify({ name: fullName, contact })); } catch {}
+        } else {
+          try { localStorage.removeItem(LS_SAVED_CONTACT); } catch {}
+        }
         reqForm.reset();
+        if (rememberBox?.checked) loadSavedContact();
         if (photoFeedback) photoFeedback.textContent = '';
       } catch (err) {
         showReqStatus('error', `Could not send automatically (${escHtml(err.message)}). Please call <strong>(226) 884-8673</strong> directly.`);

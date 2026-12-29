@@ -2,11 +2,13 @@
  * Third Dimension Tek — Lightweight PWA Service Worker
  * Never caches /api/* requests. Provides instant offline fallback with direct phone number.
  */
-const CACHE_NAME = 'tdt-pwa-v1';
+const CACHE_NAME = 'tdt-pwa-v2';
 const PRECACHE_URLS = [
   '/app',
   '/offline.html',
   '/styles.css',
+  '/webapp.css',
+  '/webapp.js',
   '/a11y.js',
   '/assets/favicon.svg'
 ];
@@ -34,14 +36,18 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
 
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req).catch(() => caches.match(req).then((r) => r || caches.match('/offline.html')))
-    );
-    return;
-  }
-
+  // Network-first so rapid test updates show immediately, with offline cache fallback
   event.respondWith(
-    caches.match(req).then((cached) => cached || fetch(req))
+    fetch(req)
+      .then((res) => {
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() =>
+        caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('/offline.html') : undefined))
+      )
   );
 });

@@ -57,6 +57,11 @@
     </div>
   </header>
 
+  <div class="pwa-ios-tip" id="pwaIosTip" hidden>
+    <span><strong>Add to iPhone:</strong> Tap <strong>Share</strong> &uarr; at the bottom, then <strong>Add to Home Screen</strong>.</span>
+    <button type="button" class="pwa-ios-close" id="pwaIosClose" aria-label="Dismiss tip">&times;</button>
+  </div>
+
   <main class="pwa-main">
 
     <!-- ====================================================================
@@ -74,6 +79,15 @@
           <span class="big-copy">
             <strong>Call Us Now</strong>
             <span>(226) 884-8673 &middot; Tap to call our London line</span>
+          </span>
+          <span class="big-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a href="sms:+12268848673" class="big-action-card card-sms">
+          <span class="big-icon" aria-hidden="true">📱</span>
+          <span class="big-copy">
+            <strong>Text Us (SMS)</strong>
+            <span>Tap to send a quick text or photo to (226) 884-8673</span>
           </span>
           <span class="big-arrow" aria-hidden="true">&rarr;</span>
         </a>
@@ -142,13 +156,17 @@
       </div>
 
       <div class="pwa-chat-box" id="pwaChatBox" aria-live="polite">
-        <div class="pwa-msg pwa-msg-bot">
+        <div class="pwa-msg pwa-msg-bot" id="pwaInitialBotMsg">
           <strong>TEK-BOT:</strong> Hi there! Tell me what's giving you trouble today — Wi-Fi, cameras, a game console, an appliance board, or a website — and I'll help point you in the right direction!
+          <div class="pwa-msg-actions">
+            <button type="button" class="pwa-speak-btn" id="pwaInitialSpeakBtn">🔊 Read Aloud</button>
+          </div>
         </div>
       </div>
 
       <form class="pwa-chat-form" id="pwaChatForm">
-        <input type="text" id="pwaChatInput" class="pwa-big-input" placeholder="Type your question here..." autocomplete="off" required />
+        <button type="button" class="pwa-mic-btn" id="pwaChatMicBtn" aria-label="Speak your question" title="Tap to speak your question" hidden>🎤</button>
+        <input type="text" id="pwaChatInput" class="pwa-big-input" placeholder="Type or speak your question..." autocomplete="off" required />
         <button type="submit" class="pwa-big-submit" id="pwaChatSendBtn">Send</button>
       </form>
 
@@ -185,9 +203,17 @@
         </div>
 
         <div class="pwa-field">
-          <label for="pwaDetails">3. What do you need help with? *</label>
+          <div class="pwa-label-row">
+            <label for="pwaDetails">3. What do you need help with? *</label>
+            <button type="button" class="pwa-mic-btn pwa-mic-sm" id="pwaReqMicBtn" aria-label="Speak your issue" title="Tap to speak instead of typing" hidden>🎤 Speak</button>
+          </div>
           <textarea id="pwaDetails" rows="4" class="pwa-big-input" placeholder="Plain English is great! Example: My living room Wi-Fi stopped working, or my washer won't start." required></textarea>
         </div>
+
+        <label class="pwa-remember-row" for="pwaRememberContact">
+          <input type="checkbox" id="pwaRememberContact" />
+          <span>Remember my name &amp; phone/email on this device for next time</span>
+        </label>
 
         <div class="pwa-field">
           <label for="pwaPhotos">Optional: Add a Photo (up to 4 photos)</label>
