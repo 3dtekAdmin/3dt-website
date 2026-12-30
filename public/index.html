@@ -390,20 +390,23 @@
           </div>
 
           <div class="pricing-strip">
-            <div class="mini-card">
+            <div class="mini-card" data-service-modal="field-checkup">
               <span class="price-tag price-cyan">Typical: $89 – $119 CAD</span>
               <h4>1. Flat-Rate Checkup</h4>
               <p>We come out, find the exact root cause, and give you a plain-English plan. Credited toward approved installs.</p>
+              <span class="svc-more-cue">View details &amp; diagram &rarr;</span>
             </div>
-            <div class="mini-card">
+            <div class="mini-card" data-service-modal="field-wifi-leak">
               <span class="price-tag price-cyan">Typical: $129 – $399 CAD</span>
               <h4>2. Wi-Fi, Leak Sensors &amp; Bundles</h4>
               <p>Wi-Fi mesh tuning from $129, smart leak sensor setups from $149, and New Home bundles from $329 (+ tested gear).</p>
+              <span class="svc-more-cue">View details &amp; diagram &rarr;</span>
             </div>
-            <div class="mini-card mini-card-cyan">
+            <div class="mini-card mini-card-cyan" data-service-modal="field-poe-cameras">
               <span class="price-tag price-cyan">Drops from $175 · Kits $1,699+</span>
               <h4>3. Local PoE Cameras &amp; Care Plans</h4>
               <p>Clean hardwired camera drops, $0/mo local NVR kits, and optional care plans with a priority phone code.</p>
+              <span class="svc-more-cue">View details &amp; diagram &rarr;</span>
             </div>
           </div>
           <p class="price-footnote">Typical starting labour/package ranges in CAD (+ HST). Typical booking: 2–5 business days (most visits completed same day). Exact upfront quote confirmed before any work begins.</p>
@@ -437,7 +440,7 @@
               </div>
 
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0.75rem;">
-                <div class="tier-card" style="padding:1rem;">
+                <div class="tier-card" data-service-modal="cyber-audit" style="padding:1rem;">
                   <div>
                     <div class="tier-top-row">
                       <span class="mono-label accent-cyan">VULNERABILITY REVIEW</span>
@@ -445,9 +448,10 @@
                     </div>
                     <h4 style="margin:0.2rem 0;">Security &amp; Vulnerability Audit</h4>
                     <p class="tier-desc" style="margin:0;">Full plain-English inspection of your network, computers, email, and website — showing how exposed you are and a ranked Fix Checklist.</p>
+                    <span class="svc-more-cue">View details &amp; diagram &rarr;</span>
                   </div>
                 </div>
-                <div class="tier-card" style="padding:1rem;border-color:rgba(0,212,255,0.45);">
+                <div class="tier-card" data-service-modal="cyber-hardening" style="padding:1rem;border-color:rgba(0,212,255,0.45);">
                   <div>
                     <div class="tier-top-row">
                       <span class="mono-label accent-cyan">FULL PROTECTION</span>
@@ -455,6 +459,7 @@
                     </div>
                     <h4 style="margin:0.2rem 0;">Network Hardening &amp; Threat Protection</h4>
                     <p class="tier-desc" style="margin:0;">Includes the full audit plus firewall/router lockdown, Guest &amp; POS isolation, 2FA rollout, DNS threat blocking, and verified backups.</p>
+                    <span class="svc-more-cue">View details &amp; diagram &rarr;</span>
                   </div>
                 </div>
               </div>
@@ -502,7 +507,7 @@
           </div>
 
           <div class="cards-3">
-            <article class="tier-card">
+            <article class="tier-card" data-service-modal="web-launch">
               <div>
                 <div class="tier-top-row">
                   <span class="mono-label accent-indigo">SIMPLE LAUNCH</span>
@@ -516,11 +521,12 @@
                   <li>Domain, business email &amp; Google listing set up</li>
                   <li>Contact forms &amp; booking connected for you</li>
                 </ul>
+                <span class="svc-more-cue cue-indigo">View details &amp; diagram &rarr;</span>
               </div>
               <a href="https://studio.thirddimensiontek.ca" class="btn btn-outline-indigo btn-full">Start Website Launch &rarr;</a>
             </article>
 
-            <article class="tier-card tier-featured-indigo">
+            <article class="tier-card tier-featured-indigo" data-service-modal="web-store-socials">
               <div>
                 <div class="tier-top-row">
                   <span class="mono-label accent-indigo">MOST POPULAR</span>
@@ -534,11 +540,12 @@
                   <li>Google Business Profile &amp; local search essentials</li>
                   <li>Flexible split-payment options available</li>
                 </ul>
+                <span class="svc-more-cue cue-indigo">View details &amp; diagram &rarr;</span>
               </div>
               <a href="https://studio.thirddimensiontek.ca" class="btn btn-indigo btn-full">Start Store &amp; Socials &rarr;</a>
             </article>
 
-            <article class="tier-card">
+            <article class="tier-card" data-service-modal="web-custom">
               <div>
                 <div class="tier-top-row">
                   <span class="mono-label accent-indigo">PICK WHAT YOU NEED</span>
@@ -552,6 +559,7 @@
                   <li>Standalone logo, brand kit, or Reels shoot</li>
                   <li>Site rescues, email migrations, video edits &amp; <strong>much more!</strong></li>
                 </ul>
+                <span class="svc-more-cue cue-indigo">View details &amp; diagram &rarr;</span>
               </div>
               <button type="button" class="btn btn-outline-indigo btn-full jump-intake" data-select-div="div2" data-package="Custom App / À La Carte">
                 Get a Custom Quote
@@ -562,7 +570,7 @@
           <div style="margin-top:1.75rem;">
             <span class="mono-label accent-indigo">OPTIONAL HOSTING, LOCAL SEO &amp; MARKETING PLANS &middot; NO LOCK-IN &middot; SAVE ~25% YEARLY</span>
             <div class="tier-grid" style="margin-top:0.85rem;">
-              <article class="tier-card">
+              <article class="tier-card" data-service-modal="plan-edge-care">
                 <div>
                   <div class="tier-top-row">
                     <span class="mono-label accent-indigo">EDGE CARE</span>
@@ -575,11 +583,12 @@
                     <li>Uptime &amp; security monitoring + DNS/email support</li>
                     <li>Up to 2 content or photo updates per month</li>
                   </ul>
+                  <span class="svc-more-cue cue-indigo">View details &amp; diagram &rarr;</span>
                 </div>
                 <a href="https://studio.thirddimensiontek.ca" class="btn btn-outline-indigo btn-full">Choose Care Plan &rarr;</a>
               </article>
 
-              <article class="tier-card tier-featured-indigo">
+              <article class="tier-card tier-featured-indigo" data-service-modal="plan-local-seo">
                 <div>
                   <div class="tier-top-row">
                     <span class="mono-label accent-indigo">BEST VALUE</span>
@@ -593,11 +602,12 @@
                     <li>Local SEO, 1-tap review link &amp; monthly lead report</li>
                     <li>Up to 4 content/photo updates per month</li>
                   </ul>
+                  <span class="svc-more-cue cue-indigo">View details &amp; diagram &rarr;</span>
                 </div>
                 <a href="https://studio.thirddimensiontek.ca" class="btn btn-indigo btn-full">Choose SEO &amp; Growth &rarr;</a>
               </article>
 
-              <article class="tier-card">
+              <article class="tier-card" data-service-modal="plan-full-mkt">
                 <div>
                   <div class="tier-top-row">
                     <span class="mono-label accent-indigo">FULL LAUNCH</span>
@@ -610,6 +620,7 @@
                     <li>Monthly short-form Reels / Shorts creative</li>
                     <li>Local Meta &amp; Google ad management (ad spend direct)</li>
                   </ul>
+                  <span class="svc-more-cue cue-indigo">View details &amp; diagram &rarr;</span>
                 </div>
                 <a href="https://studio.thirddimensiontek.ca" class="btn btn-outline-indigo btn-full">Start Full Marketing &rarr;</a>
               </article>
@@ -707,20 +718,23 @@
           </div>
 
           <div class="pricing-strip">
-            <div class="mini-card">
+            <div class="mini-card" data-service-modal="lab-precheck">
               <span class="price-tag price-amber">$0 CAD · Free</span>
               <h4>1. Photo Pre-Check First</h4>
               <p>Send sharp front &amp; back photos before paying a dime to ship — we check visual feasibility upfront.</p>
+              <span class="svc-more-cue cue-amber">View details &amp; diagram &rarr;</span>
             </div>
-            <div class="mini-card mini-card-amber">
+            <div class="mini-card mini-card-amber" data-service-modal="lab-standard">
               <span class="price-tag price-amber">Typical: $95 – $199 CAD</span>
               <h4>2. Ports &amp; Standard Board Repair</h4>
               <p>Console HDMI/USB-C ports, plus appliance, furnace/AC &amp; pool/spa board repairs (relays, caps, traces). Bench check waived on approved repairs.</p>
+              <span class="svc-more-cue cue-amber">View details &amp; diagram &rarr;</span>
             </div>
-            <div class="mini-card">
+            <div class="mini-card" data-service-modal="lab-complex">
               <span class="price-tag price-amber">Typical: $199 – $299+ CAD</span>
               <h4>3. Complex / Industrial Bench</h4>
               <p>Multi-layer micro-soldering, heavy power supplies, or specialty commercial boards — quoted clearly before work starts.</p>
+              <span class="svc-more-cue cue-amber">View details &amp; diagram &rarr;</span>
             </div>
           </div>
           <p class="price-footnote">Typical bench turnaround: 2–5 business days once received (parts permitting). Exact quote confirmed before any soldering begins.</p>
@@ -1162,6 +1176,7 @@
 
   <script src="./turnstile-init.js"></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTdtTurnstileLoad&render=explicit" async defer></script>
+  <script src="./service-modals.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
