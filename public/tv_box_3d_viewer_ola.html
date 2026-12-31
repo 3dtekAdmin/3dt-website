@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Prepared for Ola — Protective TV Box Preview &amp; Quote</title>
+  <link rel="stylesheet" href="/tv_box_3d_viewer_ola.css" />
+  <script src="/tv_box_3d_viewer_ola.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot" aria-hidden="true"></div>
+      <div class="brand-text">
+        <div class="brand-title">Prepared for Ola</div>
+        <div class="brand-sub">Protective TV Box · Preview &amp; Quote</div>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="View Switcher">
+      <button id="tab-preview" class="tab-btn active" type="button">3D Preview</button>
+      <button id="tab-quote" class="tab-btn" type="button">Quote View</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- 3D PREVIEW TAB -->
+    <section id="view-preview" class="view view-preview active">
+      <div class="canvas-wrap">
+        <canvas id="gl"></canvas>
+
+        <div class="hint-pill">Drag to spin · Pinch to zoom · Tap parts</div>
+
+        <div id="pick-pin" class="pick-pin hidden" aria-hidden="true"></div>
+        <div id="pick-card" class="pick-card hidden" role="dialog" aria-live="polite">
+          <div class="pick-head">
+            <span id="pick-title" class="pick-title">Part</span>
+            <button id="btn-pick-close" class="icon-close" type="button" aria-label="Close label">×</button>
+          </div>
+          <p id="pick-detail" class="pick-detail"></p>
+        </div>
+
+        <div id="webgl-error" class="webgl-error hidden">
+          <div class="err-box">
+            <h2>3D Preview Unavailable</h2>
+            <p>Your browser could not start 3D graphics. You can still review everything in the <strong>Quote View</strong> tab.</p>
+            <button id="btn-err-quote" class="cta-btn" type="button">Open Quote View</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile-Friendly Bottom Control Dock -->
+      <div class="dock">
+        <div class="dock-row dock-options">
+          <div class="opt-group">
+            <span class="opt-label">Build Option</span>
+            <div class="seg-group">
+              <button data-design="dresser" class="design-btn seg-btn active" type="button">On-Dresser Box</button>
+              <button data-design="wall" class="design-btn seg-btn" type="button">Wall-Mount Hinged</button>
+            </div>
+          </div>
+          <div class="opt-group">
+            <span class="opt-label">Finish</span>
+            <div class="seg-group">
+              <button data-finish="painted" class="finish-btn seg-btn active" type="button">Painted</button>
+              <button data-finish="natural" class="finish-btn seg-btn" type="button">Non-Painted</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dock-row dock-actions">
+          <div class="chip-scroll">
+            <button id="btn-open" class="chip-btn" type="button">Open Front</button>
+            <button id="btn-room" class="chip-btn active" type="button">Show Room</button>
+            <button data-cam="front" class="cam-btn chip-btn" type="button">Front</button>
+            <button data-cam="back" class="cam-btn chip-btn" type="button">Back</button>
+            <button data-cam="top" class="cam-btn chip-btn" type="button">Top</button>
+            <button data-cam="under" class="cam-btn chip-btn" type="button">Under</button>
+          </div>
+          <button id="btn-to-quote" class="cta-btn" type="button">
+            <span>View Quote</span>
+            <span id="cta-total" class="cta-price">$493.10</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE VIEW TAB -->
+    <section id="view-quote" class="view view-quote">
+      <div class="quote-scroll">
+        <article class="quote-card">
+          <div class="quote-header">
+            <div>
+              <div class="eyebrow">Custom Project Quote</div>
+              <h1 class="quote-title">Prepared for Ola</h1>
+              <p class="quote-lead">Protective TV enclosure with shatterproof clear front shield, built-in cooling vents, cable pass-through, and TV mounting included.</p>
+            </div>
+            <div class="total-badge">
+              <span class="total-badge-lbl">Total Due</span>
+              <span id="q-hero-total" class="total-badge-num">$493.10</span>
+              <span class="total-badge-sub">excl. tax</span>
+            </div>
+          </div>
+
+          <div class="quote-switchers">
+            <div class="opt-group">
+              <span class="opt-label">Choose Build Option</span>
+              <div class="seg-group">
+                <button data-design="dresser" class="design-btn seg-btn active" type="button">On-Dresser Box</button>
+                <button data-design="wall" class="design-btn seg-btn" type="button">Wall-Mount Hinged</button>
+              </div>
+            </div>
+            <div class="opt-group">
+              <span class="opt-label">Choose Finish</span>
+              <div class="seg-group">
+                <button data-finish="painted" class="finish-btn seg-btn active" type="button">Painted</button>
+                <button data-finish="natural" class="finish-btn seg-btn" type="button">Non-Painted</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="selected-desc-box">
+            <div id="q-option-title" class="selected-desc-title">On-Dresser Box · Painted</div>
+            <p id="q-option-desc" class="selected-desc-text">Rests securely on top of your dresser with raised feet for airflow and cord routing. Internal steel bracket supports your TV safely with minimal plaster wall contact.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="quote-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th class="num">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="q-rows"></tbody>
+              <tfoot>
+                <tr class="sub-row">
+                  <td>Standard Subtotal</td>
+                  <td id="q-subtotal" class="num">$730.60</td>
+                </tr>
+                <tr class="credit-row">
+                  <td>Returning Customer Courtesy Credit <span class="credit-note">(One-time 50% labor discount)</span></td>
+                  <td id="q-credit" class="num">-$237.50</td>
+                </tr>
+                <tr class="total-row">
+                  <td>Total Due <span class="tax-note">(excl. tax)</span></td>
+                  <td id="q-total" class="num">$493.10</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="included-grid">
+            <div class="info-box">
+              <h2>What&rsquo;s Included</h2>
+              <ul>
+                <li>Shatterproof clear front panel that protects against kids &amp; guests</li>
+                <li>TV remotes work smoothly straight through the clear shield</li>
+                <li>Top &amp; bottom airflow vents keep your TV cool and sound clear</li>
+                <li>Clean bottom cord opening for game consoles &amp; streaming boxes</li>
+                <li>TV mounting bracket, installation &amp; final cleanup included</li>
+              </ul>
+            </div>
+            <div class="info-box">
+              <h2>Terms &amp; Next Steps</h2>
+              <ul>
+                <li>Standard labor rate is <strong>$50.00/hr</strong></li>
+                <li>Returning customer credit is a one-time courtesy honoring your prior rate</li>
+                <li>50% deposit to begin work; remaining 50% due upon completion</li>
+                <li>Quote valid for 30 days</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="quote-footer-actions">
+            <button id="btn-back-preview" class="sec-btn" type="button">&larr; Back to 3D Preview</button>
+            <button id="btn-print" class="cta-btn" type="button">Print / Save Quote</button>
+          </div>
+
+          <div class="brand-foot">Third Dimension Tek · London, ON · thirddimensiontek.ca</div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
