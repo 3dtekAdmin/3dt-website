@@ -279,7 +279,7 @@ export default {
     }
 
     if (url.pathname === '/api/quote-status' && request.method === 'GET') {
-      const opsOrigin = getOpsOrigin(env);
+      const opsOrigin = resolveOpsOrigin(env);
       if (!opsOrigin || !env.OPS_INGEST_SECRET) {
         return jsonResponse({ ok: true, found: false }, 200);
       }
