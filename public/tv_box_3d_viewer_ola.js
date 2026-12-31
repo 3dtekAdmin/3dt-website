@@ -2,62 +2,86 @@
   'use strict';
 
   // =========================================================================
-  // 1. STATE & QUOTES (Prepared for Ola — 2 Options x 2 Finishes)
+  // 1. PRE-FAB CUSTOMER QUOTE CONFIG (Edit this block to clone for any client)
   // =========================================================================
-  const QUOTES = {
-    dresser_painted: {
-      title: 'On-Dresser Box · Painted',
-      desc: 'Rests securely on top of your dresser with raised feet for cooling airflow and cord routing. Internal steel bracket supports your TV safely with minimal wall contact. Finished in two smooth coats of satin black enamel.',
-      rows: [
-        ['Materials & Hardware', '$255.60'],
-        ['Sourcing & Layout (1.0 hr)', '$50.00'],
-        ['Fabrication & Assembly (4.5 hr)', '$225.00'],
-        ['Prep & Satin Finish (1.5 hr)', '$75.00'],
-        ['TV Mounting & Setup (2.5 hr)', '$125.00']
-      ],
-      subtotal: '$730.60',
-      credit: '-$237.50',
-      total: '$493.10'
-    },
-    dresser_natural: {
-      title: 'On-Dresser Box · Non-Painted',
-      desc: 'Rests securely on top of your dresser with raised feet for cooling airflow and cord routing. Internal steel bracket supports your TV safely with minimal wall contact. Delivered cleanly sanded in natural unfinished wood.',
-      rows: [
-        ['Materials & Hardware', '$225.60'],
-        ['Sourcing & Layout (1.0 hr)', '$50.00'],
-        ['Fabrication & Assembly (4.5 hr)', '$225.00'],
-        ['TV Mounting & Setup (2.5 hr)', '$125.00']
-      ],
-      subtotal: '$625.60',
-      credit: '-$200.00',
-      total: '$425.60'
-    },
-    wall_painted: {
-      title: 'Wall-Mount Hinged · Painted',
-      desc: 'Slim floating enclosure mounted flush to your wall with a left-hinged front door and keyed lock for quick owner access. Finished in two durable coats of satin black enamel.',
-      rows: [
-        ['Materials & Hardware', '$379.18'],
-        ['Sourcing & Layout (1.5 hr)', '$75.00'],
-        ['Fabrication & Assembly (5.5 hr)', '$275.00'],
-        ['Prep & Satin Finish (2.0 hr)', '$100.00'],
-        ['Wall Mounting & Install (3.0 hr)', '$150.00']
-      ],
-      subtotal: '$979.18',
-      credit: '-$300.00',
-      total: '$679.18'
-    },
-    wall_natural: {
-      title: 'Wall-Mount Hinged · Non-Painted',
-      desc: 'Slim floating enclosure mounted flush to your wall with a left-hinged front door and keyed lock for quick owner access. Delivered cleanly sanded in natural unfinished wood.',
-      rows: [
-        ['Materials & Hardware', '$343.22'],
-        ['Sourcing & Layout (1.5 hr)', '$75.00'],
-        ['Fabrication & Assembly (5.5 hr)', '$275.00'],
-        ['Wall Mounting & Install (3.0 hr)', '$150.00']
-      ],
-      subtotal: '$843.22',
-      credit: '-$250.00',
-      total: '$593.22'
+  const PREFAB_QUOTE_CONFIG = {
+    quoteId: '3DT-OLA-TVBOX',
+    customerName: 'Ola',
+    projectTitle: 'Protective TV Box',
+    projectSubtitle: 'Protective TV Box · Preview & Quote',
+    estimatedCompletion: 'Saturday (drop-off included)',
+    depositPercent: 50,
+    currency: 'CAD',
+    etransferEmail: 'contact@thirddimensiontek.ca',
+    businessName: 'Third Dimension Tek',
+    businessCity: 'London, ON',
+    businessPhone: '(226) 884-8673',
+    businessWebsite: 'thirddimensiontek.ca',
+    notifyEndpoint: '/api/quote-accept',
+    storageKey: '3dt_quote_prefab_ola_v1',
+    quotes: {
+      dresser_painted: {
+        title: 'On-Dresser Box · Painted',
+        shortLabel: 'On-Dresser Painted',
+        desc: 'Rests securely on top of your dresser with raised feet for cooling airflow and cord routing. Internal steel bracket supports your TV safely with minimal wall contact. Finished in two smooth coats of satin black enamel.',
+        rows: [
+          ['Materials & Hardware', '$255.60'],
+          ['Sourcing & Layout (1.0 hr)', '$50.00'],
+          ['Fabrication & Assembly (4.5 hr)', '$225.00'],
+          ['Prep & Satin Finish (1.5 hr)', '$75.00'],
+          ['TV Mounting & Setup (2.5 hr)', '$125.00']
+        ],
+        subtotal: '$730.60',
+        credit: '-$237.50',
+        total: '$493.10',
+        totalNum: 493.10
+      },
+      dresser_natural: {
+        title: 'On-Dresser Box · Non-Painted',
+        shortLabel: 'On-Dresser Non-Painted',
+        desc: 'Rests securely on top of your dresser with raised feet for cooling airflow and cord routing. Internal steel bracket supports your TV safely with minimal wall contact. Delivered cleanly sanded in natural unfinished wood.',
+        rows: [
+          ['Materials & Hardware', '$225.60'],
+          ['Sourcing & Layout (1.0 hr)', '$50.00'],
+          ['Fabrication & Assembly (4.5 hr)', '$225.00'],
+          ['TV Mounting & Setup (2.5 hr)', '$125.00']
+        ],
+        subtotal: '$625.60',
+        credit: '-$200.00',
+        total: '$425.60',
+        totalNum: 425.60
+      },
+      wall_painted: {
+        title: 'Wall-Mount Hinged · Painted',
+        shortLabel: 'Wall-Mount Painted',
+        desc: 'Slim floating enclosure mounted flush to your wall with a left-hinged front door and keyed lock for quick owner access. Finished in two durable coats of satin black enamel.',
+        rows: [
+          ['Materials & Hardware', '$379.18'],
+          ['Sourcing & Layout (1.5 hr)', '$75.00'],
+          ['Fabrication & Assembly (5.5 hr)', '$275.00'],
+          ['Prep & Satin Finish (2.0 hr)', '$100.00'],
+          ['Wall Mounting & Install (3.0 hr)', '$150.00']
+        ],
+        subtotal: '$979.18',
+        credit: '-$300.00',
+        total: '$679.18',
+        totalNum: 679.18
+      },
+      wall_natural: {
+        title: 'Wall-Mount Hinged · Non-Painted',
+        shortLabel: 'Wall-Mount Non-Painted',
+        desc: 'Slim floating enclosure mounted flush to your wall with a left-hinged front door and keyed lock for quick owner access. Delivered cleanly sanded in natural unfinished wood.',
+        rows: [
+          ['Materials & Hardware', '$343.22'],
+          ['Sourcing & Layout (1.5 hr)', '$75.00'],
+          ['Fabrication & Assembly (5.5 hr)', '$275.00'],
+          ['Wall Mounting & Install (3.0 hr)', '$150.00']
+        ],
+        subtotal: '$843.22',
+        credit: '-$250.00',
+        total: '$593.22',
+        totalNum: 593.22
+      }
     }
   };
 
@@ -71,6 +95,70 @@
     selectedPart: null,
     selectedPoint: null
   };
+
+  function defaultAcceptState() {
+    return {
+      stage: 'review',     // 'review' | 'etransfer' | 'sent'
+      signerName: PREFAB_QUOTE_CONFIG.customerName,
+      note: '',
+      acceptedAt: '',
+      sentAt: '',
+      ref: '',
+      notified: false,
+      ticketId: '',
+      offlinePreview: false,
+      snapshot: null
+    };
+  }
+
+  function loadAcceptState() {
+    const base = defaultAcceptState();
+    try {
+      const raw = window.localStorage.getItem(PREFAB_QUOTE_CONFIG.storageKey);
+      if (!raw) return base;
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== 'object') return base;
+      if (saved.design === 'dresser' || saved.design === 'wall') state.design = saved.design;
+      if (saved.finish === 'painted' || saved.finish === 'natural') state.finish = saved.finish;
+      return {
+        stage: (saved.stage === 'etransfer' || saved.stage === 'sent') ? saved.stage : 'review',
+        signerName: String(saved.signerName || PREFAB_QUOTE_CONFIG.customerName).slice(0, 120),
+        note: String(saved.note || '').slice(0, 400),
+        acceptedAt: String(saved.acceptedAt || ''),
+        sentAt: String(saved.sentAt || ''),
+        ref: String(saved.ref || '').slice(0, 160),
+        notified: Boolean(saved.notified),
+        ticketId: String(saved.ticketId || ''),
+        offlinePreview: Boolean(saved.offlinePreview),
+        snapshot: (saved.snapshot && typeof saved.snapshot === 'object') ? saved.snapshot : null
+      };
+    } catch (err) {
+      return base;
+    }
+  }
+
+  function saveAcceptState() {
+    try {
+      window.localStorage.setItem(PREFAB_QUOTE_CONFIG.storageKey, JSON.stringify({
+        stage: acceptState.stage,
+        signerName: acceptState.signerName,
+        note: acceptState.note,
+        acceptedAt: acceptState.acceptedAt,
+        sentAt: acceptState.sentAt,
+        ref: acceptState.ref,
+        notified: acceptState.notified,
+        ticketId: acceptState.ticketId,
+        offlinePreview: acceptState.offlinePreview,
+        snapshot: acceptState.snapshot,
+        design: state.design,
+        finish: state.finish
+      }));
+    } catch (err) {
+      // Ignore storage errors in private browsing or sandboxed contexts
+    }
+  }
+
+  const acceptState = loadAcceptState();
 
   // =========================================================================
   // 2. MATRIX & VECTOR MATH
@@ -191,11 +279,261 @@
   function vSub(a, b) { return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
 
   // =========================================================================
-  // 3. UI WIRING (Tab Switch, Options, Finishes)
+  // 3. UI WIRING (Tab Switch, Options, Finishes, Pre-Fab Accept + e-Transfer)
   // =========================================================================
-  function updateQuoteUI() {
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  function formatMoney(num) {
+    return '$' + (Number(num) || 0).toFixed(2);
+  }
+
+  function formatDisplayTime(iso) {
+    if (!iso) return 'Just now';
+    try {
+      return new Date(iso).toLocaleString('en-CA', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit'
+      });
+    } catch (err) {
+      return iso;
+    }
+  }
+
+  function getActiveQuote() {
+    const cfg = PREFAB_QUOTE_CONFIG;
     const key = state.design + '_' + state.finish;
-    const q = QUOTES[key];
+    const q = cfg.quotes[key];
+    const depPct = cfg.depositPercent;
+    const remPct = Math.max(0, 100 - depPct);
+    const depositNum = Math.round(q.totalNum * (depPct / 100) * 100) / 100;
+    const remainingNum = Math.round((q.totalNum - depositNum) * 100) / 100;
+    return {
+      key: key,
+      title: q.title,
+      shortLabel: q.shortLabel,
+      desc: q.desc,
+      rows: q.rows,
+      subtotal: q.subtotal,
+      credit: q.credit,
+      total: q.total,
+      totalNum: q.totalNum,
+      depPct: depPct,
+      remPct: remPct,
+      depositNum: depositNum,
+      remainingNum: remainingNum,
+      depositStr: formatMoney(depositNum),
+      remainingStr: formatMoney(remainingNum),
+      memo: cfg.customerName + ' - ' + q.shortLabel + ' Deposit'
+    };
+  }
+
+  function hydrateBrandText() {
+    const cfg = PREFAB_QUOTE_CONFIG;
+    document.getElementById('brand-title').textContent = 'Prepared for ' + cfg.customerName;
+    document.getElementById('brand-sub').textContent = cfg.projectSubtitle;
+    document.getElementById('q-customer-title').textContent = 'Prepared for ' + cfg.customerName;
+    document.getElementById('brand-foot').textContent = cfg.businessName + ' · ' + cfg.businessCity + ' · ' + cfg.businessWebsite;
+    const nameInput = document.getElementById('accept-name');
+    if (nameInput && acceptState.signerName) nameInput.value = acceptState.signerName;
+    const noteInput = document.getElementById('accept-note');
+    if (noteInput && acceptState.note) noteInput.value = acceptState.note;
+  }
+
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { showToast(okMsg); },
+        function () { fallbackCopy(text, okMsg); }
+      );
+    } else {
+      fallbackCopy(text, okMsg);
+    }
+  }
+
+  function fallbackCopy(text, okMsg) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      const copied = document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(copied ? okMsg : 'Please copy the text manually.');
+    } catch (err) {
+      showToast('Please copy the text manually.');
+    }
+  }
+
+  function buildMailtoFallback(info) {
+    const cfg = PREFAB_QUOTE_CONFIG;
+    const subject = 'e-Transfer Deposit Sent — ' + cfg.customerName + ' (' + info.optionTitle + ')';
+    const bodyLines = [
+      'Hi ' + cfg.businessName + ',',
+      '',
+      'I accepted my quote and sent the ' + info.depositPercent + '% Interac e-Transfer deposit.',
+      'Quote ID: ' + cfg.quoteId,
+      'Name: ' + info.signerName,
+      'Option: ' + info.optionTitle,
+      'Quote Total: ' + info.totalAmount + ' ' + cfg.currency,
+      'Deposit Sent: ' + info.depositAmount + ' ' + cfg.currency,
+      info.etransferRef ? 'Reference #: ' + info.etransferRef : '',
+      info.note ? 'Note: ' + info.note : ''
+    ].filter(Boolean);
+    return 'mailto:' + encodeURIComponent(cfg.etransferEmail)
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(bodyLines.join('\n'));
+  }
+
+  async function sendQuoteEvent(action, payload) {
+    const cfg = PREFAB_QUOTE_CONFIG;
+    if (window.location.protocol === 'file:') {
+      return { ok: false, offlinePreview: true, ticketId: '' };
+    }
+    try {
+      const res = await fetch(cfg.notifyEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: action,
+          company_website: document.getElementById('accept-hp').value || '',
+          quoteId: cfg.quoteId,
+          customerName: cfg.customerName,
+          signerName: payload.signerName,
+          projectTitle: cfg.projectTitle,
+          optionKey: payload.optionKey,
+          optionTitle: payload.optionTitle,
+          totalAmount: payload.totalAmount,
+          depositPercent: payload.depositPercent,
+          depositAmount: payload.depositAmount,
+          remainingAmount: payload.remainingAmount,
+          currency: cfg.currency,
+          memo: payload.memo,
+          etransferEmail: cfg.etransferEmail,
+          etransferRef: payload.etransferRef || '',
+          note: payload.note || '',
+          pageUrl: window.location.href
+        })
+      });
+      const data = await res.json().catch(function () { return {}; });
+      if (!res.ok || !data.ok) {
+        return { ok: false, offlinePreview: false, error: data.error || 'Request failed' };
+      }
+      return { ok: true, offlinePreview: false, ticketId: data.ticketId || '' };
+    } catch (err) {
+      return { ok: false, offlinePreview: false, error: String(err) };
+    }
+  }
+
+  function renderAcceptFlow() {
+    const cfg = PREFAB_QUOTE_CONFIG;
+    const q = getActiveQuote();
+    const stage = acceptState.stage;
+
+    const pill1 = document.getElementById('step-pill-1');
+    const pill2 = document.getElementById('step-pill-2');
+    const pill3 = document.getElementById('step-pill-3');
+
+    pill1.className = 'step-pill' + (stage === 'review' ? ' active' : ' done');
+    pill2.className = 'step-pill' + (stage === 'etransfer' ? ' active' : (stage === 'sent' ? ' done' : ''));
+    pill3.className = 'step-pill' + (stage === 'sent' ? ' active' : '');
+
+    document.getElementById('stage-accept').classList.toggle('hidden', stage !== 'review');
+    document.getElementById('stage-etransfer').classList.toggle('hidden', stage !== 'etransfer');
+    document.getElementById('stage-confirmed').classList.toggle('hidden', stage !== 'sent');
+
+    // Stage 1 copy
+    document.getElementById('accept-selected-summary').textContent =
+      q.title + ' · ' + q.total + ' total · ' + q.depositStr + ' deposit';
+    document.getElementById('accept-check-text').textContent =
+      'I accept this quote for the ' + q.title + ' at ' + q.total + ' ' + cfg.currency +
+      ' and will send the ' + q.depPct + '% deposit (' + q.depositStr + ' ' + cfg.currency +
+      ') via Interac e-Transfer to get started.';
+
+    // Stage 2 copy
+    document.getElementById('et-accepted-summary').textContent =
+      q.title + ' · ' + q.depPct + '% deposit due: ' + q.depositStr + ' ' + cfg.currency;
+    document.getElementById('et-email').textContent = cfg.etransferEmail;
+    document.getElementById('et-amount-label').textContent = 'Exact ' + q.depPct + '% Deposit';
+    document.getElementById('et-amount').textContent = q.depositStr + ' ' + cfg.currency;
+    document.getElementById('et-memo').textContent = q.memo;
+    document.getElementById('et-instructions').textContent =
+      'Open your Canadian banking app, send a zero-fee Interac e-Transfer using the details above, then tap the button below so we can begin gathering materials right away.';
+
+    // Stage 3 receipt (uses safe textContent / DOM nodes)
+    if (stage === 'sent') {
+      const snap = acceptState.snapshot || {
+        optionTitle: q.title,
+        totalAmount: q.total,
+        depositPercent: q.depPct,
+        depositAmount: q.depositStr,
+        remainingAmount: q.remainingStr,
+        signerName: acceptState.signerName || cfg.customerName,
+        memo: q.memo
+      };
+      document.getElementById('conf-heading').textContent = 'Thank you, ' + (snap.signerName || cfg.customerName) + '!';
+
+      const list = document.getElementById('conf-details');
+      list.innerHTML = '';
+      const entries = [
+        ['Selected Option', snap.optionTitle],
+        ['Quote Total', snap.totalAmount + ' ' + cfg.currency],
+        [snap.depositPercent + '% Deposit Sent', snap.depositAmount + ' ' + cfg.currency],
+        ['Remaining Balance on Delivery', snap.remainingAmount + ' ' + cfg.currency],
+        ['Marked Sent', formatDisplayTime(acceptState.sentAt)]
+      ];
+      if (acceptState.ref) entries.push(['Sender / Reference #', acceptState.ref]);
+      if (acceptState.ticketId) entries.push(['Reference Ticket', acceptState.ticketId]);
+      if (acceptState.note) entries.push(['Your Note', acceptState.note]);
+
+      entries.forEach(function (pair) {
+        const li = document.createElement('li');
+        const strong = document.createElement('strong');
+        strong.textContent = pair[0] + ': ';
+        li.appendChild(strong);
+        li.appendChild(document.createTextNode(pair[1]));
+        list.appendChild(li);
+      });
+
+      const statusEl = document.getElementById('conf-notify-status');
+      const fallbackLink = document.getElementById('conf-fallback-link');
+      if (acceptState.notified) {
+        statusEl.textContent = cfg.businessName + ' has been notified! We will verify your e-Transfer and start gathering materials for your ' + cfg.estimatedCompletion + ' finish.';
+        fallbackLink.classList.add('hidden');
+      } else {
+        statusEl.textContent = acceptState.offlinePreview
+          ? 'Saved locally in preview mode. On the live website link, this automatically notifies ' + cfg.businessName + '.'
+          : 'Your confirmation is saved on this device, though we could not reach the notification server automatically. Please send a quick email below or text us so we start right away.';
+        fallbackLink.href = buildMailtoFallback({
+          optionTitle: snap.optionTitle,
+          totalAmount: snap.totalAmount,
+          depositPercent: snap.depositPercent,
+          depositAmount: snap.depositAmount,
+          signerName: snap.signerName || cfg.customerName,
+          etransferRef: acceptState.ref,
+          note: acceptState.note
+        });
+        fallbackLink.classList.remove('hidden');
+      }
+    }
+  }
+
+  function updateQuoteUI() {
+    const cfg = PREFAB_QUOTE_CONFIG;
+    const q = getActiveQuote();
     document.getElementById('cta-total').textContent = q.total;
     document.getElementById('q-hero-total').textContent = q.total;
     document.getElementById('q-option-title').textContent = q.title;
@@ -206,6 +544,14 @@
     document.getElementById('q-subtotal').textContent = q.subtotal;
     document.getElementById('q-credit').textContent = q.credit;
     document.getElementById('q-total').textContent = q.total;
+
+    document.getElementById('q-deposit-pct-lbl').textContent = q.depPct + '% Deposit to Start';
+    document.getElementById('q-deposit-amt').textContent = q.depositStr + ' ' + cfg.currency;
+    document.getElementById('q-remaining-pct-lbl').textContent = q.remPct + '% Remaining on Delivery';
+    document.getElementById('q-remaining-amt').textContent = q.remainingStr + ' ' + cfg.currency;
+    document.getElementById('q-completion-note').textContent = 'Due upon completion — est. ' + cfg.estimatedCompletion;
+
+    renderAcceptFlow();
   }
 
   function clearPick() {
@@ -248,6 +594,136 @@
   document.getElementById('btn-err-quote').addEventListener('click', function () { setTab('quote'); });
   document.getElementById('btn-print').addEventListener('click', function () { window.print(); });
   document.getElementById('btn-pick-close').addEventListener('click', clearPick);
+
+  document.getElementById('accept-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const signerName = document.getElementById('accept-name').value.trim();
+    const note = document.getElementById('accept-note').value.trim();
+    const checked = document.getElementById('accept-check').checked;
+    if (!signerName || !checked) return;
+
+    const q = getActiveQuote();
+    acceptState.stage = 'etransfer';
+    acceptState.signerName = signerName;
+    acceptState.note = note;
+    acceptState.acceptedAt = new Date().toISOString();
+    acceptState.snapshot = {
+      optionKey: q.key,
+      optionTitle: q.title,
+      totalAmount: q.total,
+      depositPercent: q.depPct,
+      depositAmount: q.depositStr,
+      remainingAmount: q.remainingStr,
+      signerName: signerName,
+      memo: q.memo
+    };
+    saveAcceptState();
+    renderAcceptFlow();
+    document.getElementById('accept-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast('Quote accepted! Follow the e-Transfer details below.');
+
+    // Non-blocking notification to Third Dimension Tek
+    sendQuoteEvent('quote_accepted', {
+      signerName: signerName,
+      optionKey: q.key,
+      optionTitle: q.title,
+      totalAmount: q.total,
+      depositPercent: q.depPct,
+      depositAmount: q.depositStr,
+      remainingAmount: q.remainingStr,
+      memo: q.memo,
+      note: note
+    });
+  });
+
+  document.getElementById('btn-change-option').addEventListener('click', function () {
+    acceptState.stage = 'review';
+    saveAcceptState();
+    renderAcceptFlow();
+  });
+
+  document.getElementById('btn-copy-email').addEventListener('click', function () {
+    copyText(PREFAB_QUOTE_CONFIG.etransferEmail, 'e-Transfer email copied!');
+  });
+
+  document.getElementById('btn-copy-amount').addEventListener('click', function () {
+    const q = getActiveQuote();
+    copyText(q.depositNum.toFixed(2), q.depPct + '% deposit amount copied!');
+  });
+
+  document.getElementById('btn-copy-memo').addEventListener('click', function () {
+    copyText(getActiveQuote().memo, 'Memo copied!');
+  });
+
+  document.getElementById('etransfer-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const btn = document.getElementById('btn-sent-etransfer');
+    const ref = document.getElementById('et-ref').value.trim();
+    const q = getActiveQuote();
+    const snap = {
+      optionKey: q.key,
+      optionTitle: q.title,
+      totalAmount: q.total,
+      depositPercent: q.depPct,
+      depositAmount: q.depositStr,
+      remainingAmount: q.remainingStr,
+      signerName: acceptState.signerName || PREFAB_QUOTE_CONFIG.customerName,
+      memo: q.memo
+    };
+
+    btn.disabled = true;
+    btn.textContent = 'Sending Confirmation...';
+
+    const result = await sendQuoteEvent('etransfer_sent', {
+      signerName: snap.signerName,
+      optionKey: snap.optionKey,
+      optionTitle: snap.optionTitle,
+      totalAmount: snap.totalAmount,
+      depositPercent: snap.depositPercent,
+      depositAmount: snap.depositAmount,
+      remainingAmount: snap.remainingAmount,
+      memo: snap.memo,
+      etransferRef: ref,
+      note: acceptState.note
+    });
+
+    acceptState.stage = 'sent';
+    acceptState.sentAt = new Date().toISOString();
+    acceptState.ref = ref;
+    acceptState.notified = Boolean(result.ok);
+    acceptState.ticketId = result.ticketId || '';
+    acceptState.offlinePreview = Boolean(result.offlinePreview);
+    acceptState.snapshot = snap;
+    saveAcceptState();
+
+    btn.disabled = false;
+    btn.textContent = "I\u2019ve Sent the e-Transfer \u2713";
+    renderAcceptFlow();
+    document.getElementById('accept-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast(result.ok ? 'Thank you! ' + PREFAB_QUOTE_CONFIG.businessName + ' has been notified.' : 'Saved! See confirmation details below.');
+  });
+
+  document.getElementById('btn-reset-accept').addEventListener('click', function () {
+    try { window.localStorage.removeItem(PREFAB_QUOTE_CONFIG.storageKey); } catch (err) { /* ignore */ }
+    const fresh = defaultAcceptState();
+    acceptState.stage = fresh.stage;
+    acceptState.signerName = fresh.signerName;
+    acceptState.note = fresh.note;
+    acceptState.acceptedAt = fresh.acceptedAt;
+    acceptState.sentAt = fresh.sentAt;
+    acceptState.ref = fresh.ref;
+    acceptState.notified = fresh.notified;
+    acceptState.ticketId = fresh.ticketId;
+    acceptState.offlinePreview = fresh.offlinePreview;
+    acceptState.snapshot = fresh.snapshot;
+    document.getElementById('accept-name').value = PREFAB_QUOTE_CONFIG.customerName;
+    document.getElementById('accept-note').value = '';
+    document.getElementById('accept-check').checked = false;
+    document.getElementById('et-ref').value = '';
+    renderAcceptFlow();
+  });
+
+  hydrateBrandText();
 
   document.querySelectorAll('.design-btn').forEach(function (b) {
     b.addEventListener('click', function () {

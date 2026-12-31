@@ -278,7 +278,7 @@ export default {
       }
     }
 
-    if (url.pathname === '/api/intake' || url.pathname === '/api/chat' || url.pathname === '/api/wizard' || url.pathname === '/api/ticket-status') {
+    if (url.pathname === '/api/intake' || url.pathname === '/api/chat' || url.pathname === '/api/wizard' || url.pathname === '/api/ticket-status' || url.pathname === '/api/quote-accept') {
       if (request.method !== 'POST') {
         return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
       }
@@ -300,6 +300,7 @@ export default {
       if (url.pathname === '/api/chat') return handleChat(request, env, ctx);
       if (url.pathname === '/api/wizard') return handleWizard(request, env);
       if (url.pathname === '/api/ticket-status') return handleTicketStatus(request, env);
+      if (url.pathname === '/api/quote-accept') return handleQuoteAccept(request, env, ctx);
     }
 
     return env.ASSETS.fetch(request);
@@ -1196,6 +1197,148 @@ async function handleTicketStatus(request, env) {
     return jsonResponse(data, res.status);
   } catch {
     return jsonResponse({ ok: false, error: 'Could not reach ticket status right now. Please try again or call (226) 884-8673.' }, 502);
+  }
+}
+
+async function handleQuoteAccept(request, env, ctx) {
+  try {
+    const ip = getClientIp(request);
+
+    if (!checkRateLimit(`quote:${ip}`, 10, 60 * 60 * 1000)) {
+      console.warn(JSON.stringify({ event: 'quote_accept_rate_limited', ip }));
+      return jsonResponse({ ok: false, error: 'Too many submissions. Please wait a bit or call (226) 884-8673.' }, 429);
+    }
+
+    let body;
+    try {
+      body = await readBoundedJson(request, 12288);
+    } catch (err) {
+      const status = err?.status === 413 ? 413 : 400;
+      return jsonResponse({ ok: false, error: status === 413 ? 'Request payload too large.' : 'Invalid JSON payload.' }, status);
+    }
+
+    // Honeypot check (silently accept and drop bots)
+    const hpVal = String(body.company_website || body.website_hp || '').trim();
+    if (hpVal !== '') {
+      console.warn(JSON.stringify({ event: 'quote_accept_honeypot_dropped', ip }));
+      return jsonResponse({ ok: true, recorded: true }, 200);
+    }
+
+    const action = String(body.action || '').trim();
+    if (action !== 'quote_accepted' && action !== 'etransfer_sent') {
+      return jsonResponse({ ok: false, error: 'Invalid quote action.' }, 400);
+    }
+
+    const customerName = String(body.customerName || '').trim().slice(0, 120);
+    const signerName = String(body.signerName || customerName).trim().slice(0, 120);
+    const quoteId = String(body.quoteId || '').trim().slice(0, 60);
+    const projectTitle = String(body.projectTitle || '').trim().slice(0, 120);
+    const optionKey = String(body.optionKey || '').trim().slice(0, 60);
+    const optionTitle = String(body.optionTitle || '').trim().slice(0, 140);
+    const totalAmount = String(body.totalAmount || '').trim().slice(0, 32);
+    const rawPct = Number(body.depositPercent);
+    const depositPercent = Number.isFinite(rawPct) ? Math.min(100, Math.max(0, Math.round(rawPct))) : 50;
+    const depositAmount = String(body.depositAmount || '').trim().slice(0, 32);
+    const remainingAmount = String(body.remainingAmount || '').trim().slice(0, 32);
+    const currency = String(body.currency || 'CAD').trim().slice(0, 8) || 'CAD';
+    const memo = String(body.memo || '').trim().slice(0, 160);
+    const etransferEmail = String(body.etransferEmail || '').trim().slice(0, 140);
+    const etransferRef = String(body.etransferRef || '').trim().slice(0, 160);
+    const note = String(body.note || '').trim().slice(0, 600);
+    const pageUrl = String(body.pageUrl || '').trim().slice(0, 240);
+
+    if (!customerName || !optionTitle || !totalAmount || !depositAmount) {
+      return jsonResponse({ ok: false, error: 'Missing required quote acceptance details.' }, 400);
+    }
+
+    const recordedAt = new Date().toISOString();
+    const isSent = action === 'etransfer_sent';
+    const channel = isSent ? 'Quote Deposit e-Transfer Sent' : 'Quote Accepted';
+    const banner = isSent
+      ? 'INTERAC E-TRANSFER DEPOSIT MARKED SENT'
+      : 'QUOTE ACCEPTED (AWAITING E-TRANSFER)';
+
+    const lines = [
+      banner,
+      quoteId ? `Quote ID: ${quoteId}` : '',
+      projectTitle ? `Project: ${projectTitle}` : '',
+      `Customer: ${customerName}`,
+      `Signed By: ${signerName || customerName}`,
+      `Selected Option: ${optionTitle}`,
+      `Quote Total: ${totalAmount} ${currency}`,
+      `Deposit (${depositPercent}%): ${depositAmount} ${currency}`,
+      remainingAmount ? `Remaining Balance: ${remainingAmount} ${currency}` : '',
+      etransferEmail ? `e-Transfer To: ${etransferEmail}` : '',
+      memo ? `Suggested Memo: ${memo}` : '',
+      etransferRef ? `Sender / Bank Ref #: ${etransferRef}` : '',
+      note ? `Customer Note: ${note}` : '',
+      pageUrl ? `Page: ${pageUrl}` : '',
+      `Timestamp (UTC): ${recordedAt}`
+    ].filter(Boolean);
+
+    let ticketId = null;
+    if (env.APPS_SCRIPT_URL && env.WEBHOOK_SECRET) {
+      const formParams = new URLSearchParams({
+        secret: env.WEBHOOK_SECRET,
+        channel,
+        division: 'DIV.01 Field Systems',
+        to_email: 'contact@thirddimensiontek.ca',
+        caller: `${signerName || customerName} (${quoteId || 'Customer Quote'})`,
+        reply_method: 'Customer Quote Portal',
+        message: lines.join('\n')
+      });
+
+      try {
+        const upstream = await fetch(env.APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8' },
+          body: formParams.toString(),
+          redirect: 'follow'
+        });
+        const upstreamText = await upstream.text();
+        let parsed = {};
+        try {
+          parsed = JSON.parse(upstreamText);
+        } catch {
+          parsed = { ok: upstream.ok };
+        }
+        if (parsed && parsed.ticketId) ticketId = parsed.ticketId;
+        if (!upstream.ok || parsed.ok === false) {
+          console.error(JSON.stringify({
+            event: 'quote_accept_upstream_error',
+            status: upstream.status,
+            error: parsed.error || 'upstream_rejected'
+          }));
+        }
+      } catch (err) {
+        console.error(JSON.stringify({ event: 'quote_accept_upstream_exception', message: String(err) }));
+      }
+    } else {
+      console.warn(JSON.stringify({ event: 'quote_accept_missing_apps_script' }));
+    }
+
+    const opsPayload = {
+      full_name: signerName || customerName,
+      phone: '',
+      email: '',
+      division: 'DIV.01 Field Systems',
+      channel,
+      reply_method: 'Quote Portal',
+      service_type: optionTitle,
+      subject: `${channel}: ${customerName} — ${optionTitle} (${depositAmount})`,
+      details: lines.join('\n')
+    };
+    if (ctx && typeof ctx.waitUntil === 'function') {
+      ctx.waitUntil(forwardToOpsSuite(env, opsPayload));
+    } else {
+      await forwardToOpsSuite(env, opsPayload);
+    }
+
+    console.log(JSON.stringify({ event: 'quote_accept_logged', action, quoteId, optionKey, ticketId }));
+    return jsonResponse({ ok: true, action, recordedAt, ticketId }, 200);
+  } catch (err) {
+    console.error(JSON.stringify({ event: 'quote_accept_exception', message: String(err) }));
+    return jsonResponse({ ok: false, error: 'Could not record quote confirmation right now.' }, 500);
   }
 }
 

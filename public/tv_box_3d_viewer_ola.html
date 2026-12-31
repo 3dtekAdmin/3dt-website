@@ -13,8 +13,8 @@
     <div class="brand">
       <div class="brand-dot" aria-hidden="true"></div>
       <div class="brand-text">
-        <div class="brand-title">Prepared for Ola</div>
-        <div class="brand-sub">Protective TV Box · Preview &amp; Quote</div>
+        <div id="brand-title" class="brand-title">Prepared for Ola</div>
+        <div id="brand-sub" class="brand-sub">Protective TV Box · Preview &amp; Quote</div>
       </div>
     </div>
     <nav class="tabs" aria-label="View Switcher">
@@ -92,7 +92,7 @@
           <div class="quote-header">
             <div>
               <div class="eyebrow">Custom Project Quote</div>
-              <h1 class="quote-title">Prepared for Ola</h1>
+              <h1 id="q-customer-title" class="quote-title">Prepared for Ola</h1>
               <p class="quote-lead">Protective TV enclosure with shatterproof clear front shield, built-in cooling vents, cable pass-through, and TV mounting included.</p>
             </div>
             <div class="total-badge">
@@ -150,6 +150,109 @@
             </table>
           </div>
 
+          <div class="split-grid">
+            <div class="split-card is-now">
+              <span id="q-deposit-pct-lbl" class="split-lbl">50% Deposit to Start</span>
+              <div id="q-deposit-amt" class="split-amt">$246.55 CAD</div>
+              <div class="split-sub">Zero-fee Interac e-Transfer &mdash; we begin gathering materials right away</div>
+            </div>
+            <div class="split-card">
+              <span id="q-remaining-pct-lbl" class="split-lbl">50% Remaining on Delivery</span>
+              <div id="q-remaining-amt" class="split-amt">$246.55 CAD</div>
+              <div id="q-completion-note" class="split-sub">Due upon completion &mdash; est. Saturday (drop-off included)</div>
+            </div>
+          </div>
+
+          <section id="accept-panel" class="accept-panel" aria-label="Quote Acceptance and Deposit">
+            <div class="step-pills" role="list">
+              <span id="step-pill-1" class="step-pill active" role="listitem">1. Accept Quote</span>
+              <span id="step-pill-2" class="step-pill" role="listitem">2. Send e-Transfer</span>
+              <span id="step-pill-3" class="step-pill" role="listitem">3. Sent</span>
+            </div>
+
+            <!-- Stage 1: Accept Quote -->
+            <div id="stage-accept">
+              <div class="accept-head">
+                <h2 class="accept-title">Ready to Move Forward?</h2>
+                <div id="accept-selected-summary" class="accept-summary-pill">On-Dresser Box · Painted · $493.10 total · $246.55 deposit</div>
+              </div>
+              <form id="accept-form" class="accept-form">
+                <input type="text" id="accept-hp" name="company_website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <div class="field-row">
+                  <div class="field">
+                    <label for="accept-name">Your Name *</label>
+                    <input id="accept-name" class="text-input" type="text" value="Ola" maxlength="120" required />
+                  </div>
+                  <div class="field">
+                    <label for="accept-note">Optional Note</label>
+                    <input id="accept-note" class="text-input" type="text" maxlength="400" placeholder="e.g. Best time for Saturday drop-off" />
+                  </div>
+                </div>
+                <label class="check-row" for="accept-check">
+                  <input id="accept-check" type="checkbox" required />
+                  <span id="accept-check-text">I accept this quote for the On-Dresser Box (Painted) at $493.10 CAD and will send the 50% deposit ($246.55 CAD) via Interac e-Transfer to get started.</span>
+                </label>
+                <button id="btn-accept-quote" class="btn-accept" type="submit">Accept Quote &amp; Go to e-Transfer &rarr;</button>
+              </form>
+            </div>
+
+            <!-- Stage 2: e-Transfer Instructions -->
+            <div id="stage-etransfer" class="hidden">
+              <div class="accepted-banner">
+                <div>
+                  <div class="accepted-badge">Quote Accepted &check;</div>
+                  <div id="et-accepted-summary" class="accepted-sub">On-Dresser Box · Painted · 50% deposit due: $246.55 CAD</div>
+                </div>
+                <button id="btn-change-option" class="link-btn" type="button">Change Option</button>
+              </div>
+
+              <div class="et-box">
+                <div class="et-row">
+                  <div class="et-meta">
+                    <span class="et-label">Send To</span>
+                    <span id="et-email" class="et-val">contact@thirddimensiontek.ca</span>
+                  </div>
+                  <button id="btn-copy-email" class="copy-btn" type="button">Copy Email</button>
+                </div>
+                <div class="et-row">
+                  <div class="et-meta">
+                    <span id="et-amount-label" class="et-label">Exact 50% Deposit</span>
+                    <span id="et-amount" class="et-val et-val-accent">$246.55 CAD</span>
+                  </div>
+                  <button id="btn-copy-amount" class="copy-btn" type="button">Copy Amount</button>
+                </div>
+                <div class="et-row">
+                  <div class="et-meta">
+                    <span class="et-label">Message / Memo</span>
+                    <span id="et-memo" class="et-val">Ola - On-Dresser Painted Deposit</span>
+                  </div>
+                  <button id="btn-copy-memo" class="copy-btn" type="button">Copy Memo</button>
+                </div>
+              </div>
+
+              <p id="et-instructions" class="et-instructions">Open your Canadian banking app, send a zero-fee Interac e-Transfer using the details above, then tap the button below so we can start right away.</p>
+
+              <form id="etransfer-form" class="etransfer-form">
+                <input id="et-ref" class="text-input" type="text" maxlength="160" placeholder="Sender name or bank confirmation # (optional)" />
+                <button id="btn-sent-etransfer" class="btn-sent" type="submit">I&rsquo;ve Sent the e-Transfer &check;</button>
+              </form>
+            </div>
+
+            <!-- Stage 3: Confirmed Receipt -->
+            <div id="stage-confirmed" class="hidden">
+              <div class="confirmed-box">
+                <div class="confirmed-badge">DEPOSIT MARKED SENT &check;</div>
+                <h2 id="conf-heading" class="conf-heading">Thank you, Ola!</h2>
+                <ul id="conf-details" class="conf-list"></ul>
+                <p id="conf-notify-status" class="conf-status"></p>
+                <a id="conf-fallback-link" class="fallback-link hidden" href="mailto:contact@thirddimensiontek.ca">Email confirmation directly &rarr;</a>
+                <div class="conf-actions">
+                  <button id="btn-reset-accept" class="link-btn" type="button">Change Selection / Start Over</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <div class="included-grid">
             <div class="info-box">
               <h2>What&rsquo;s Included</h2>
@@ -177,10 +280,12 @@
             <button id="btn-print" class="cta-btn" type="button">Print / Save Quote</button>
           </div>
 
-          <div class="brand-foot">Third Dimension Tek · London, ON · thirddimensiontek.ca</div>
+          <div id="brand-foot" class="brand-foot">Third Dimension Tek · London, ON · thirddimensiontek.ca</div>
         </article>
       </div>
     </section>
   </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
