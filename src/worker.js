@@ -278,6 +278,26 @@ export default {
       }
     }
 
+    if (url.pathname === '/api/quote-status' && request.method === 'GET') {
+      const opsOrigin = getOpsOrigin(env);
+      if (!opsOrigin || !env.OPS_INGEST_SECRET) {
+        return jsonResponse({ ok: true, found: false }, 200);
+      }
+      const qId = url.searchParams.get('quoteId') || '';
+      const pg = url.searchParams.get('page') || '';
+      try {
+        const up = await fetch(
+          `${opsOrigin}/api/bridge/quote-status?quoteId=${encodeURIComponent(qId)}&page=${encodeURIComponent(pg)}`,
+          { headers: { 'X-3DT-Ingest-Secret': env.OPS_INGEST_SECRET }, signal: AbortSignal.timeout(6000) }
+        );
+        if (!up.ok) return jsonResponse({ ok: true, found: false }, 200);
+        const data = await up.json().catch(() => ({ ok: true, found: false }));
+        return jsonResponse(data, 200);
+      } catch {
+        return jsonResponse({ ok: true, found: false }, 200);
+      }
+    }
+
     if (url.pathname === '/api/intake' || url.pathname === '/api/chat' || url.pathname === '/api/wizard' || url.pathname === '/api/ticket-status' || url.pathname === '/api/quote-accept') {
       if (request.method !== 'POST') {
         return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);

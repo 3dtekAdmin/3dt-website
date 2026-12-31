@@ -725,6 +725,105 @@
 
   hydrateBrandText();
 
+  // Live whole-page sync with Ops Suite: whenever Jordan resets or updates the quote status in Ops,
+  // clear stale localStorage state and re-render the entire quote page immediately.
+  function applyResetToPreAccepted() {
+    try { window.localStorage.removeItem(PREFAB_QUOTE_CONFIG.storageKey); } catch (err) { /* ignore */ }
+    const fresh = defaultAcceptState();
+    acceptState.stage = fresh.stage;
+    acceptState.signerName = fresh.signerName;
+    acceptState.note = fresh.note;
+    acceptState.acceptedAt = fresh.acceptedAt;
+    acceptState.sentAt = fresh.sentAt;
+    acceptState.ref = fresh.ref;
+    acceptState.notified = fresh.notified;
+    acceptState.ticketId = fresh.ticketId;
+    acceptState.offlinePreview = fresh.offlinePreview;
+    acceptState.snapshot = fresh.snapshot;
+    const nameEl = document.getElementById('accept-name');
+    const noteEl = document.getElementById('accept-note');
+    const chkEl = document.getElementById('accept-check');
+    const refEl = document.getElementById('et-ref');
+    if (nameEl) nameEl.value = PREFAB_QUOTE_CONFIG.customerName;
+    if (noteEl) noteEl.value = '';
+    if (chkEl) chkEl.checked = false;
+    if (refEl) refEl.value = '';
+    updateQuoteUI();
+  }
+
+  let lastSyncedSig = '';
+  async function syncQuoteStatusFromOps() {
+    if (document.hidden) return;
+    if (window.location.protocol === 'file:') return;
+    const activeTag = document.activeElement && document.activeElement.tagName;
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+    try {
+      const res = await fetch(
+        '/api/quote-status?quoteId=' + encodeURIComponent(PREFAB_QUOTE_CONFIG.quoteId) + '&page=tv_box_3d_viewer_ola.html',
+        { cache: 'no-store' }
+      );
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !data.ok || !data.found) return;
+      const sig = [data.quote_status, data.stage, data.approved_at, data.etransfer_reported_at, data.estimated_completion, data.deposit_percent, data.updated_at].join('|');
+      if (sig === lastSyncedSig && !data.pre_accepted) return;
+      lastSyncedSig = sig;
+
+      if (data.estimated_completion) {
+        PREFAB_QUOTE_CONFIG.estimatedCompletion = String(data.estimated_completion);
+      }
+      if (Number.isFinite(Number(data.deposit_percent)) && Number(data.deposit_percent) > 0) {
+        PREFAB_QUOTE_CONFIG.depositPercent = Number(data.deposit_percent);
+      }
+
+      if (data.pre_accepted) {
+        if (acceptState.stage !== 'review') {
+          applyResetToPreAccepted();
+          showToast('Quote reset — ready for fresh review.');
+        } else {
+          updateQuoteUI();
+        }
+      } else if (data.stage === 'sent' && acceptState.stage !== 'sent') {
+        const q = getActiveQuote();
+        acceptState.stage = 'sent';
+        acceptState.signerName = data.approved_by_name || acceptState.signerName || PREFAB_QUOTE_CONFIG.customerName;
+        acceptState.acceptedAt = data.approved_at || acceptState.acceptedAt || new Date().toISOString();
+        acceptState.sentAt = data.etransfer_reported_at || acceptState.sentAt || new Date().toISOString();
+        acceptState.ref = data.etransfer_ref || acceptState.ref || '';
+        acceptState.notified = true;
+        acceptState.snapshot = acceptState.snapshot || {
+          optionKey: q.key, optionTitle: q.title, totalAmount: q.total,
+          depositPercent: q.depPct, depositAmount: q.depositStr, remainingAmount: q.remainingStr,
+          memo: q.memo, signerName: acceptState.signerName
+        };
+        saveAcceptState();
+        updateQuoteUI();
+      } else if (data.stage === 'etransfer' && acceptState.stage !== 'etransfer') {
+        const q = getActiveQuote();
+        acceptState.stage = 'etransfer';
+        acceptState.signerName = data.approved_by_name || acceptState.signerName || PREFAB_QUOTE_CONFIG.customerName;
+        acceptState.acceptedAt = data.approved_at || acceptState.acceptedAt || new Date().toISOString();
+        acceptState.sentAt = '';
+        acceptState.ref = '';
+        acceptState.snapshot = acceptState.snapshot || {
+          optionKey: q.key, optionTitle: q.title, totalAmount: q.total,
+          depositPercent: q.depPct, depositAmount: q.depositStr, remainingAmount: q.remainingStr,
+          memo: q.memo, signerName: acceptState.signerName
+        };
+        saveAcceptState();
+        updateQuoteUI();
+      } else {
+        updateQuoteUI();
+      }
+    } catch (err) {
+      // Ignore transient network errors
+    }
+  }
+
+  syncQuoteStatusFromOps();
+  document.addEventListener('visibilitychange', syncQuoteStatusFromOps);
+  setInterval(syncQuoteStatusFromOps, 15000);
+
   document.querySelectorAll('.design-btn').forEach(function (b) {
     b.addEventListener('click', function () {
       state.design = b.dataset.design;
