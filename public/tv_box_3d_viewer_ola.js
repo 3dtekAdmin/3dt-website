@@ -9,7 +9,7 @@
     customerName: 'Ola',
     projectTitle: 'Protective TV Box',
     projectSubtitle: 'Protective TV Box · Preview & Quote',
-    estimatedCompletion: 'Saturday (drop-off included)',
+    estimatedCompletion: 'about 3 days after deposit is submitted (drop-off included)',
     depositPercent: 50,
     currency: 'CAD',
     etransferEmail: 'contact@thirddimensiontek.ca',
@@ -511,7 +511,7 @@
       const statusEl = document.getElementById('conf-notify-status');
       const fallbackLink = document.getElementById('conf-fallback-link');
       if (acceptState.notified) {
-        statusEl.textContent = cfg.businessName + ' has been notified! We will verify your e-Transfer and start gathering materials for your ' + cfg.estimatedCompletion + ' finish.';
+        statusEl.textContent = cfg.businessName + ' has been notified! We will verify your e-Transfer and start gathering materials — your build will be finished ' + cfg.estimatedCompletion + '.';
         fallbackLink.classList.add('hidden');
       } else {
         statusEl.textContent = acceptState.offlinePreview
@@ -549,7 +549,7 @@
     document.getElementById('q-deposit-amt').textContent = q.depositStr + ' ' + cfg.currency;
     document.getElementById('q-remaining-pct-lbl').textContent = q.remPct + '% Remaining on Delivery';
     document.getElementById('q-remaining-amt').textContent = q.remainingStr + ' ' + cfg.currency;
-    document.getElementById('q-completion-note').textContent = 'Due upon completion — est. ' + cfg.estimatedCompletion;
+    document.getElementById('q-completion-note').textContent = 'Due upon completion — finished ' + cfg.estimatedCompletion;
 
     renderAcceptFlow();
   }
